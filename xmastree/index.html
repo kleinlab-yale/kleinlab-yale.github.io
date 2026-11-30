@@ -7,8 +7,8 @@
     <meta name="description" content="Shrink to two inches tall and explore a Christmas tree from the presents to the star.">
     <title>Inside the Christmas Tree</title>
     <link rel="icon" href="./favicon.png" type="image/png">
-    <script type="module" crossorigin src="./assets/index-B7sG8_p8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DfKDkPYy.css">
+    <script type="module" crossorigin src="./assets/index-CiOQYvtT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBmxGRow.css">
   </head>
   <body>
     <main id="app">
@@ -60,15 +60,19 @@
           <button class="glass-button" type="button" data-x="1" data-y="0" aria-label="Turn right">↷</button>
         </div>
         <div class="hud-footer">
-          <div class="location-panel">
-            <div class="location-top"><span id="altitude">0 in up</span><span id="progress" class="progress" aria-hidden="true"><i></i></span></div>
-            <div id="location-name" class="location-name">Among the presents</div>
+          <div class="hud-readout">
+            <div class="location-panel">
+              <div class="location-top"><span id="altitude">0 in up</span><span id="progress" class="progress" aria-hidden="true"><i></i></span></div>
+              <div id="location-name" class="location-name">Among the presents</div>
+            </div>
+            <button class="glass-button backpack-button" id="open-backpack" aria-haspopup="dialog" type="button">Backpack <span id="backpack-count">0</span></button>
           </div>
           <p class="play-hint" id="play-hint">↑ ↓ Walk · ← → Turn · Drag to look</p>
           <div class="world-actions" role="group" aria-label="Actions">
             <button class="glass-button action-button trunk-button" id="trunk-action" type="button" data-ready="false">Climb trunk <kbd aria-hidden="true">F</kbd></button>
             <button class="glass-button action-button scene-action" id="look-at-bauble" type="button" hidden>Look at the bauble</button>
             <button class="glass-button action-button scene-action" id="look-out" type="button" hidden>Look out at the fire</button>
+            <button class="glass-button action-button scene-action treasure-action" id="treasure-action" type="button" hidden>Pick up</button>
             <button class="glass-button action-button nibble-button" id="nibble" type="button" hidden>Nibble <kbd aria-hidden="true">E</kbd></button>
             <button class="glass-button action-button" id="jump" type="button">Jump <kbd aria-hidden="true">Space</kbd></button>
           </div>
@@ -90,6 +94,7 @@
             <div><dt>Look around</dt><dd>Drag the scene to look around.<span class="keyboard-help"> <strong>Mouse look</strong> lets you turn without dragging. Press <kbd>Esc</kbd> to release.</span></dd></div>
             <div><dt>Climb the trunk</dt><dd>Walk to the bark and choose <strong>Climb trunk</strong><span class="keyboard-help"> or press <kbd>F</kbd></span>. Use the up and down arrows on the trunk to climb one level at a time.</dd></div>
             <div><dt>Explore</dt><dd>Choose <strong>Step onto branch</strong><span class="keyboard-help"> or press <kbd>F</kbd></span> to get off and walk toward the ornaments.</dd></div>
+            <div><dt>Treasure hunt</dt><dd>Watch for glints on the branches. Pick up little ornaments and stockings, then open <strong>Decorate</strong> inside the hideout to hang them.</dd></div>
             <div><dt>Jump and nibble</dt><dd>Choose <strong>Jump</strong><span class="keyboard-help"> or press <kbd>Space</kbd></span> for a hop. Use <strong>Nibble</strong><span class="keyboard-help"> or press <kbd>E</kbd></span> when you find a snack.</dd></div>
           </dl>
           <button id="restart" class="quiet-button restart" type="button" hidden>Return to the presents</button>
@@ -101,6 +106,19 @@
           <h2 id="places-title">Places in the tree</h2>
           <p class="guide-note">Choose a place to visit and explore from there.</p>
           <ul class="place-list" id="places-list"></ul>
+        </div>
+      </dialog>
+      <dialog id="backpack" class="guide" aria-labelledby="backpack-title">
+        <div class="guide-inner">
+          <button class="glass-button guide-close" id="backpack-close" type="button" aria-label="Close backpack">×</button>
+          <h2 id="backpack-title">Backpack</h2>
+          <p class="backpack-progress" id="backpack-progress"></p>
+          <p class="guide-note" id="backpack-note"></p>
+          <ul class="backpack-items" id="backpack-items"></ul>
+          <details class="treasure-clues" id="treasure-clues">
+            <summary>Clues to the hidden pieces</summary>
+            <ul id="clue-list"></ul>
+          </details>
         </div>
       </dialog>
       <noscript>This exploration needs JavaScript to run.</noscript>
