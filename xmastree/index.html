@@ -7,8 +7,8 @@
     <meta name="description" content="Shrink to two inches tall and explore a Christmas tree from the presents to the star.">
     <title>Inside the Christmas Tree</title>
     <link rel="icon" href="./favicon.png" type="image/png">
-    <script type="module" crossorigin src="./assets/index-DEnvDWqn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CBmxGRow.css">
+    <script type="module" crossorigin src="./assets/index-Dgn8RUCI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B2cVS6A7.css">
   </head>
   <body>
     <main id="app">
@@ -26,7 +26,10 @@
             <div class="eyebrow"><span></span> Two inches tall</div>
             <h1 id="title">Inside the<br><em>Christmas Tree</em></h1>
             <p>Climb the fir’s trunk, wander out along its boughs, and find a little hideout with a view of the hearth.</p>
-            <button class="primary-button" id="enter" type="button">Enter the tree <span aria-hidden="true">↗&#xfe0e;</span></button>
+            <div class="cover-actions">
+              <button class="primary-button" id="enter" type="button">Enter the tree <span aria-hidden="true">↗&#xfe0e;</span></button>
+              <button class="glass-button chapter-link" id="title-sleigh" type="button" hidden>Head to the sleigh</button>
+            </div>
             <p id="load-status" class="load-status" role="status"></p>
           </div>
         </div>
@@ -81,7 +84,15 @@
           <span class="mark" aria-hidden="true">✦</span>
           <p id="arrival-title"></p>
           <span id="arrival-detail"></span>
+          <button class="glass-button chapter-link" id="arrival-sleigh" type="button" hidden>Head to the sleigh</button>
         </div>
+        <section class="journey" id="journey" aria-label="The Tree Elf’s sleigh ride" hidden>
+          <button class="glass-button journey-skip" id="skip-journey" type="button">Skip to Snowfall House</button>
+          <div class="journey-caption" aria-live="polite">
+            <span id="journey-speaker"></span>
+            <p id="journey-line">Getting the sleigh ready…</p>
+          </div>
+        </section>
       </section>
 
       <dialog id="guide" class="guide" aria-labelledby="guide-title">
@@ -94,8 +105,9 @@
             <div><dt>Look around</dt><dd>Drag the scene to look around.<span class="keyboard-help"> <strong>Mouse look</strong> lets you turn without dragging. Press <kbd>Esc</kbd> to release.</span></dd></div>
             <div><dt>Climb the trunk</dt><dd>Walk to the bark and choose <strong>Climb trunk</strong><span class="keyboard-help"> or press <kbd>F</kbd></span>. Use the up and down arrows on the trunk to climb one level at a time.</dd></div>
             <div><dt>Explore</dt><dd>Choose <strong>Step onto branch</strong><span class="keyboard-help"> or press <kbd>F</kbd></span> to get off and walk toward the ornaments.</dd></div>
-            <div><dt>Treasure hunt</dt><dd>Watch for glints on the branches. Pick up little ornaments and stockings, then open <strong>Decorate</strong> inside the hideout to hang them.</dd></div>
-            <div><dt>Jump and nibble</dt><dd>Choose <strong>Jump</strong><span class="keyboard-help"> or press <kbd>Space</kbd></span> for a hop. Use <strong>Nibble</strong><span class="keyboard-help"> or press <kbd>E</kbd></span> when you find a snack.</dd></div>
+            <div id="treasure-guide"><dt>Treasure hunt</dt><dd>Watch for glints on the branches. Hang all nine finds in the hideout to unlock the sleigh ride.</dd></div>
+            <div id="lantern-guide" hidden><dt>Lantern puzzle</dt><dd>Find the matching glass on the branches, light the three lanterns, then head for the topper. Open <strong>Lanterns</strong> for clues.</dd></div>
+            <div><dt>Jump</dt><dd>Choose <strong>Jump</strong><span class="keyboard-help"> or press <kbd>Space</kbd></span> for a hop.<span id="nibble-guide"> Use <strong>Nibble</strong><span class="keyboard-help"> or press <kbd>E</kbd></span> when you find a snack.</span></dd></div>
           </dl>
           <button id="restart" class="quiet-button restart" type="button" hidden>Return to the presents</button>
         </div>
@@ -115,8 +127,9 @@
           <p class="backpack-progress" id="backpack-progress"></p>
           <p class="guide-note" id="backpack-note"></p>
           <ul class="backpack-items" id="backpack-items"></ul>
+          <button class="glass-button chapter-link" id="backpack-sleigh" type="button" hidden>Head to the sleigh</button>
           <details class="treasure-clues" id="treasure-clues">
-            <summary>Clues to the hidden pieces</summary>
+            <summary id="clues-label">Clues to the hidden pieces</summary>
             <ul id="clue-list"></ul>
           </details>
         </div>
