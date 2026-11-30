@@ -7,8 +7,8 @@
     <meta name="description" content="Shrink to two inches tall and explore a Christmas tree from the presents to the star.">
     <title>Inside the Christmas Tree</title>
     <link rel="icon" href="./favicon.png" type="image/png">
-    <script type="module" crossorigin src="./assets/index-Dgn8RUCI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B2cVS6A7.css">
+    <script type="module" crossorigin src="./assets/index-ChXuSKSP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ftTYoep2.css">
   </head>
   <body>
     <main id="app">
@@ -17,6 +17,7 @@
         <header class="cover-header">
           <span class="wordmark"><span class="mark" aria-hidden="true">✧</span> A Christmas exploration</span>
           <div class="header-actions">
+            <button class="quiet-button elf-style-button" id="cover-elf-style" type="button" aria-haspopup="dialog">Elf style</button>
             <button class="quiet-button" id="cover-help" type="button">How to play</button>
             <button class="quiet-button sound-button" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span> Sound off</button>
           </div>
@@ -43,12 +44,14 @@
         </footer>
       </section>
 
-      <section id="experience" class="experience" aria-label="First-person Christmas tree exploration" hidden>
+      <section id="experience" class="experience" aria-label="Christmas tree exploration" hidden>
         <div id="view"></div>
         <div class="view-frame" aria-hidden="true"></div>
         <header class="hud-header">
           <button class="glass-button" id="back" type="button" aria-label="Back to title"><span class="back-arrow" aria-hidden="true">‹</span><span>Title</span></button>
           <div class="header-actions">
+            <button class="glass-button elf-view-button" id="elf-view" type="button" aria-pressed="false" aria-keyshortcuts="V">Elf view</button>
+            <button class="glass-button elf-style-button" id="play-elf-style" type="button" aria-haspopup="dialog">Elf style</button>
             <button class="glass-button look-button" id="lock-look" type="button" aria-pressed="false">Mouse look</button>
             <button class="glass-button sound-button hud-sound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span> Sound off</button>
             <button class="glass-button places-button" id="show-places" type="button">Places</button>
@@ -103,14 +106,47 @@
           <dl class="control-list">
             <div><dt>Walk and turn</dt><dd>Hold an on-screen arrow to walk or turn.<span class="keyboard-help"> You can also use the arrow keys.</span></dd></div>
             <div><dt>Look around</dt><dd>Drag the scene to look around.<span class="keyboard-help"> <strong>Mouse look</strong> lets you turn without dragging. Press <kbd>Esc</kbd> to release.</span></dd></div>
+            <div><dt>Camera view</dt><dd>Choose <strong>Elf view</strong><span class="keyboard-help"> or press <kbd>V</kbd></span> to switch between seeing through the elf’s eyes and following behind.</dd></div>
             <div><dt>Climb the trunk</dt><dd>Walk to the bark and choose <strong>Climb trunk</strong><span class="keyboard-help"> or press <kbd>F</kbd></span>. Use the up and down arrows on the trunk to climb one level at a time.</dd></div>
             <div><dt>Explore</dt><dd>Choose <strong>Step onto branch</strong><span class="keyboard-help"> or press <kbd>F</kbd></span> to get off and walk toward the ornaments.</dd></div>
             <div id="treasure-guide"><dt>Treasure hunt</dt><dd>Watch for glints on the branches. Hang all nine finds in the hideout to unlock the sleigh ride.</dd></div>
             <div id="lantern-guide" hidden><dt>Lantern puzzle</dt><dd>Find the matching glass on the branches, light the three lanterns, then head for the topper. Open <strong>Lanterns</strong> for clues.</dd></div>
             <div><dt>Jump</dt><dd>Choose <strong>Jump</strong><span class="keyboard-help"> or press <kbd>Space</kbd></span> for a hop.<span id="nibble-guide"> Use <strong>Nibble</strong><span class="keyboard-help"> or press <kbd>E</kbd></span> when you find a snack.</span></dd></div>
           </dl>
-          <button id="restart" class="quiet-button restart" type="button" hidden>Return to the presents</button>
+          <div class="controls-footer">
+            <button id="restart" class="quiet-button restart" type="button" hidden>Return to the presents</button>
+            <button class="quiet-button sound-button guide-sound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span> Sound off</button>
+          </div>
         </div>
+      </dialog>
+      <dialog id="elf-style" class="guide elf-style" aria-labelledby="elf-style-title">
+        <form class="guide-inner" method="dialog">
+          <h2 id="elf-style-title">Elf style</h2>
+          <div class="elf-style-body">
+            <div class="elf-preview" id="elf-preview">
+              <p id="elf-preview-status" role="status">Loading your elf…</p>
+            </div>
+            <div class="elf-style-options">
+              <fieldset>
+                <legend>Look</legend>
+                <div class="elf-choices">
+                  <label><input name="look" type="radio" value="classic" checked><span>Classic</span></label>
+                  <label><input name="look" type="radio" value="feminine"><span>Feminine</span></label>
+                  <label><input name="look" type="radio" value="masculine"><span>Masculine</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Outfit</legend>
+                <div class="elf-choices">
+                  <label class="outfit-pine"><input name="outfit" type="radio" value="pine" checked><span>Pine green</span></label>
+                  <label class="outfit-cranberry"><input name="outfit" type="radio" value="cranberry"><span>Cranberry</span></label>
+                  <label class="outfit-frost"><input name="outfit" type="radio" value="frost"><span>Frost blue</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <button class="glass-button elf-style-done" type="submit">Done</button>
+        </form>
       </dialog>
       <dialog id="places" class="guide" aria-labelledby="places-title">
         <div class="guide-inner">
