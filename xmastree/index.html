@@ -7,8 +7,8 @@
     <meta name="description" content="Shrink to two inches tall and explore a Christmas tree from the presents to the star.">
     <title>Inside the Christmas Tree</title>
     <link rel="icon" href="./favicon.png" type="image/png">
-    <script type="module" crossorigin src="./assets/index-DQzAac5Q.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bt3YnWLT.css">
+    <script type="module" crossorigin src="./assets/index-iYt1DBep.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfZeZoqC.css">
   </head>
   <body>
     <main id="app">
@@ -66,8 +66,9 @@
           </div>
           <p class="play-hint" id="play-hint">↑ ↓ Walk · ← → Turn · Drag to look</p>
           <div class="world-actions" role="group" aria-label="Actions">
-            <button class="glass-button action-button trunk-button" id="trunk-action" type="button" hidden>Climb trunk <kbd aria-hidden="true">F</kbd></button>
-            <button class="glass-button action-button hearth-button" id="look-out" type="button" hidden>Look out at the fire</button>
+            <button class="glass-button action-button trunk-button" id="trunk-action" type="button" data-ready="false">Climb trunk <kbd aria-hidden="true">F</kbd></button>
+            <button class="glass-button action-button scene-action" id="look-at-bauble" type="button" hidden>Look at the bauble</button>
+            <button class="glass-button action-button scene-action" id="look-out" type="button" hidden>Look out at the fire</button>
             <button class="glass-button action-button nibble-button" id="nibble" type="button" hidden>Nibble <kbd aria-hidden="true">E</kbd></button>
             <button class="glass-button action-button" id="jump" type="button">Jump <kbd aria-hidden="true">Space</kbd></button>
           </div>
@@ -87,8 +88,8 @@
           <dl class="control-list">
             <div><dt>Walk and turn</dt><dd>Use <kbd>↑</kbd> and <kbd>↓</kbd> to walk and <kbd>←</kbd> and <kbd>→</kbd> to turn. You can also click or hold the on-screen arrows.</dd></div>
             <div><dt>Look around</dt><dd>Drag the view with a mouse or finger. <strong>Mouse look</strong> lets you turn without dragging. Press <kbd>Esc</kbd> to release.</dd></div>
-            <div><dt>Climb the trunk</dt><dd>Walk toward the bark or choose <strong>Climb trunk</strong> when you reach it. Use <kbd>↑</kbd> and <kbd>↓</kbd> to climb. Choose <strong>Step onto bough</strong> or press <kbd>F</kbd> at a branch.</dd></div>
-            <div><dt>Explore</dt><dd>Walk out to the ends of the branches and turn back to the trunk for another level. <strong>Places</strong> takes you to a favorite spot.</dd></div>
+            <div><dt>Climb the trunk</dt><dd>Walk to the bark and choose <strong>Climb trunk</strong> or press <kbd>F</kbd>. From the base, this takes you to the first landing. Tap <kbd>↑</kbd> or <kbd>↓</kbd> to move one landing at a time.</dd></div>
+            <div><dt>Explore</dt><dd>Choose <strong>Step onto bough</strong> or press <kbd>F</kbd> at a landing. Walk toward the tip to see the ornaments, then turn back toward the trunk for another level.</dd></div>
             <div><dt>Jump and nibble</dt><dd>Press <kbd>Space</kbd> for an optional hop. When you find a snack, press <kbd>E</kbd> or tap <strong>Nibble</strong>.</dd></div>
           </dl>
           <button id="restart" class="quiet-button restart" type="button" hidden>Return to the presents</button>
