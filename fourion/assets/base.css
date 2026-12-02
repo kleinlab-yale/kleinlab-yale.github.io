@@ -43,7 +43,7 @@ section[id], footer[id] { scroll-margin-top: 1rem; }
 .mast nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .mast nav a:hover { text-decoration: underline; text-underline-offset: .32em; }
 .nav-contact { padding: .55rem 1.45rem; border: 1px solid; border-radius: .3rem; }
-.eyebrow, .legend-title, .programs thead th, .news-items time {
+.eyebrow, .programs thead th, .news-items time {
   font-size: .8125rem; line-height: 1.4; letter-spacing: .115em; text-transform: uppercase; font-weight: 600;
 }
 .inline-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .31em; font-weight: 550; }

@@ -20,13 +20,6 @@
 .molecule { position: absolute; inset: 0; z-index: -1; }
 .hero-image { position: absolute; top: 0; right: 0; width: 77%; height: 100%; object-fit: cover; object-position: 66% 50%; }
 .molecule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 11%, #0c1024fc 23%, #0c1024e6 33%, #0c102466 45%, transparent 57%); }
-.legend { position: absolute; z-index: 1; right: var(--gutter); bottom: 1.3rem; display: flex; flex-wrap: wrap; gap: .38rem 1rem; align-items: center; padding: .43rem .75rem; border: 1px solid #c6d3f13d; border-radius: .2rem; background: #0d1329ed; color: #f6f6fd; font-size: .8125rem; }
-.legend > span { display: inline-flex; align-items: center; gap: .36rem; }
-.legend-title { font-size: .75rem; letter-spacing: .07em; color: #cdd7e8; }
-.swatch { width: .56rem; height: .56rem; border-radius: 50%; flex: none; }
-.antibody { background: #97aaff; }
-.payload { background: #ff5258; }
-.target { background: #ffbb9d; }
 .interface h2 { font-size: clamp(2.65rem, 4.75vw, 5.1rem); font-weight: 470; line-height: 1.02; letter-spacing: -.063em; }
 .interface h2 em { font: italic 1.12em/.94 var(--serif); color: #47568a; letter-spacing: -.025em; }
 .interface main .section .eyebrow { color: #4b5b84; margin-bottom: 1.25rem; }
@@ -63,9 +56,6 @@
 .contact-email { display: inline-block; margin-top: .5rem; font-size: clamp(1.15rem, 2vw, 1.9rem); text-underline-offset: .19em; text-decoration-thickness: 1px; color: #e0e7ff; }
 .contact .footer-base { color: #bec7dc; border-color: #44495d; }
 .footer-base .brand img { height: 2rem; }
-@media (min-width: 102rem) {
-  .legend { right: calc((100% - var(--wrap)) / 2); }
-}
 @media (min-width: 48.01rem) and (max-width: 72rem) {
   .hero-copy { width: 48%; padding-block: 3.4rem; }
   .hero h1 { font-size: clamp(3.1rem, 5.6vw, 4.1rem); }
@@ -75,14 +65,10 @@
   .molecule { left: 49%; display: flex; align-items: center; }
   .hero-image { position: static; width: 100%; height: clamp(19rem, 38vw, 27rem); object-position: 82% center; }
   .molecule::after { width: 10%; background: linear-gradient(90deg, var(--night), transparent); }
-  .legend { left: 1rem; right: auto; bottom: .95rem; margin-right: 1rem; gap: .25rem .65rem; }
 }
 @media (min-width: 48.01rem) and (max-width: 64rem) {
   .founder { display: block; }
   .founder img { max-width: 9rem; margin-bottom: 1rem; }
-}
-@media (min-width: 48.01rem) and (max-width: 57rem) {
-  .legend-title { flex-basis: 100%; }
 }
 @media (max-width: 48rem) {
   .hero { display: flex; flex-direction: column; }
@@ -94,7 +80,6 @@
   .molecule { order: 1; position: relative; inset: auto; z-index: auto; background: var(--night); }
   .molecule::after { height: 22%; background: linear-gradient(var(--night), transparent); pointer-events: none; }
   .hero-image { position: static; display: block; width: 100%; height: auto; aspect-ratio: 2.14; object-fit: cover; object-position: 76% 48%; }
-  .legend { position: static; background: var(--night); border: 0; border-radius: 0; padding: .8rem var(--gutter); gap: .35rem 1rem; }
   .science-layout, .news-layout, .contact-main { grid-template-columns: 1fr; gap: 1.85rem; }
   .science h2 br, .news h2 br { display: none; }
   .science h2 br::after, .news h2 br::after { content: " "; }
@@ -107,8 +92,6 @@
 @media (max-width: 33rem) {
   .hero-actions { gap: .8rem 1.2rem; }
   .hero-image { aspect-ratio: 1.62; object-position: 87% 48%; }
-  .legend { column-gap: .9rem; }
-  .legend-title { flex-basis: 100%; }
   .programs, .programs tbody, .programs tr, .programs th, .programs td { display: block; width: 100%; }
   .programs thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .programs tbody tr { border-top: 1px solid #abb7ca; padding: 1.15rem 0; }
