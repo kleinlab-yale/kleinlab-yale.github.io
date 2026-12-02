@@ -11,7 +11,7 @@
 .hero .eyebrow { color: #c7d2f1; display: flex; gap: .75rem; align-items: center; margin-bottom: clamp(1.5rem, 2.2vw, 2.1rem); }
 .short-rule { width: 1.8rem; height: 2px; background: #ea857d; }
 .hero h1 { font-size: clamp(4.1rem, 5.65vw, 6.05rem); font-weight: 480; letter-spacing: -.065em; line-height: .98; text-wrap: initial; }
-.hero h1 em { font: italic 1.12em/.91 var(--serif); letter-spacing: -.026em; color: #cbd7ff; }
+.hero h1 span { color: #cbd7ff; }
 .hero .intro { max-width: 27rem; font-size: clamp(1.02rem, 1.25vw, 1.18rem); line-height: 1.55; color: #d4d9e7; margin: 1.75rem 0; }
 .hero-actions { display: flex; gap: 1.55rem; align-items: center; flex-wrap: wrap; }
 .hero-actions .button { background: #d5dfff; color: #172142; }
