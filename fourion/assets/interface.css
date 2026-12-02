@@ -66,13 +66,23 @@
 @media (min-width: 102rem) {
   .legend { right: calc((100% - var(--wrap)) / 2); }
 }
+@media (min-width: 48.01rem) and (max-width: 72rem) {
+  .hero-copy { width: 48%; padding-block: 3.4rem; }
+  .hero h1 { font-size: clamp(3.1rem, 5.6vw, 4.1rem); }
+  .hero .intro { max-width: 24rem; }
+  .hero-inner { min-height: 33rem; }
+  .hero-actions { gap: .8rem 1rem; }
+  .molecule { left: 49%; display: flex; align-items: center; }
+  .hero-image { position: static; width: 100%; height: clamp(19rem, 38vw, 27rem); object-position: 82% center; }
+  .molecule::after { width: 10%; background: linear-gradient(90deg, var(--night), transparent); }
+  .legend { left: 1rem; right: auto; bottom: .95rem; margin-right: 1rem; gap: .25rem .65rem; }
+}
 @media (min-width: 48.01rem) and (max-width: 64rem) {
-  .hero-copy { width: 54%; }
-  .hero h1 { font-size: clamp(3.65rem, 6.35vw, 4.25rem); }
-  .hero .intro { max-width: 22rem; }
-  .hero-inner { min-height: 35.5rem; }
   .founder { display: block; }
   .founder img { max-width: 9rem; margin-bottom: 1rem; }
+}
+@media (min-width: 48.01rem) and (max-width: 57rem) {
+  .legend-title { flex-basis: 100%; }
 }
 @media (max-width: 48rem) {
   .hero { display: flex; flex-direction: column; }
@@ -105,4 +115,7 @@
   .programs tbody tr:last-child { border-bottom: 1px solid #abb7ca; }
   .programs tbody th, .programs tbody td { width: 100%; padding: 0; border: 0; }
   .programs tbody td { padding-top: .45rem; }
+}
+@media (max-width: 22.5rem) {
+  .hero h1 { font-size: clamp(2.65rem, 12.6vw, 3.05rem); }
 }
