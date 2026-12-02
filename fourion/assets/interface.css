@@ -1,10 +1,12 @@
-.interface { --ink: #151b30; --muted: #475268; --night: #0c1024; color: var(--ink); background: #fafbfd; }
+.interface {
+  --ink: #151b30; --muted: #475268; --night: #0c1024;
+  --dark-surface: var(--night); --dark-ink: #f5f6ff; --dark-rule: #65718f; --dark-accent: #f39487;
+  --light-surface: #fafbfd; --light-ink: #18213b; --light-rule: #9da8bc; --light-accent: #87514b;
+  color: var(--ink); background: #fafbfd;
+}
 .interface ::selection { background: #ced8ff; color: #11182c; }
-.site-head, .hero, .contact { color: #f5f6ff; background: var(--night); }
-.site-head { border-bottom: 1px solid #ffffff28; }
-.site-head .nav-contact { border-color: #abb4d281; }
-.site-head .nav-contact:hover { background: #242c46; }
-.site-head a:focus-visible, .hero a:focus-visible, .contact a:focus-visible { outline-color: #ffc49c; }
+.hero, .contact { color: #f5f6ff; background: var(--night); }
+.hero a:focus-visible, .contact a:focus-visible { outline-color: #ffc49c; }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero-inner { min-height: clamp(38rem, 46.3vw, 46.5rem); display: flex; align-items: center; }
 .hero-copy { width: 51%; padding: 3.6rem 0 4.75rem; }
@@ -17,7 +19,7 @@
 .hero-actions .button { background: #d5dfff; color: #172142; }
 .hero-actions .button:hover { background: #edf1ff; }
 .hero-actions .inline-link { font-size: .9375rem; color: #edf0f8; }
-.molecule { position: absolute; inset: 0; z-index: -1; }
+.molecule { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero-image { position: absolute; top: 0; right: 0; width: 77%; height: 100%; object-fit: cover; object-position: 66% 50%; }
 .molecule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 11%, #0c1024fc 23%, #0c1024e6 33%, #0c102466 45%, transparent 57%); }
 .interface h2 { font-size: clamp(2.65rem, 4.75vw, 5.1rem); font-weight: 470; line-height: 1.02; letter-spacing: -.063em; }
@@ -27,15 +29,6 @@
 .science-copy { padding-top: .15rem; max-width: 39rem; color: var(--muted); }
 .science-copy p + p { margin-top: 1rem; }
 .science-copy .lead { font-size: clamp(1.4rem, 2.03vw, 2.05rem); font-weight: 480; letter-spacing: -.032em; line-height: 1.25; color: var(--ink); margin-bottom: 1.35rem; }
-.pipeline { background: #e9edf7; }
-.section-intro { display: grid; grid-template-columns: 1.3fr .7fr; align-items: end; gap: 3rem; margin-bottom: clamp(2.5rem, 4vw, 4rem); }
-.section-intro > p { max-width: 23rem; color: #3d4b66; padding-bottom: .14rem; }
-.programs { width: 100%; border-collapse: collapse; text-align: left; }
-.programs th, .programs td { text-align: left; vertical-align: top; }
-.programs thead th { padding: 0 1.5rem .8rem 0; color: #4d5b74; border-bottom: 1px solid #9aa8c0; }
-.programs tbody th, .programs tbody td { border-bottom: 1px solid #b6c1d2; padding: 1.6rem 1.5rem 1.65rem 0; }
-.programs tbody th { width: 50%; font-size: clamp(1.25rem, 2vw, 1.9rem); letter-spacing: -.035em; font-weight: 500; line-height: 1.24; }
-.programs tbody td { color: #34405b; max-width: 42rem; }
 .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4.2vw, 5rem); margin-top: clamp(2rem, 3.3vw, 3.5rem); }
 .founder { border-top: 1px solid #bfc6d3; padding-top: 1.4rem; display: grid; grid-template-columns: minmax(6rem, 29%) 1fr; align-items: start; gap: clamp(1rem, 1.8vw, 2rem); }
 .founder img { width: 100%; height: auto; aspect-ratio: 1; border-radius: .15rem; }
@@ -84,20 +77,12 @@
   .science h2 br, .news h2 br { display: none; }
   .science h2 br::after, .news h2 br::after { content: " "; }
   .science h2 em::before, .news h2 em::before { content: " "; }
-  .section-intro { grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 2rem; }
-  .section-intro > p { max-width: 32rem; }
   .founder-grid { grid-template-columns: 1fr; gap: 1.8rem; }
   .founder { grid-template-columns: minmax(5rem, 23%) 1fr; }
 }
 @media (max-width: 33rem) {
   .hero-actions { gap: .8rem 1.2rem; }
   .hero-image { aspect-ratio: 1.62; object-position: 87% 48%; }
-  .programs, .programs tbody, .programs tr, .programs th, .programs td { display: block; width: 100%; }
-  .programs thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .programs tbody tr { border-top: 1px solid #abb7ca; padding: 1.15rem 0; }
-  .programs tbody tr:last-child { border-bottom: 1px solid #abb7ca; }
-  .programs tbody th, .programs tbody td { width: 100%; padding: 0; border: 0; }
-  .programs tbody td { padding-top: .45rem; }
 }
 @media (max-width: 22.5rem) {
   .hero h1 { font-size: clamp(2.65rem, 12.6vw, 3.05rem); }

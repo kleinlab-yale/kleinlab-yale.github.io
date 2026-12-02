@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c1024">
   <title>Fourion | Antibody–drug conjugates for solid tumors</title>
-  <meta name="description" content="Fourion is a Yale spinout developing structure-guided antibody–drug conjugates for solid tumors. Meet the founders and explore our preclinical research.">
+  <meta name="description" content="Fourion is a Yale spinout developing structure-guided antibody–drug conjugates for solid tumors. Explore the Nectin-2 and ROS1 programs and meet the founders.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fourion | Antibody–drug conjugates for solid tumors">
   <meta property="og:description" content="A Yale spinout bringing structural biology and clinical oncology together to design antibody–drug conjugates.">
@@ -16,12 +16,14 @@
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body id="top" class="interface">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-head">
+  <header class="site-header site-head" data-tone="dark">
     <div class="wrap mast">
-      <a class="brand" href="#top" aria-label="Fourion home"><img src="assets/logo-light.svg" width="180" height="46" alt="Fourion"></a>
+      <a class="brand" href="#top" aria-label="Fourion home"><img class="logo-on-dark" src="assets/logo-light.svg" width="180" height="46" alt="Fourion"><img class="logo-on-light" src="assets/logo.svg" width="180" height="46" alt=""></a>
       <nav aria-label="Main navigation">
         <a href="#science">Science</a><a href="#pipeline">Pipeline</a><a href="#founders">Founders</a><a href="#news">News</a>
       </nav>
@@ -29,7 +31,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-hero aria-labelledby="hero-title">
       <figure class="molecule">
         <img class="hero-image" src="assets/adc.webp" width="1672" height="941" alt="Conceptual ADC illustration. A blue Y-shaped antibody carries red drug payloads on its Fc stem. One arm binds a peach-colored protein on the cell surface." fetchpriority="high">
       </figure>
@@ -42,7 +44,7 @@
         </div>
       </div>
     </section>
-    <section id="science" class="section science" aria-labelledby="science-title">
+    <section id="science" data-nav-tone="light" class="section science" aria-labelledby="science-title">
       <div class="wrap science-layout">
         <div>
           <p class="eyebrow">Our science</p>
@@ -55,23 +57,58 @@
         </div>
       </div>
     </section>
-    <section id="pipeline" class="section pipeline" aria-labelledby="pipeline-title">
+    <section id="pipeline" class="section development-pipeline" data-nav-tone="dark" aria-labelledby="pipeline-title">
       <div class="wrap">
-        <div class="section-intro">
-          <div><p class="eyebrow">Pipeline</p><h2 id="pipeline-title">Two preclinical programs</h2></div>
-          <p>Our next milestone is to select a lead candidate for each program.</p>
+        <div class="pipeline-titlebar">
+          <h2 id="pipeline-title">Development pipeline</h2>
+          <div class="pipeline-meta"><span class="stage-key"><i aria-hidden="true"></i>Current stage</span><time datetime="2026-12">December 2026</time></div>
         </div>
-        <table class="programs">
-          <caption class="sr-only">Fourion’s research programs and their current preclinical work</caption>
-          <thead><tr><th scope="col">Research focus</th><th scope="col">Current work</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Invasive solid tumors</th><td>Characterizing how a lead antibody recognizes a receptor on the surface of tumor cells.</td></tr>
-            <tr><th scope="row">Disease after prior ADC therapy</th><td>Evaluating a conjugate in models of tumors that have progressed after treatment with other ADCs.</td></tr>
-          </tbody>
-        </table>
+        <div class="development-chart">
+          <div class="chart-head" aria-hidden="true">
+            <span class="program-column-title">Program</span>
+            <div class="chart-columns">
+              <div class="stage-groups"><span>Research &amp; development</span><span>Clinical trials</span></div>
+              <div class="stage-axis"><span>Discovery</span><span>Preclinical</span><span>IND-enabling</span><span>Phase 1</span><span>Phase 2</span><span>Phase 3</span></div>
+            </div>
+          </div>
+          <article class="program-row nectin-2" aria-labelledby="nectin-2-name">
+            <div class="program-copy">
+              <h3 id="nectin-2-name">Nectin-2 ADC</h3>
+              <p class="program-status">IND-enabling studies</p>
+              <p class="program-description">We are developing this antibody–drug conjugate for solid tumors, including disease that progresses after prior ADC therapy.</p>
+            </div>
+            <div class="compact-stage-groups" aria-hidden="true"><span>Research</span><span>Clinical phases</span></div>
+            <ol class="stage-track" role="list" aria-label="Nectin-2 ADC development stages">
+              <li class="reached"><span class="stage-node" aria-hidden="true"></span><span class="stage-name">Discovery</span></li>
+              <li class="reached"><span class="stage-node" aria-hidden="true"></span><span class="stage-name">Preclinical</span></li>
+              <li aria-current="step"><span class="stage-node" aria-hidden="true"></span><span class="stage-name">IND-enabling</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>1</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>2</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>3</span></li>
+            </ol>
+          </article>
+          <article class="program-row ros1" aria-labelledby="ros1-name">
+            <div class="program-copy">
+              <h3 id="ros1-name">ROS1 biologic</h3>
+              <p class="program-status">Preclinical development</p>
+              <p class="program-description">Our antibody targets full-length ROS1 in invasive cancers. Yale Ventures identifies it as the world’s first ROS1-specific biologic.</p>
+              <a class="program-source" href="https://ventures.yale.edu/sites/default/files/2025-06/Yale%20University%20Innovation%20Pipeline2%20-%20Biomedical%20June%202025.pdf#page=6">Yale Ventures brief (PDF)</a>
+            </div>
+            <div class="compact-stage-groups" aria-hidden="true"><span>Research</span><span>Clinical phases</span></div>
+            <ol class="stage-track" role="list" aria-label="ROS1 biologic development stages">
+              <li class="reached"><span class="stage-node" aria-hidden="true"></span><span class="stage-name">Discovery</span></li>
+              <li aria-current="step"><span class="stage-node" aria-hidden="true"></span><span class="stage-name">Preclinical</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name">IND-enabling</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>1</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>2</span></li>
+              <li><span class="stage-node" aria-hidden="true"></span><span class="stage-name"><span class="phase-prefix">Phase </span>3</span></li>
+            </ol>
+          </article>
+        </div>
+        <p class="pipeline-footnote">IND-enabling studies support an Investigational New Drug application to begin clinical testing.</p>
       </div>
     </section>
-    <section id="founders" class="section team" aria-labelledby="founder-title">
+    <section id="founders" data-nav-tone="light" class="section team" aria-labelledby="founder-title">
       <div class="wrap">
         <h2 id="founder-title">The founders</h2>
         <div class="founder-grid">
@@ -90,7 +127,7 @@
         </div>
       </div>
     </section>
-    <section id="news" class="section news" aria-labelledby="news-title">
+    <section id="news" data-nav-tone="light" class="section news" aria-labelledby="news-title">
       <div class="wrap news-layout">
         <h2 id="news-title">News &amp;<br><em>recognition.</em></h2>
         <div class="news-items">
@@ -104,7 +141,7 @@
       </div>
     </section>
   </main>
-  <footer id="contact" class="contact">
+  <footer id="contact" data-nav-tone="dark" class="contact">
     <div class="wrap">
       <div class="contact-main">
         <div><p class="eyebrow">Contact</p><h2>Get in touch.</h2></div>
