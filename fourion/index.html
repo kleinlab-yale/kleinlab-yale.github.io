@@ -31,19 +31,32 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" data-hero aria-labelledby="hero-title">
-      <figure class="molecule">
-        <img class="hero-image" src="assets/adc.webp" width="1672" height="941" alt="Conceptual ADC illustration. A blue Y-shaped antibody carries red drug payloads on its Fc stem. One arm binds a peach-colored protein on the cell surface." fetchpriority="high">
-      </figure>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="short-rule"></span>A Yale biotech spinout</p>
-          <h1 id="hero-title">Antibody–drug<br>conjugates for<br><span>solid tumors.</span></h1>
-          <p class="intro">We study the shapes of proteins on cancer cells to design antibodies that carry a drug payload to those cells.</p>
-          <div class="hero-actions"><a class="button" href="#pipeline">Explore the pipeline</a><a class="inline-link" href="#founders">Meet the founders</a></div>
+    <div class="binding-story">
+      <section class="hero" data-hero aria-labelledby="hero-title">
+        <figure class="molecule">
+          <div class="hero-image binding-scene" data-binding-scene>
+            <div class="binding-plane">
+              <picture>
+                <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="assets/adc-target.webp">
+                <img src="assets/adc.webp" width="1672" height="941" alt="A blue antibody carrying two red drug payloads approaches a peach-colored protein on a cell and binds with one arm." fetchpriority="high">
+              </picture>
+              <picture class="binding-antibody" aria-hidden="true">
+                <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="assets/adc-antibody.webp">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1362" height="1155" alt="" fetchpriority="high">
+              </picture>
+            </div>
+          </div>
+        </figure>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="short-rule"></span>A Yale biotech spinout</p>
+            <h1 id="hero-title">Antibody–drug<br>conjugates for<br><span>solid tumors.</span></h1>
+            <p class="intro">We study the shapes of proteins on cancer cells to design antibodies that carry a drug payload to those cells.</p>
+            <div class="hero-actions"><a class="button" href="#pipeline">Explore the pipeline</a><a class="inline-link" href="#founders">Meet the founders</a></div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
     <section id="science" data-nav-tone="light" class="section science" aria-labelledby="science-title">
       <div class="wrap science-layout">
         <div>
@@ -145,7 +158,7 @@
       <div class="contact-main">
         <div><p class="eyebrow">Contact</p><h2>Get in touch.</h2></div>
         <div><p>For research and partnering inquiries, contact co-founder Daryl Klein.</p>
-        <a class="contact-email" href="mailto:Daryl.klein@fourionbio.com?subject=Fourion%20inquiry">Daryl.klein@fourionbio.com</a></div>
+        <a class="contact-email" href="mailto:daryl.klein@fourionbio.com?subject=Fourion%20inquiry">daryl.klein@fourionbio.com</a></div>
       </div>
       <div class="footer-base"><a class="brand" href="#top" aria-label="Fourion home"><img src="assets/logo-light.svg" width="180" height="46" alt="Fourion"></a><small>© 2026 Fourion</small></div>
     </div>

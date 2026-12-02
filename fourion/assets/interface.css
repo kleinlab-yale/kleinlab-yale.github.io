@@ -20,8 +20,14 @@
 .hero-actions .button:hover { background: #edf1ff; }
 .hero-actions .inline-link { font-size: .9375rem; color: #edf0f8; }
 .molecule { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.hero-image { position: absolute; top: 0; right: 0; width: 77%; height: 100%; object-fit: cover; object-position: 66% 50%; }
-.molecule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 11%, #0c1024fc 23%, #0c1024e6 33%, #0c102466 45%, transparent 57%); }
+.hero-image { position: absolute; top: 0; right: 0; width: 77%; height: 100%; --focus-x: 66%; }
+.molecule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 10%, #0c1024fc 21%, #0c1024d9 31%, #0c102442 43%, transparent 53%); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 48.01rem) and (min-height: 40rem) {
+  .binding-story:not(.binding-still) { background: var(--night); }
+  .binding-story:not(.binding-still) .hero { position: sticky; top: var(--header-height); }
+  .binding-story:not(.binding-still) .hero-inner { min-height: calc(100svh - var(--header-height)); }
+  .binding-story:not(.binding-still)::after { content: ""; display: block; height: clamp(12rem, 29svh, 18rem); }
+}
 .interface h2 { font-size: clamp(2.65rem, 4.75vw, 5.1rem); font-weight: 470; line-height: 1.02; letter-spacing: -.063em; }
 .interface h2 em { font: italic 1.12em/.94 var(--serif); color: #47568a; letter-spacing: -.025em; }
 .interface main .section .eyebrow { color: #4b5b84; margin-bottom: 1.25rem; }
@@ -56,7 +62,7 @@
   .hero-inner { min-height: 33rem; }
   .hero-actions { gap: .8rem 1rem; }
   .molecule { left: 49%; display: flex; align-items: center; }
-  .hero-image { position: static; width: 100%; height: clamp(19rem, 38vw, 27rem); object-position: 82% center; }
+  .hero-image { position: relative; width: 100%; height: clamp(19rem, 38vw, 27rem); --focus-x: 82%; }
   .molecule::after { width: 10%; background: linear-gradient(90deg, var(--night), transparent); }
 }
 @media (min-width: 48.01rem) and (max-width: 64rem) {
@@ -72,7 +78,7 @@
   .hero .intro { max-width: 33rem; margin: 1.2rem 0 1.5rem; }
   .molecule { order: 1; position: relative; inset: auto; z-index: auto; background: var(--night); }
   .molecule::after { height: 22%; background: linear-gradient(var(--night), transparent); pointer-events: none; }
-  .hero-image { position: static; display: block; width: 100%; height: auto; aspect-ratio: 2.14; object-fit: cover; object-position: 76% 48%; }
+  .hero-image { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 2.14; --focus-x: 76%; --focus-y: 48%; }
   .science-layout, .news-layout, .contact-main { grid-template-columns: 1fr; gap: 1.85rem; }
   .science h2 br, .news h2 br { display: none; }
   .science h2 br::after, .news h2 br::after { content: " "; }
@@ -82,7 +88,7 @@
 }
 @media (max-width: 33rem) {
   .hero-actions { gap: .8rem 1.2rem; }
-  .hero-image { aspect-ratio: 1.62; object-position: 87% 48%; }
+  .hero-image { aspect-ratio: 1.62; --focus-x: 87%; }
 }
 @media (max-width: 22.5rem) {
   .hero h1 { font-size: clamp(2.65rem, 12.6vw, 3.05rem); }
