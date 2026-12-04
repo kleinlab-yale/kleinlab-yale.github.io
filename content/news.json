@@ -1,6 +1,49 @@
 {
   "items": [
     {
+      "title": "Reflecting on ten years of KLAY",
+      "date": "December 3, 2026",
+      "text": "KLAY principal investigator Daryl Ewald Klein reflected on ten years of the Klein Lab at Yale in “Molecular KLAY: Shaping Structure, Mechanism, and Medicine,” presented in Yale’s Pharmacology Seminar Series.",
+      "image": "/images/uploads/klay-ten-years-2026-12-03.jpg",
+      "alt": "Daryl Klein presenting “Molecular KLAY: Shaping Structure, Mechanism, and Medicine” at Yale on December 3, 2026.",
+      "links": [
+        {
+          "label": "View presentation photo",
+          "url": "https://kleinlab-yale.github.io/images/uploads/klay-ten-years-2026-12-03.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Pitchfest recognition for an osteoporosis therapeutic",
+      "date": "December 3, 2026",
+      "text": "Daryl Klein joined Carl and Sonia on stage at Yale Ventures’ Yale Life Sciences Pitchfest to receive a Golden Ticket award supporting a novel therapeutic for osteoporosis.",
+      "image": "/images/uploads/osteoporosis-pitchfest-2026-12-03.jpg",
+      "alt": "Daryl Klein with Carl, Sonia, and an award presenter on stage, receiving a green Golden Ticket at Yale Life Sciences Pitchfest.",
+      "links": [
+        {
+          "label": "View award photo",
+          "url": "https://kleinlab-yale.github.io/images/uploads/osteoporosis-pitchfest-2026-12-03.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Fourion receives a separate Pitchfest award",
+      "date": "December 3, 2026",
+      "text": "Fourion, a biologics company co-founded by Daryl Klein and targeting solid tumors, received a separate Golden Ticket award at Yale Ventures’ Yale Life Sciences Pitchfest. Daryl is pictured holding Fourion’s award alongside Carl, who holds the osteoporosis therapeutic award.",
+      "image": "/images/uploads/fourion-pitchfest-2026-12-03.jpg",
+      "alt": "Carl and Daryl Klein at Pitchfest holding two separate Golden Ticket awards: the osteoporosis therapeutic award and Fourion’s award.",
+      "links": [
+        {
+          "label": "Visit Fourion",
+          "url": "https://fourionbio.com/"
+        },
+        {
+          "label": "View award photo",
+          "url": "https://kleinlab-yale.github.io/images/uploads/fourion-pitchfest-2026-12-03.jpg"
+        }
+      ]
+    },
+    {
       "date": "November 2026",
       "text": "KLAY contributed to “MCAM is Expressed in a Subset of Advanced Cutaneous Melanomas,” now published in Cancer Medicine and indexed on PubMed.",
       "links": [

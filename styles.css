@@ -914,3 +914,9 @@ body {
 .latest-news .news-text { margin: 0.2rem 0; font-size: 0.95rem; }
 .latest-news-all { display: inline-block; margin-top: 0.85rem; color: var(--brand); font-size: 0.9rem; }
 .latest-news .news-links { flex-wrap: wrap; }
+
+.news-title { margin: 0.2rem 0; font-size: 1.2rem; line-height: 1.35; overflow-wrap: anywhere; }
+.news-photo-link { display: block; width: 100%; max-width: 560px; min-width: 0; margin: 0.7rem 0; }
+.news-photo { display: block; width: 100%; max-width: 100%; height: auto; max-height: 440px; object-fit: contain; object-position: left center; border-radius: var(--radius-md); }
+.latest-news .news-title { font-size: 1.05rem; }
+.news-list > .news-item { min-width: 0; }

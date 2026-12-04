@@ -61,10 +61,21 @@
   };
   const renderNews = (data) => {
     const items = requireItems(data, "items", item => text(item.date) && text(item.text)
+      && (!text(item.image) || (safeImage(item.image) && text(item.alt)))
       && (item.links == null || (Array.isArray(item.links) && item.links.every(value => value && text(value.label) && safeLink(value.url)))));
     const createCard = (item, tag = "li") => {
       const card = node(tag, "news-item");
-      card.append(node("span", "news-date", item.date), node("p", "news-text", item.text));
+      card.append(node("span", "news-date", item.date));
+      if (text(item.title)) card.append(node("h3", "news-title", item.title));
+      card.append(node("p", "news-text", item.text));
+      if (tag === "li" && safeImage(item.image)) {
+        const fullPhoto = node("a", "news-photo-link");
+        fullPhoto.href = safeImage(item.image);
+        fullPhoto.target = "_blank";
+        fullPhoto.rel = "noopener";
+        fullPhoto.append(photo(item.image, item.alt, "news-photo"));
+        card.append(fullPhoto);
+      }
       const links = node("div", "news-links");
       (item.links || []).forEach(value => links.append(link(value.url, value.label)));
       if (links.children.length) card.append(links);

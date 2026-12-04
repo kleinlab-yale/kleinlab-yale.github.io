@@ -72,6 +72,16 @@ content:
             label: Update
             type: text
             required: true
+          - name: title
+            label: Headline (optional)
+            type: string
+          - name: image
+            label: News photo (optional)
+            type: image
+          - name: alt
+            label: Photo description
+            type: string
+            description: Describe the photo when a news photo is included.
           - name: links
             label: Related links
             type: object
