@@ -49,10 +49,11 @@
 .news-items h3 { font-size: clamp(1.4rem, 2vw, 1.95rem); }
 .news-items p { margin: .65rem 0 .7rem; color: var(--muted); }
 .contact { padding-top: clamp(3.7rem, 6.2vw, 6rem); }
-.contact-main { display: grid; grid-template-columns: .91fr 1fr; column-gap: clamp(3rem, 9vw, 10rem); align-items: end; padding-bottom: clamp(3rem, 5vw, 5rem); }
+.contact-main { display: grid; grid-template-columns: .91fr 1fr; column-gap: clamp(3rem, 9vw, 10rem); align-items: start; padding-bottom: clamp(3rem, 5vw, 5rem); }
 .contact-main .eyebrow { color: #b6c5e8; margin-bottom: .85rem; }
-.contact-main p:not(.eyebrow) { color: #cbd1df; max-width: 29rem; }
-.contact-email { display: inline-block; margin-top: .5rem; font-size: clamp(1.15rem, 2vw, 1.9rem); text-underline-offset: .19em; text-decoration-thickness: 1px; color: #e0e7ff; }
+.contact-main .contact-details { color: #cbd1df; }
+.contact-main .contact-details strong { color: #f5f6ff; }
+.contact-main .contact-links a { color: #e0e7ff; }
 .contact .footer-base { color: #bec7dc; border-color: #44495d; }
 .footer-base .brand img { height: 2rem; }
 @media (min-width: 48.01rem) and (max-width: 72rem) {

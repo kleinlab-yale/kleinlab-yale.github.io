@@ -92,6 +92,11 @@ section[id], footer[id] { scroll-margin-top: 1rem; }
 .inline-link:hover { text-decoration-thickness: 2px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.95rem; padding: .72rem 1.35rem; border-radius: .3rem; font-size: .9375rem; font-weight: 650; text-decoration: none; }
 .section { padding-block: clamp(4.25rem, 7.6vw, 7.75rem); }
+.contact-details { min-width: 0; display: grid; gap: .85rem; font-style: normal; line-height: 1.5; }
+.contact-details strong { font-weight: 650; }
+.contact-name { display: block; margin-bottom: .22rem; font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1.2; letter-spacing: -.025em; }
+.contact-links { display: grid; justify-items: start; gap: .27rem; }
+.contact-links a { max-width: 100%; overflow-wrap: anywhere; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .footer-base { border-top: 1px solid; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.7rem; }
 .footer-base small { font-size: .8125rem; }
 .skip { position: absolute; z-index: 9; top: .75rem; left: .75rem; padding: .55rem 1rem; background: white; color: #13192d; transform: translateY(-200%); }
