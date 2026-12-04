@@ -47,7 +47,7 @@ After setup, open Pages CMS in your phone browser (you can bookmark it).
 
 1. Open **Lab photos** and add an item under **Photos**.
 2. Select/upload a photo, add a caption, and write a short image description for screen readers.
-3. Optionally add a date and a related link. Put the newest entry first.
+3. Optionally add a date and a related link. Add the newest photo at the end of the list.
 4. Save the changes. The editor commits to GitHub; wait for GitHub Pages to finish publishing, then refresh the site.
 
 Use JPG/JPEG, PNG, WebP, GIF, or AVIF. Convert HEIC to JPEG before upload; HEIC is deliberately excluded because it is not consistently supported by browsers. Resize large phone photos to about 1600–2000 pixels across when practical. Images are displayed in 4:3 frames.
@@ -101,4 +101,4 @@ Credit tools, games, and other developed resources to **KLAY** (Klein Lab at Yal
 
 ## Homepage latest news
 
-The first item in `content/news.json` appears beneath the visits counter in the introduction, including its related links. All items also appear in News. In CMS, keep the newest update at the top of Lab news; no separate homepage edit is needed.
+The first item in `content/news.json` appears beneath the visits counter with a short summary and its related links. Add an optional `summary` in CMS; otherwise the site creates a short preview automatically. Full descriptions and dates appear in News, without photos. Keep gallery captions to a short sentence and put photos in `content/lab.json`. News links can point directly to a gallery photo: `https://kleinlab-yale.github.io/lab-photos.html#photo-FILENAME` (use the image filename without its extension). Keep the newest update at the top of Lab news; no separate homepage edit is needed.

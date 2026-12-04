@@ -61,21 +61,14 @@
   };
   const renderNews = (data) => {
     const items = requireItems(data, "items", item => text(item.date) && text(item.text)
-      && (!text(item.image) || (safeImage(item.image) && text(item.alt)))
       && (item.links == null || (Array.isArray(item.links) && item.links.every(value => value && text(value.label) && safeLink(value.url)))));
     const createCard = (item, tag = "li") => {
       const card = node(tag, "news-item");
       card.append(node("span", "news-date", item.date));
       if (text(item.title)) card.append(node("h3", "news-title", item.title));
-      card.append(node("p", "news-text", item.text));
-      if (tag === "li" && safeImage(item.image)) {
-        const fullPhoto = node("a", "news-photo-link");
-        fullPhoto.href = safeImage(item.image);
-        fullPhoto.target = "_blank";
-        fullPhoto.rel = "noopener";
-        fullPhoto.append(photo(item.image, item.alt, "news-photo"));
-        card.append(fullPhoto);
-      }
+      const fullText = text(item.text);
+      const excerpt = fullText.length > 180 ? fullText.slice(0, 170).replace(/\s+\S*$/, "") + "…" : fullText;
+      card.append(node("p", "news-text", tag === "article" ? text(item.summary) || excerpt : fullText));
       const links = node("div", "news-links");
       (item.links || []).forEach(value => links.append(link(value.url, value.label)));
       if (links.children.length) card.append(links);
@@ -113,6 +106,8 @@
     const visibleItems = limit > 0 ? newestFirst.slice(0, limit) : newestFirst;
     const cards = visibleItems.map(item => {
       const card = node("figure", "lab-photo");
+      // A stable photo address lets news link to this moment in the full gallery.
+      card.id = "photo-" + safeImage(item.image).split("/").pop().replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]/g, "-");
       card.append(photo(item.image, item.alt, "lab-photo-image"));
       const caption = node("figcaption", "lab-photo-caption");
       if (text(item.date)) caption.append(node("span", "news-date", item.date));
@@ -123,6 +118,13 @@
     });
     gallery.replaceChildren(...cards);
     gallery.hidden = cards.length === 0;
+    // The gallery arrives after the browser initially tries to follow the URL fragment.
+    const targetId = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    const target = cards.find(card => card.id === targetId);
+    if (target) {
+      target.className += " lab-photo-selected";
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    }
     const galleryStatus = document.getElementById("gallery-status");
     if (galleryStatus) {
       galleryStatus.textContent = cards.length ? "" : "New photos from the lab will appear here.";

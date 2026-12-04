@@ -33,6 +33,7 @@ content:
             label: Caption
             type: text
             required: true
+            description: Keep this to a short sentence. Put the full story in Lab news.
           - name: alt
             label: Image description
             type: string
@@ -57,7 +58,7 @@ content:
     fields:
       - name: items
         label: Updates (newest first)
-        description: The first update also appears as Latest news below the homepage introduction. Add new updates at the top.
+        description: The first update is previewed as Latest news below the homepage introduction. Keep photos in Lab photos and link to them here. Add new updates at the top.
         type: object
         list:
           collapsible:
@@ -75,13 +76,10 @@ content:
           - name: title
             label: Headline (optional)
             type: string
-          - name: image
-            label: News photo (optional)
-            type: image
-          - name: alt
-            label: Photo description
+          - name: summary
+            label: Homepage summary (optional)
             type: string
-            description: Describe the photo when a news photo is included.
+            description: One short sentence for Latest news. The full update stays in News; if omitted, a short preview is used automatically.
           - name: links
             label: Related links
             type: object
