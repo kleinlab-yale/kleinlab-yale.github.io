@@ -117,9 +117,14 @@
       ]
     },
     {
-      "date": "January 2026",
-      "text": "Nature Communications paper accepted, describing the structural basis for regulating oncogene ROS1 activity.",
-      "links": []
+      "date": "February 17, 2026",
+      "text": "KLAY’s study showing that ROS1 activation requires both receptor clustering and a conformational switch was published in Nature Communications.",
+      "links": [
+        {
+          "label": "Read the Nature Communications paper",
+          "url": "https://www.nature.com/articles/s41467-026-69630-7"
+        }
+      ]
     },
     {
       "date": "December 2025",
