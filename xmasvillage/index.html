@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#253c39" />
+    <meta
+      name="description"
+      content="Explore fourteen winter miniatures. Search hidden rooms, solve four Christmas stories and follow a fox through Starfall Wood."
+    />
+    <title>Xmas Village · Holly Green & Linden Lane</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232c4742'/%3E%3Cpath d='M8 20 20 9l12 11M11 19v13h18V19m-12 13V22h6v10' fill='none' stroke='%23f1dfb4' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-0DNCBXCY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1wlhCkX.css">
+  <meta property="og:type" content="website">
+<meta property="og:title" content="Xmas Village">
+<meta property="og:description" content="Meet the neighbours of Holly Green. Wind the Chapel clock, bake pies and follow huge footprints into the woods.">
+<meta property="og:image" content="https://kleinlab-yale.github.io/xmasvillage/holly-green.jpg">
+<meta property="og:url" content="https://kleinlab-yale.github.io/xmasvillage/">
+</head>
+  <body>
+    <main id="lane">
+      <canvas
+        id="street"
+        aria-label="Interactive 3D winter village. Drag to turn the view. Walk with WASD, arrow keys or the thumbstick."
+        tabindex="0"
+      ></canvas>
+      <div class="vignette"></div>
+      <div class="hud">
+        <header>
+          <div class="brand">
+            <i data-icon="emblem"></i>
+            <div>
+              <h1>Xmas Village</h1>
+              <span id="location">Linden Lane</span>
+            </div>
+          </div>
+          <nav class="rounds" aria-label="View and sound">
+            <button class="dress-up" data-act="wardrobe" title="My avatar" aria-label="My avatar">
+              <i data-icon="hanger"></i><span>My avatar</span>
+            </button>
+            <button
+              data-act="camera"
+              title="First person"
+              aria-label="First person"
+              data-icon="eye"
+              hidden
+            ></button>
+            <button
+              id="lighting"
+              data-act="lighting"
+              aria-label="Switch to daylight"
+              title="Switch to daylight"
+              data-icon="sun"
+            ></button>
+            <button
+              id="sound"
+              data-act="sound"
+              aria-label="Turn sound on"
+              title="Turn sound on"
+              data-icon="muted"
+            ></button>
+            <button
+              data-act="help"
+              aria-label="How to explore"
+              title="How to explore"
+              data-icon="help"
+            ></button>
+          </nav>
+        </header>
+        <div id="markers"></div>
+        <nav class="adventure" aria-label="Christmas mystery">
+          <button data-act="journal" title="Christmas journal (J)">
+            <i data-icon="book"></i><span>Journal</span><b></b>
+          </button>
+          <button data-act="atlas" title="Village map (M)"><i data-icon="map"></i><span>Map</span></button>
+          <button data-act="album" title="Cottage collection">
+            <i data-icon="emblem"></i><span>Collection</span>
+          </button>
+        </nav>
+        <div id="stick" class="stick" aria-label="Drag to walk"><div id="thumb"></div></div>
+        <button id="activities" data-act="activities" hidden><i data-icon="magic"></i>Actions</button>
+        <div id="rest" hidden></div>
+        <div id="arrange" hidden>
+          <div id="placement" role="status"></div>
+          <nav>
+            <button data-act="cancel-move" aria-label="Cancel" title="Cancel" data-icon="close"></button>
+            <button data-act="reset-move"><i data-icon="undo"></i>Reset</button>
+            <button data-act="turn"><i data-icon="rotate"></i>Turn</button>
+            <button data-act="save-move" class="primary"><i data-icon="check"></i>Done</button>
+          </nav>
+        </div>
+        <button id="delivery" data-act="delivery" hidden></button>
+        <button id="nearby" data-act="door" hidden></button>
+        <div class="bottom">
+          <div class="guide" id="guide"></div>
+          <nav class="dock" id="actions" aria-label="Visit the cottages"></nav>
+          <div id="extra"></div>
+        </div>
+      </div>
+      <div id="fade"></div>
+      <div id="toast" role="status" hidden></div>
+      <dialog id="wardrobe" aria-labelledby="wardrobe-title"></dialog>
+      <dialog id="menu" aria-labelledby="menu-title"></dialog>
+      <dialog id="help" aria-labelledby="help-title">
+        <button class="close" data-act="close" data-icon="close" aria-label="Close"></button>
+        <i data-icon="emblem"></i>
+        <h2 id="help-title">Explore the village</h2>
+        <p>
+          <strong>Outside</strong> Drag around a house to turn it. Pinch or scroll to zoom. Use the arrows
+          beside its name to visit the next building.
+        </p>
+        <p>
+          <strong>On foot</strong> Drag to look around. Move with the thumbstick, WASD or the arrow keys. Hold
+          Shift to run outside. Tap Map or press M to return from the woods.
+        </p>
+        <p>
+          <strong>At home</strong> Tap a chair to sit or a bed to lie down. Choose Actions to find more to do,
+          meet the neighbors, or try the machinery. Walk up the stairs or choose Upstairs.
+        </p>
+        <p>
+          <strong>Shortcuts</strong> Press E to use a door or an action, C to change the view, and Space for
+          Actions. While seated, drag or use the arrow keys to look around.
+        </p>
+        <p>
+          <strong>Journal</strong> Press J for four Christmas stories. Follow the blue lights beyond Castle
+          Gate for a woodland adventure. Start a supper at Double Oast, pair the school’s music cards or talk
+          to Nell at Hogs Head. Open Map for the trail into Starfall Wood.
+        </p>
+        <p>
+          <strong>Secrets</strong> Look up and down. Brass fittings on the green can lead somewhere
+          unexpected. Stand close and tap the key or open Actions. Your progress saves in this browser.
+        </p>
+        <button class="primary" data-act="close">Back to the village</button>
+      </dialog>
+      <div id="loading">
+        <i data-icon="emblem"></i>
+        <h2>Xmas Village</h2>
+        <p id="load-note">Opening the cottages…</p>
+        <progress max="1" value=".1"></progress>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+Xmas Village
+
+Play at https://kleinlab-yale.github.io/xmasvillage/
+J opens the journal. M opens the map. For the woodland story, select Tracks in the pines.
+
+To build both the web edition and the standalone offline HTML, use Node.js 22.12+ and zip.
+
+    unzip source.zip -d project
+    cd project
+    npm ci
+    npm test
+    npm run build
+
+The archive includes the game code, the guide, snapshots and textures.
