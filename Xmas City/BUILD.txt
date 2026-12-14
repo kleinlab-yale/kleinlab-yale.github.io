@@ -1,0 +1,22 @@
+Christmas in the City
+
+Play in Chrome at https://kleinlab-yale.github.io/Xmas%20City/
+Open the map with M and the journal with J.
+
+The source.zip file includes the editable game, build scripts, tests, and
+guide. The published images and notices are shared with the game here.
+To reproduce the project, run these commands from this Xmas City folder
+with Node.js 22.12+ or Node.js 24, npm, and unzip available.
+
+    unzip source.zip -d project
+    mkdir -p project/public
+    cp -R collection collection.json studio textures NOTICES.txt project/public/
+    cd project
+    npm ci
+    npm test
+    npm run build
+    npm run portable
+
+The static web build goes to dist/ and the offline single-file build goes to
+Play/. Run npm run dev to use the development server. See README.md inside the
+archive for gameplay controls, credits and help with the optional browser tests.

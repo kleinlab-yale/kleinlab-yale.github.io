@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1d34" />
+    <title>Christmas in the City · Palace Square</title>
+    <meta
+      name="description"
+      content="Explore a snow-covered miniature city, meet the neighbors and solve three Christmas mysteries. An independent fan game inspired by Department 56."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172743'/%3E%3Cpath d='m20 2 4 12 13 1-10 8 3 13-10-7-10 7 3-13-10-8 13-1Z' fill='%23ffcf7e'/%3E%3C/svg%3E"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #101c30;
+        color: #fff4d3;
+      }
+      #game {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+        touch-action: none;
+      }
+      #curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: radial-gradient(circle at 50% 28%, #263f60, #0c1728);
+        display: grid;
+        place-content: center;
+        text-align: center;
+        transition: opacity 0.32s;
+        font:
+          30px Georgia,
+          serif;
+      }
+      #curtain small {
+        margin-top: 20px;
+        letter-spacing: 0.13em;
+        color: #ecc584;
+        text-transform: uppercase;
+        font: 12px sans-serif;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-C5r576l8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BGPxRRnU.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DCwvWOOG.css">
+  </head>
+  <body>
+    <div id="curtain">Christmas in the City<small>Lighting Palace Square…</small></div>
+    <canvas
+      id="game"
+      aria-label="Christmas in the City. Walk using WASD or the arrow keys. Drag to look around."
+      tabindex="0"
+    ></canvas>
+    <div id="hud">
+      <div id="shade"></div>
+      <header>
+        <button id="avatar" aria-label="Change avatar" title="Change avatar (V)">
+          <div class="readout">
+            <div><strong id="level">Level 1</strong><small id="xp">0 / 100 XP</small></div>
+            <div class="track"><i id="fill"></i></div>
+          </div>
+          <span class="frame"
+            ><canvas id="portrait" width="196" height="196"></canvas><i data-icon="hanger"></i
+          ></span>
+        </button>
+        <button id="place" title="Open city map (M)">
+          <span class="wordmark">Christmas in the City</span>
+          <span class="ribbon"><i></i><span id="area">Palace Square</span><i></i></span>
+        </button>
+        <nav aria-label="Game controls">
+          <button
+            id="book"
+            aria-label="Mystery journal"
+            title="Mystery journal (J)"
+            data-icon="book"
+          ></button>
+          <button id="album" aria-label="Collection" title="Collection (C)" data-icon="album"></button>
+          <button id="sound" aria-label="Turn sound on" title="Turn sound on" data-icon="muted"></button>
+          <button id="options" aria-label="Game menu" title="Game menu (Esc)" data-icon="gear"></button>
+        </nav>
+      </header>
+      <button id="lead" aria-label="Follow the current clue" title="Walk to the next clue" hidden>
+        <span>!</span>
+      </button>
+      <span id="guest" hidden>Friend</span>
+      <div id="notifications" role="status"></div>
+      <button id="quest" aria-label="Current mystery">
+        <div class="questTop">
+          <span class="stamp" data-icon="ticket"></span>
+          <div>
+            <span class="eyebrow" id="chapter">Mystery 01</span
+            ><strong id="caseTitle">The Lost Tickets</strong>
+          </div>
+          <i data-icon="chevron"></i>
+        </div>
+        <span id="nextStep"></span>
+      </button>
+      <button id="stick" aria-label="Walk by dragging"><span></span></button>
+      <aside id="caseNote" role="status" aria-live="polite" hidden>
+        <button id="stow" aria-label="Put clue in journal" data-icon="close"></button>
+        <div class="noteLabel"><span id="seal"></span><span id="evidenceTitle"></span></div>
+        <p id="evidenceText"></p>
+        <button id="goNext">
+          <span data-icon="walk"></span><span><small>Follow clue</small><strong id="nextGoal"></strong></span
+          ><span data-icon="chevron"></span>
+        </button>
+      </aside>
+      <button id="insideClue" hidden><i data-icon="pin"></i><span></span><i data-icon="chevron"></i></button>
+      <div id="context">
+        <div id="tips">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+          ><span><i data-icon="mouse"></i> Drag to look</span><span><kbd>E</kbd> Interact</span>
+        </div>
+        <button id="action" hidden></button>
+      </div>
+      <button id="map" aria-label="City map and fast travel" title="City map and fast travel (M)">
+        <canvas width="392" height="392" id="compass"></canvas><b>N</b><span data-icon="map"></span>
+      </button>
+      <button id="piece" hidden></button>
+      <section id="dispatch" hidden aria-label="Fire station"></section>
+      <canvas
+        id="driveMap"
+        width="480"
+        height="328"
+        aria-label="Engine 5 route and checkpoints"
+        hidden
+      ></canvas>
+      <div id="fest" hidden>
+        <span class="eyebrow"></span><strong></strong><small></small><button id="festSong" hidden></button>
+      </div>
+      <div id="bankLine" hidden></div>
+      <button id="atBank" hidden><i data-icon="book"></i>Visit Scrooge</button>
+      <button id="instrument" hidden><i data-icon="piano"></i><span>Play the organ</span></button>
+      <div id="call" hidden><strong></strong><small></small></div>
+      <button id="work" hidden></button>
+      <button id="tableSeat" hidden><i data-icon="people"></i>Join a table</button>
+      <aside id="chat" hidden aria-live="polite">
+        <strong></strong>
+        <p></p>
+        <button id="ask"></button>
+      </aside>
+      <section id="orders" aria-label="Work at the counter" hidden>
+        <div id="ticket"></div>
+        <button id="endShift">Back to shop</button>
+        <div id="prep"></div>
+      </section>
+      <div id="telescope" hidden></div>
+      <div id="lap" hidden><strong id="lapScore"></strong><small id="lapTime"></small></div>
+      <div id="iceChart" aria-label="Skating course" hidden></div>
+      <button id="leave" hidden><i data-icon="door"></i> Leave</button>
+    </div>
+    <dialog id="panel"></dialog>
+    <dialog id="outfits" aria-labelledby="wardrobe-title"></dialog>
+  </body>
+</html>
