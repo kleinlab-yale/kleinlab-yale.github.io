@@ -89,7 +89,7 @@ The preparation page runs in the browser. It caps the longest image edge at 1800
 
 The photo preparation page supports original, square, landscape, portrait, and wide crops. Select a shape, zoom, and drag the preview or use the position sliders. Choose a filter, then tap Save photo, choose Photos or On My iPhone, and upload that copy in CMS. Reset edits returns to the original crop and color. The downloaded file includes the crop and filter, capped at 1800 pixels and 1.8 MB.
 
-The Games section links to Chessmate, Town Lyfe, and Mummy 1971. Edit titles, descriptions, and links in the Games form in CMS (`content/games.json`).
+Use the Games form in CMS (`content/games.json`) to edit titles, descriptions, links, and display order. Put the newest games first. Keep the Games section in `index.html` in sync for visitors whose browsers cannot load the JSON.
 
 ## Saving edited photos on iPhone
 

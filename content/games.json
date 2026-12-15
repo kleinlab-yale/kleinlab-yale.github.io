@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "title": "Hogwarts",
+      "description": "Explore the castle in 3D and solve the mystery of the lost constellation, solo or with a friend.",
+      "url": "https://kleinlab-yale.github.io/hogwarts/",
+      "linkLabel": "Play Hogwarts"
+    },
+    {
+      "title": "Xmas City",
+      "description": "Meet the neighbors and solve three Christmas mysteries in a snowy 3D city.",
+      "url": "https://kleinlab-yale.github.io/xmascity/",
+      "linkLabel": "Play Xmas City"
+    },
+    {
+      "title": "Xmas Village",
+      "description": "Search hidden rooms in a 3D village and follow a fox into Starfall Wood.",
+      "url": "https://kleinlab-yale.github.io/xmasvillage/",
+      "linkLabel": "Play Xmas Village"
+    },
+    {
       "title": "Chessmate",
       "description": "Your chess home: play chess in your browser.",
       "url": "https://kleinlab-yale.github.io/Chessmate/",
@@ -11,12 +29,6 @@
       "description": "A cozy 2D town game: explore Boba Bay and enjoy life around town.",
       "url": "https://kleinlab-yale.github.io/bobabay/",
       "linkLabel": "Play Boba Bay"
-    },
-    {
-      "title": "Town Lyfe",
-      "description": "A 3D town game: explore the town or save the universe.",
-      "url": "https://kleinlab-yale.github.io/TownLyfe/",
-      "linkLabel": "Play Town Lyfe"
     },
     {
       "title": "Mummy 1971",
