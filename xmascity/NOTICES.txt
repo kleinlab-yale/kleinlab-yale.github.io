@@ -10,7 +10,16 @@ The optional bank ledger puzzle and caroling outing are original game scenes ins
 
 Music and sound
 
-Web Audio synthesizes the instruments, wordless quartet and sound effects locally. The game uses its own arrangements of the following music.
+Web Audio synthesizes the instruments, wordless quartet, footsteps and snowball throws and impacts locally. The game uses its own arrangements of the following music.
+
+Snowball Club laughter uses trimmed, filtered, level-adjusted mono excerpts of these Freesound recordings released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+R16-05-Children Laughing.wav by craigsmith (giggles 1–4)
+https://freesound.org/people/craigsmith/sounds/479837/
+Child's laugh 1 - medyk3D.wav by medyk3D (giggle 5)
+https://freesound.org/people/medyk3D/sounds/616088/
+Kids laughing by kikorurelas (giggle 6 and the group celebration)
+https://freesound.org/people/kikorurelas/sounds/642516/
 
 Palace Theatre — Dance of the Sugar Plum Fairy from The Nutcracker by Pyotr Ilyich Tchaikovsky. Score reference, Dance of the Candy Fairy, piano duet arranged by E. Langer, edited by Constantin Sternberg (G. Schirmer, 1918).
 https://commons.wikimedia.org/wiki/File:Dance_of_the_Candy_Fairy_Peter_Ilyich_Tchaikovsky_1918_Piano_Duet.pdf
