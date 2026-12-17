@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e2721">
+<title>Westport · Style Challenge &amp; Riverfront Barista</title>
+<link rel="icon" href="assets/pine.svg">
+<link rel="stylesheet" href="westport.css?v=aa729255f209">
+<link rel="license" href="credits.txt">
+<meta name="description" content="Walk along the Westport riverfront, make coffee, care for pets and enter a Main Street fashion show. Play solo or host up to five friends.">
+</head>
+<body>
+<div id="game">
+ <canvas id="scene" aria-label="Walk around Westport, its shops, pet shelter and café"></canvas>
+ <header></header>
+ <aside></aside>
+ <button id="mark" data-route hidden></button>
+ <button id="edge" data-route hidden></button>
+ <div id="reticle"></div>
+ <div id="action"></div>
+ <div id="news" role="status"></div>
+ <div id="hint"></div>
+ <div id="fashion" hidden></div>
+ <div id="joystick"><i></i></div>
+ <button id="touchUse" aria-label="Interact">E</button>
+ <dialog></dialog>
+ <div id="loading"><img src="assets/pine.svg" alt=""><strong>Westport</strong><span>Opening the shops…</span></div>
+</div>
+<script type="module" src="westport.js?v=355a29e208b7"></script>
+</body>
+</html>
