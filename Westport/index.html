@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0e2721">
+<meta name="theme-color" content="#311122">
 <title>Westport · Main Street Runway</title>
 <meta name="description" content="Style an outfit, bring your pet down the runway, or earn your first paycheck at the riverfront café. Play solo or with friends in 3D Westport.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Westport · Main Street Runway">
+<meta property="og:title" content="Play Westport with friends">
 <meta property="og:description" content="Style an outfit, bring your pet down the runway, or earn your first paycheck at the riverfront café. Play solo or with friends in 3D Westport.">
-<meta property="og:url" content="https://kleinlab-yale.github.io/Westport/">
-<meta property="og:image" content="https://kleinlab-yale.github.io/Westport/assets/westport-social.jpg">
+<meta property="og:site_name" content="Westport">
+<meta property="og:image" content="https://kleinlab-yale.github.io/Westport/assets/westport-invite.jpg">
+<meta property="og:image:secure_url" content="https://kleinlab-yale.github.io/Westport/assets/westport-invite.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="840">
-<meta property="og:image:alt" content="Three players in pink, navy and black dresses pose with a puppy and kitten on Westport’s Main Street runway.">
+<meta property="og:image:alt" content="Three friends in Christmas sweaters pose with a puppy and kitten on the Westport runway.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Westport · Main Street Runway">
+<meta name="twitter:title" content="Play Westport with friends">
 <meta name="twitter:description" content="Style an outfit, bring your pet down the runway, or earn your first paycheck at the riverfront café. Play solo or with friends in 3D Westport.">
-<meta name="twitter:image" content="https://kleinlab-yale.github.io/Westport/assets/westport-social.jpg">
-<meta name="twitter:image:alt" content="Three players in pink, navy and black dresses pose with a puppy and kitten on Westport’s Main Street runway.">
+<meta name="twitter:image" content="https://kleinlab-yale.github.io/Westport/assets/westport-invite.jpg">
+<meta name="twitter:image:alt" content="Three friends in Christmas sweaters pose with a puppy and kitten on the Westport runway.">
 <link rel="apple-touch-icon" sizes="256x256" href="assets/westport-icon.png">
 <meta name="apple-mobile-web-app-title" content="Westport">
 <link rel="icon" href="assets/pine.svg">
-<link rel="stylesheet" href="westport.css?v=81ec35879248">
+<link rel="stylesheet" href="westport.css?v=1220b4e40d5d">
 <link rel="license" href="credits.txt">
 </head>
 <body>
@@ -41,8 +42,11 @@
  <div id="joystick"><i></i></div>
  <button id="touchUse" aria-label="Interact">E</button>
  <dialog></dialog>
- <div id="loading"><img src="assets/pine.svg" alt=""><strong>Westport</strong><span>Opening the shops…</span></div>
+ <div id="loading" role="status"><strong>Westport</strong><span>Opening the town…</span></div>
 </div>
-<script type="module" src="westport.js?v=2d65cba1c01b"></script>
+<script>
+ if(new URLSearchParams(location.search).has('room'))document.querySelector('#loading span').textContent='Opening your invite…'
+</script>
+<script type="module" src="westport.js?v=73093b64c4b8"></script>
 </body>
 </html>
