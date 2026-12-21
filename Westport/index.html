@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" sizes="256x256" href="assets/westport-icon.png">
 <meta name="apple-mobile-web-app-title" content="Westport">
 <link rel="icon" href="assets/pine.svg">
-<link rel="stylesheet" href="westport.css?v=bf87ff005a33">
+<link rel="stylesheet" href="westport.css?v=a13cf71eca73">
 <link rel="license" href="credits.txt">
 </head>
 <body>
@@ -42,12 +42,13 @@
  <nav id="travel" aria-label="Travel"></nav>
  <div id="joystick"><i></i></div>
  <button id="touchUse" aria-label="Interact">E</button>
+ <output id="balances" aria-label="Westport wallet" aria-live="polite" aria-atomic="true"></output>
  <dialog></dialog>
  <div id="loading" role="status"><strong>Westport</strong><span>Opening the town…</span></div>
 </div>
 <script>
  if(new URLSearchParams(location.search).has('room'))document.querySelector('#loading span').textContent='Opening your invite…'
 </script>
-<script type="module" src="westport.js?v=13a1f0e9a75c"></script>
+<script type="module" src="westport.js?v=7810a3854f7b"></script>
 </body>
 </html>
