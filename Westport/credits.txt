@@ -4,7 +4,9 @@ An unofficial creative interpretation of the riverfront by downtown Westport's S
 
 The game uses original mesh geometry, procedural surfaces, articulated faces and a spring lattice for fabric motion. Poly Haven provides the [kitchen wood](https://polyhaven.com/a/kitchen_wood), [wood floor](https://polyhaven.com/a/wood_floor) and [Comfy Café HDR lighting](https://polyhaven.com/a/comfy_cafe) under CC0. The light probe is used for materials and reflections. All views are rendered in 3D. Three.js, its HDRLoader and Reflector along with DM Sans and qrcode-generator have local licenses in `vendor/`.
 
-The local sound effects in `assets/reactions.wav` use short, filtered excerpts from [Edo.pt2’s dog barks](https://commons.wikimedia.org/wiki/File:Ladrido_perro.ogg) (CC0), [Heismark’s cat meows](https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg) (public domain) and [Amada44’s applause](https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Applause_after_a_concert.ogg) (CC0). The browser synthesizes the music and remaining effects. The standalone build embeds these sounds for offline play.
+The local sound effects in `assets/reactions.wav` use short, filtered excerpts from [Edo.pt2’s dog barks](https://commons.wikimedia.org/wiki/File:Ladrido_perro.ogg) (CC0), [Heismark’s cat meows](https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg) (public domain) and [Amada44’s applause](https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Applause_after_a_concert.ogg) (CC0). The browser synthesizes the regular score. The standalone build embeds the sounds for offline play.
+
+The Golden Crab mix in `assets/golden-crab.mp3` uses the supplied CrabDance voice memo from 6.5 seconds onward, including the song, speech and audience. It adds original electrical and impact effects and synthesized announcer calls made with Kokoro. The recording is separate from the CC0 assets. Confirm rights to the recording before public distribution.
 
 vendor/THREE-LICENSE.txt
 The MIT License
