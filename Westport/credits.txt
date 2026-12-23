@@ -10,6 +10,8 @@ The local sound effects in `assets/reactions.wav` use short, filtered excerpts f
 
 The Golden Crab mix in `assets/golden-crab.mp3` uses the supplied CrabDance voice memo from 6.5 seconds onward, including the song, speech and audience. It adds original electrical and impact effects and synthesized announcer calls made with Kokoro. The recording is separate from the CC0 assets. Confirm rights to the recording before public distribution.
 
+The in-game edition of [Afterglow](https://github.com/kleinlab-yale/afterglow/tree/65f86db7dc7257e60d8efb49d51336c9216b0080) includes the original puzzles, wardrobe, side games and artwork. Westport supplies the device frame, reward tracking and Locket cards.
+
 vendor/THREE-LICENSE.txt
 The MIT License
 
