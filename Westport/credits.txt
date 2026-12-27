@@ -8,6 +8,8 @@ The game uses original mesh geometry, procedural surfaces, articulated faces and
 
 The local sound effects in `assets/reactions.wav` use short, filtered excerpts from [Edo.pt2’s dog barks](https://commons.wikimedia.org/wiki/File:Ladrido_perro.ogg) (CC0), [Heismark’s cat meows](https://commons.wikimedia.org/wiki/File:GettingOutImpatient.ogg) (public domain) and [Amada44’s applause](https://commons.wikimedia.org/wiki/File:Sound_Effects_-_Applause_after_a_concert.ogg) (CC0). The browser synthesizes the regular score. The standalone build embeds the sounds for offline play.
 
+The three original eight-second TicToc instrumentals in `assets/tictoc-0.wav`, `assets/tictoc-1.wav` and `assets/tictoc-2.wav` were generated for Westport with Sound. Each uses the game’s music volume and mute settings.
+
 The Golden Crab mix in `assets/golden-crab.mp3` uses the supplied CrabDance voice memo from 6.5 seconds onward, including the song, speech and audience. It adds original electrical and impact effects and synthesized announcer calls made with Kokoro. The recording is separate from the CC0 assets. Confirm rights to the recording before public distribution.
 
 The in-game edition of [Afterglow](https://github.com/kleinlab-yale/afterglow/tree/65f86db7dc7257e60d8efb49d51336c9216b0080) includes the original puzzles, wardrobe, side games and artwork. Westport supplies the device frame, reward tracking and Locket cards.
