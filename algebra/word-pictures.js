@@ -14,6 +14,7 @@
 
   function ages({years,multiple,gap}) {
     const unit = `<span class="wp-unit">${x} − ${years}</span>`;
+    const pair = `<button type="button" class="wp-unit wp-pair" aria-pressed="false">${x} − ${years}</button>`;
     const add = `<span class="wp-plus">+${years}</span>`;
     // Put the added years at the same end of each bar. The unmatched
     // boxes stay stacked under the bracket at both points in time.
@@ -22,12 +23,12 @@
         <span>${x} is Steve’s age today.</span>
       </div>
       <div class="wp-bars" style="--wp-count:${multiple}">
-        <strong><span aria-hidden="true">👦</span> Steve</strong>${add}${unit}
+        <strong><span aria-hidden="true">👦</span> Steve</strong>${add}${pair}
         <span class="wp-bracket">${gap} years</span>
-        <strong><span aria-hidden="true">👩</span> Anita</strong>${add}${unit.repeat(multiple)}
+        <strong><span aria-hidden="true">👩</span> Anita</strong>${add}${pair}${unit.repeat(multiple-1)}
       </div>
       <div class="wp-note" aria-live="polite">
-        <span>${multiple===2?'The extra box shows':'The '+(multiple-1)+' extra boxes show'} the ${gap}-year gap.</span>
+        <span>Tap a purple box to cross out the matching pair.</span>
         <span>Both gain ${years} years. The gap stays ${gap} years.</span>
       </div>
     </div>`;
@@ -42,21 +43,25 @@
   function garden(q,stage) {
     const length = measure(stage && q.length ? q.length : 'x') + ' ft';
     const width = measure(q.width)+' ft';
+    // The grid shows one row per foot, including a partial last row.
+    const [whole,top,bottom]=q.width.split(/[ /]/).map(Number);
+    const rows=whole+top/bottom;
+    const side = (id, kind, value, repeat='') => `<button type="button" data-edge="${id}" aria-pressed="false" class="wp-side wp-${kind} ${repeat}"><span>${value}</span></button>`;
     return `<div class="wp-model wp-garden" data-wp-view="${stage ? 1 : 0}">
       ${tabs('See the rectangle’s measurements',['Area','Perimeter'],stage ? 1 : 0)}
       <div class="wp-plot">
-        <span class="wp-side wp-long">${length}</span>
-        <span class="wp-side wp-short">${width}</span>
-        <div class="wp-lawn">${flowers}
-          <strong><span>${q.area} ft²</span><span>All 4 sides</span></strong>
+        ${side('top','long',length)}
+        ${side('left','short',width)}
+        <div class="wp-lawn" style="--wp-rows:${rows};--wp-cols:${q.area/rows}">${flowers}
+          <strong><span>${q.area} ft²</span><span>0 of 4</span></strong>
           ${flowers}
         </div>
-        <span class="wp-side wp-short wp-repeat">${width}</span>
-        <span class="wp-side wp-long wp-repeat">${length}</span>
+        ${side('right','short',width,'wp-repeat')}
+        ${side('bottom','long',length,'wp-repeat')}
       </div>
       <div class="wp-note" aria-live="polite">
         <span>Area counts square feet inside.</span>
-        <span>Perimeter measures feet around the edge.</span>
+        <span>Trace around the edge or tap each side.</span>
       </div>
     </div>`;
   }
@@ -64,14 +69,93 @@
   function draw(q,stage=0) {
     return q.id==='ages' ? ages(q) : q.id==='garden' ? garden(q,stage) : '';
   }
-  function bind(root) {
-    const model=root.matches('.wp-model') ? root : root.querySelector('.wp-model');
+  const modelFor=root=>root.matches('.wp-model') ? root : root.querySelector('.wp-model');
+  function focus(root,q,i,accepted){
+    const model=modelFor(root);
     if(!model)return;
+    const ages=q.id==='ages';
+    const name=(ages ? ['steve','then','anita','pair','gap'] : q.stage ? ['walk','half'] : ['length','inside','width','area'])[i];
+    const change=model.dataset.focus!==name;
+    model.dataset.focus=name;
+    if(change) {
+      if(ages && i<3)model.classList.remove('wp-crossed');
+      model.querySelector(`[data-wp-tab="${ages ? +(i===0) : +q.stage}"]`).click();
+    }
+    if(ages && (i===3 && accepted || i===4 && change))model.classList.add('wp-crossed');
+    model.refreshPicture();
+  }
+  function bind(root,q) {
+    const model=modelFor(root);
+    if(!model)return;
+    const note=model.querySelector('.wp-note');
+    const around=()=>model.dataset.wpView==='1';
+    const nodes=selector=>Array.from(model.querySelectorAll(selector));
     const buttons=model.querySelectorAll('[data-wp-tab]');
     for(const button of buttons)button.onclick=()=>{
       model.dataset.wpView=button.dataset.wpTab;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      model.refreshPicture();
     };
+    if(model.classList.contains('wp-ages')){
+      const pairs=nodes('.wp-pair');
+      pairs.forEach(b=>b.onclick=()=>{
+        model.classList.toggle('wp-crossed');
+        model.refreshPicture();
+      });
+      model.refreshPicture=()=>{
+        const crossed=model.classList.contains('wp-crossed');
+        pairs.forEach(b=>{
+          b.setAttribute('aria-pressed',String(crossed));
+          b.setAttribute('aria-label',crossed?'Restore both matching boxes':'Cross out both matching boxes');
+        });
+        note.firstElementChild.textContent=crossed?
+          `${q.multiple-1} extra boxes = ${q.gap} years. Tap to restore.`:
+          ({then:`Go back ${q.years} years. Each box is Steve’s age then.`,anita:'Count the boxes in Anita’s row.'}[model.dataset.focus]||
+          'Tap a purple box to cross out the matching pair.');
+        note.lastElementChild.textContent=crossed?`Both gain ${q.years}. The gap stays ${q.gap} years. Tap to restore.`:
+          `Both gain ${q.years} years. Tap a purple box to compare.`;
+      };
+    }else{
+      const plot=model.querySelector('.wp-plot'), lawn=plot.querySelector('.wp-lawn');
+      const sides=nodes('[data-edge]'), traced=new Set();
+      model.refreshPicture=()=>{
+        const label={length:'The missing side is measured in feet.',width:'The short side gives the width in feet.',inside:'How many square feet cover the inside?',area:'Area counts square feet inside.'};
+        note.firstElementChild.textContent=label[model.dataset.focus]||label.area;
+        const half=model.dataset.focus==='half';
+        note.lastElementChild.textContent=traced.size===4?'2 lengths + 2 widths. Tap a side to start again.':
+          half?'Follow a short side and a long side. That’s halfway!':'Trace around the edge or tap each side.';
+        lawn.querySelector('strong span:last-child').textContent=traced.size===4?'✓ 4 of 4':traced.size+' of 4';
+        for(const b of sides){
+          b.disabled=!around();
+          b.setAttribute('aria-label',b.dataset.edge+' '+(b.classList.contains('wp-long')?'length':'width')+' '+b.textContent);
+          b.setAttribute('aria-pressed',String(traced.has(b.dataset.edge)));
+        }
+      };
+      function trace(side,restart){
+        if(restart && traced.size===4)traced.clear();
+        if(traced.has(side))return;
+        traced.add(side);
+        model.refreshPicture();
+      }
+      let finger;
+      function touch(e,first=false){
+        const r=lawn.getBoundingClientRect();
+        const distances=['top','right','bottom','left'].map((name,i)=>[name,Math.abs(r[name]-(i%2?e.clientX:e.clientY))]);
+        const [side,d]=distances.sort((a,b)=>a[1]-b[1])[0];
+        if(d<25 && e.clientX>=r.left-25 && e.clientX<=r.right+25 && e.clientY>=r.top-25 && e.clientY<=r.bottom+25)trace(side,first);
+      }
+      plot.onpointerdown=e=>{
+        if(!around()||!e.isPrimary||e.button!==0)return;
+        finger=e.pointerId;
+        plot.setPointerCapture(finger);
+        const b=e.target.closest('[data-edge]');
+        if(b)trace(b.dataset.edge,true);else touch(e,true);
+      };
+      plot.onpointermove=e=>{if(e.pointerId===finger)touch(e);};
+      plot.onlostpointercapture=()=>{finger=null;};
+      for(const b of sides)b.onclick=e=>{if(!e.detail)trace(b.dataset.edge,true);};
+    }
+    model.refreshPicture();
   }
-  globalThis.WordPictures={draw,bind};
+  globalThis.WordPictures={draw,bind,focus};
 })();

@@ -27,10 +27,65 @@
   white-space: nowrap;
 }
 .sd-title span { text-align: right; }
+.sd-minute {
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: #fff;
+}
+.sd-minute strong { color: #11634c; }
+.sd-pairs {
+  display: grid;
+  grid-template-columns: 65px 1fr 1fr;
+  align-items: center;
+  gap: 3px 6px;
+  margin: 5px auto;
+  max-width: 335px;
+}
+.sd-pairs span {
+  padding: 4px 1px;
+  text-align: center;
+  border-radius: 7px;
+  background: #bcf3df;
+  color: #125a47;
+}
+.sd-pairs .sd-shared { background: #d5ecff; color: #255b98; }
+.sd-objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  margin: 6px 0;
+}
+.sd-objects svg {
+  width: 27px;
+  height: 27px;
+  background: #d1f6e8;
+  border-radius: 7px;
+}
+.sd-objects .sd-away { background: #ffe2eb; }
+.sd-scene .sd-sum {
+  font: 550 18px/1.3 var(--display);
+  margin-bottom: 5px;
+}
+.sd-scene em, .sd-controls b {
+  background: #d3f4e7;
+  color: #075a49;
+  border-radius: 8px;
+  padding: 3px 6px;
+  font-style: normal;
+}
 .sd-pile, .sd-race {
   display: grid;
   height: 97px;
   align-content: space-evenly;
+}
+.sd-distance { margin-left: 73px; position: relative; height: 9px; }
+.sd-distance i {
+  position: absolute;
+  height: 100%;
+  border-inline: 2px solid #b35c09;
+  background: linear-gradient(#b35c09,#b35c09) center/100% 3px no-repeat;
 }
 .sd-key { gap: 16px; }
 .sd-key span::before {
@@ -62,7 +117,7 @@
   font-size: 13px;
   color: #126451;
 }
-.sd-runner + .sd-runner > span { color: #245b9e; }
+.sd-runner ~ .sd-runner > span { color: #245b9e; }
 .sd-runner b { display: block; font-size: 14px; }
 .sd-track .sd-runner-icon {
   display: grid;
@@ -77,19 +132,19 @@
   background: #fff;
   border: 2px solid #38c493;
 }
-.sd-runner + .sd-runner .sd-runner-icon { border-color: #6ab9f9; }
+.sd-runner ~ .sd-runner .sd-runner-icon { border-color: #6ab9f9; }
 .sd-controls {
   padding-top: 7px;
   border-top: 1px solid #d6e9f2;
 }
-.sd-controls b { min-width: 48px; }
+.sd-controls b { min-width: 58px; text-align: center; }
 .sd-controls button {
   box-sizing: border-box;
   display: grid;
   place-content: center;
-  flex: 0 0 38px;
+  flex: 0 0 44px;
   padding: 0;
-  min-height: 38px;
+  min-height: 44px;
   border-radius: 12px;
   border: 2px solid #b4d8ef;
   background: #fff;
@@ -106,7 +161,17 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  height: 38px;
+  height: 44px;
+  touch-action: pan-y;
   accent-color: #137b6b;
   cursor: pointer;
+}
+@media (max-width: 420px) {
+  .sd-pairs { font-size: 12px; grid-template-columns: 51px 1fr 1fr; }
+  .sd-objects svg { width: 21px; height: 21px; }
+}
+@media (max-height: 745px) {
+  #popup:has(.story-demo) { max-height: 95svh; }
+  #popup:has(.story-demo) .dialog-top { padding-block: 9px; }
+  #popup .dialog-body:has(.story-demo) { padding-block: 13px 17px; gap: 10px; }
 }

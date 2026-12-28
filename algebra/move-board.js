@@ -15,6 +15,9 @@
     dispose();
     const {q,id,icon,token,nav,session,onWin,save,notify,pop}=config;
     const first=initial(q,id);
+    const independent=id===12 && !!GroveHomework.match(id,q);
+    const seeExample=`<button class="teach-btn" data-act="pip-example">${icon('book',19)} See example</button>`;
+    let checkpoint;
     const history=session.work ??= [{sides:first}];
     const current=()=>history.at(-1).sides;
     const $=s=>board.querySelector(s);
@@ -135,6 +138,7 @@
       const before=history.at(-2)?.sides;
       const after=current();
       if(!m && !before)return '';
+      if(independent && !record.law && m && solved(m.after))return '';
       const selected=record.law?record:{law:m?.why,after:m?.after,sign:m?.sign,from:m?.from};
       if(!selected.law)return '';
       const old=record.law?before:after;
@@ -151,11 +155,86 @@
         <div class="eq-proof-line">${mini(next,'÷')}</div>
         ${expansion(product(next) || product(old))}</div>`;
     }
+    // Keep the final calculation on the mat until the learner supplies x.
+    // This catches either route, swapped sides, and drags in either direction.
+    function askForX(move){
+      PipCoach.cue('last',true);
+      checkpoint={move,input:'',wrong:false};
+      const sides=current();
+      const [a,b]=sides.find(side=>side.length===2);
+      checkpoint.hint=b.op==='÷' ? `What number times ${b.n} makes ${a.n}?` :
+        'Make a ten first. Move one from 11 to 9, then add the two groups.';
+      showingWhy=false;
+      focusMove=null;
+      board.innerHTML=`
+        <div class="eq-head">${nav}
+          <div class="eq-history">
+            <button data-action="undo">${icon('back',19)} Back to equation</button>
+            <button data-action="reset" aria-label="Start over">${icon('restart',18)} <span>Start over</span></button>
+          </div>
+        </div>
+        <section class="eq-mat eq-checkpoint" aria-label="Finish the calculation">
+          <div class="eq-question">
+            <h1>What is ${token('x')}?</h1>
+            <div class="eq-live" aria-label="${equation(sides)}">${mini(sides,symbol())}</div>
+            <div class="eq-entry">${token('x')} = <output aria-label="Your answer">?</output></div>
+            <div class="eq-message" role="status">Use the keypad or type your answer.</div>
+          </div>
+          <div class="eq-keys">
+            <div class="keypad">${[1,2,3,4,5,6,7,8,9,'help',0,'erase'].map(n=>
+              `<button data-answer="${n}" ${n==='help'?'aria-label="Hint"':n==='erase'?'aria-label="Backspace"':''}>${n==='help'?icon('hint'):n==='erase'?icon('erase'):n}</button>`).join('')}</div>
+            <button class="primary" data-answer="check" disabled>${icon('check')} Check answer</button>
+          </div>
+        </section>
+        <div class="eq-foot">${seeExample}</div>`;
+      board.focus({preventScroll:true});
+      notify(equation(sides)+'. What is x?');
+    }
+    function answer(key){
+      const c=checkpoint, message=$('.eq-message');
+      if(key==='help'){
+        message.textContent=c.hint;
+        return;
+      }
+      if(key==='check'){
+        if(!c.input || c.wrong)return;
+        if(Number(c.input)===Number(q.answer)){
+          checkpoint=null;
+          return commit(c.move,null,true);
+        }
+        c.wrong=true;
+        session.misses++;
+        save();
+        message.textContent='Try again. '+c.hint;
+        window.PipCoach?.mistake();
+      } else {
+        if(key==='erase')c.input=c.input.slice(0,-1);
+        else if(c.wrong || c.input==='0')c.input=key;
+        else if(c.input.length<3)c.input+=key;
+        c.wrong=false;
+        $('output').textContent=c.input || '?';
+        message.textContent='';
+      }
+      $('output').classList.toggle('wrong',c.wrong);
+      $('[data-answer="check"]').disabled=!c.input || c.wrong;
+    }
+    function keydown(e){
+      if(!checkpoint || e.altKey || e.metaKey || e.ctrlKey || e.repeat || document.querySelector('dialog[open]'))return;
+      const key=e.key;
+      if(/^\d$/.test(key))answer(key);
+      else if(key==='Backspace')answer('erase');
+      else if(key==='Escape')$('[data-action="undo"]').click();
+      else if(key==='Enter' && (!e.target.closest('button') || e.target.closest('[data-answer]')))answer('check');
+      else return;
+      e.preventDefault();
+    }
     function render(origin) {
       clearTimeout(timer);
       const sides=current(),last=history.at(-1),prev=history.at(-2);
       const available=canMove(),guideMove=available[0],done=solved(sides);
       const division=hasDivision(sides);
+      const line=PipCoach.equation(sides,guideMove,q);
+      PipCoach.cue(line);
       const pair=product(sides),choices=routes(available);
       const again=done && history.some(h=>h.route);
       const both=session.paths?.divide && session.paths?.distribute;
@@ -200,10 +279,10 @@
         <div class="eq-foot">
           <button class="subtle" data-action="why" aria-expanded="${showingWhy}">${icon('hint',21)} ${showingWhy?'Hide steps':again?'Compare ways':'Why?'}</button>
           <button class="link" data-action="flip">${icon('restart',18)} Swap sides</button>
-          ${config.lessonButton||`<button class="link" data-act="teach">${icon('book',19)} Teach me</button>`}
+          ${independent?seeExample:config.lessonButton||`<button class="link" data-act="teach">${icon('book',19)} Teach me</button>`}
           ${q.model?`<button class="link" data-act="model">Move time</button>`:''}
           ${done?config.nextButton||`<button class="primary" data-act="next">${config.example?'More puzzles':session.index===4?'Finish lesson':'Next puzzle'} ${icon('arrow',20)}</button>`:
-          `<button class="teach-btn" data-action="show">${icon('play',17)} Show one move</button>`}
+          independent?'':`<button class="teach-btn" data-action="show">${icon('play',17)} Show one move</button>`}
         </div>`;
       if(guideMove) mark(guideMove);
       else fit();
@@ -264,8 +343,9 @@
       line.setAttribute('d',`M${x},${y} C${x},${bottom} ${x2},${bottom} ${x2},${y2+1}`);
       tip.setAttribute('d',`M${x2-6},${y2+9} L${x2},${y2} L${x2+6},${y2+9}`);
     }
-    function commit(move,pt){
+    function commit(move,pt,checked=false){
       if(!move)return;
+      if(independent && !checked && solved(move.after))return askForX(move);
       const [s,i]=move.from;
       const original=current()[s][i];
       const target=move.sign?[1-s,move.after[1-s].findIndex(t=>t.kind===original.kind && label(t)===label(original) && t.op===move.sign)]:[s,0];
@@ -278,10 +358,19 @@
         const path=history.slice().reverse().find(h=>h.route)?.route;
         if(path)(session.paths??={})[path]=true;
       }
-      if(solved(current())&&!session.solved)onWin();
-      else pop();
+      PipAudio.stop();
+      if(solved(current())) {
+        if(!session.solved)onWin();
+        else PipCoach.praise();
+      } else {
+        pop();
+        if(route==='distribute')PipAudio.say('distribute');
+        else if(route==='divide')PipAudio.say('divide');
+        else if(move.sign==='⋅' && group(original) && product(current()))PipAudio.say(canMove().some(m=>m.kind==='distribute')?'fork':'multiply');
+        else if(move.sign==='+'||move.sign==='−')PipAudio.say(move.sign==='+'?'add':'subtract');
+      }
       save();
-      render({...pt,target:target[1]===-1?[1-s,0]:target});
+      render(pt && {...pt,target:target[1]===-1?[1-s,0]:target});
       notify(equation(current()));
     }
     function cancel(){
@@ -393,6 +482,13 @@
       if(!isLive()||busy||drag||justDragged&&e.detail)return;
       const el=e.target.closest('button') || e.target.closest('.eq-half.eq-destination')?.querySelector('[data-landing]');
       if(!el)return;
+      if(checkpoint){
+        if(el.dataset.answer)return answer(el.dataset.answer);
+        if(!['undo','reset'].includes(el.dataset.action))return;
+        PipAudio.stop();
+        checkpoint=null;
+        if(el.dataset.action==='undo')return render();
+      }
       if(el.dataset.atom) {
         if(el.hasAttribute('data-landing'))return fly(canMove()[Number(el.dataset.landing)]);
         const pair=el.dataset.atom.split('-').map(Number);
@@ -403,6 +499,7 @@
       }
       if(el.dataset.format){
         session.notation=el.dataset.format;
+        PipAudio.say('forms');
         pop();save();render();
         $('.eq-live').animate?.([{opacity:.55},{opacity:1}],{duration:reduced()?0:270});
         return;
@@ -421,13 +518,26 @@
           const alternative=session.paths?.divide && !session.paths.distribute && options.find(m=>m.kind==='distribute');
           return fly(alternative || options[0]);
         }
-        case 'why':showingWhy=!showingWhy;render();return;
+        case 'why':{
+          showingWhy=!showingWhy;
+          render();
+          if(!showingWhy) return PipAudio.stop();
+          const last=history.at(-1),prior=history.at(-2)?.sides;
+          const term=last.from && prior?.[last.from[0]][last.from[1]];
+          const explanation=last.route==='distribute'?'distribute':
+            last.sign==='⋅' && group(term)?'multiply':
+            ({'+':'add','−':'subtract','÷':'divide'})[last.sign];
+          PipAudio.say(explanation || (again?'fork':PipCoach.equation(current(),canMove()[0],q)));
+          return;
+        }
         default:return;
       }
+      PipAudio.stop();
+      if(el.dataset.action==='flip')PipAudio.say('swap');
       showingWhy=false;save();pop();render();notify(equation(current()));
     }
     const resize=()=>{
-      if(!isLive())return;
+      if(checkpoint || !isLive())return;
       if(drag||busy){cancel();render();return;}
       if(focusMove && !solved(current()))mark(focusMove);
       else fit();
@@ -435,7 +545,7 @@
     const interrupt=()=>{if(drag||busy){cancel();render();}};
     const listeners=[[board,'pointerdown',start],[board,'pointermove',update],[board,'pointerup',drop],
       [board,'pointercancel',drop],[board,'lostpointercapture',drop],[board,'click',click],
-      [window,'resize',resize],[window,'blur',interrupt],[document,'visibilitychange',interrupt]];
+      [window,'resize',resize],[window,'blur',interrupt],[document,'visibilitychange',interrupt],[document,'keydown',keydown]];
     listeners.forEach(([el,event,handler])=>el.addEventListener(event,handler));
     // Marking a different target may change the height during a drag. Only
     // reflow when the usable width changes, e.g. iPad split view.

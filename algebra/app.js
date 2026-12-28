@@ -13,9 +13,12 @@
   const top = $('#top'), board = $('#board'), buddy = $('#buddy'), modal = $('#popup');
   const storage = 'mathGrove1';
   const state = load();
+  // Respect the old all-sound switch when migrating a saved profile.
+  state.voice ??= state.sound !== false;
+  PipCoach.configure(state);
   let page = state.current < boundary ? 'learn' : 'challenge';
   let hint = 0, picked = null, feedback = '', mistaken = false, unlocks = [];
-  let flash = null, timer = null, audio;
+  let flash = null, timer = null;
   let opened = false, example = null;
   let showChallengeMap = false, wordId;
   const levelId = () => example?.id ?? state.current;
@@ -106,18 +109,7 @@
   }
 
   function pop(win=false) {
-    if (!state.sound) return;
-    try {
-      audio ??= new AudioContext();
-      if (audio.state === 'suspended') audio.resume();
-      const t = audio.currentTime, osc = audio.createOscillator(), gain = audio.createGain();
-      osc.frequency.setValueAtTime(win ? 440 : 580, t);
-      osc.frequency.exponentialRampToValueAtTime(win ? 1200 : 320, t + .095);
-      gain.gain.setValueAtTime(.038, t);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + .14);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(); osc.stop(t + .15);
-    } catch { /* Audio feedback is optional. */ }
+    PipAudio.effect(win?'sparkle':'snap');
   }
 
   function celebrate(big=false) {
@@ -152,8 +144,10 @@
       <div class="tools">
         <button ${act('stats')} title="Practice streak" aria-label="${count(state.streak, 'day')} in a row. My progress">${icon('flame',27)}${state.streak}</button>
         <button ${act('stats')} title="My progress">${icon('star',27)}${state.xp} XP</button>
+        ${PipCoach.button()}
         <button class="gear-btn" ${act('settings')} aria-label="Settings">${icon('gear',25)}</button>
       </div>`;
+    PipCoach.update();
   }
 
   function speech() {
@@ -195,6 +189,8 @@
   }
 
   function paint(start=false) {
+    PipAudio.stop();
+    PipCoach.cue('hello');
     clearDrag();
     WordLab.leave();
     MoveBoard.leave();
@@ -277,7 +273,7 @@
       document.body.classList.add('on-equation');
       const nav=example?
         `<button class="level" ${act('examples')}><span>${icon('back',18)} Examples</span>
-          <strong>#${GroveHomework.match(example.id,q).number}</strong></button>`:lessonNav(s);
+          <strong>${levelId()===12?'Your turn · ':''}#${GroveHomework.match(example.id,q).number}</strong></button>`:lessonNav(s);
       MoveBoard.mount(board,{q,session:s,id:levelId(),example:!!example,icon,token,nav,save,notify:speak,pop,
         onWin(){
           s.solved=true;
@@ -288,6 +284,8 @@
       });
       return;
     }
+    PipCoach.cue(s.solved?'nice':levelId()===13?(s.move?'cancel':'chain'):
+      q.rows[0][1]==='−' && q.rows[0][3]==='÷' && !s.move?'order':'mixed');
     const plan=movePlan();
     const val = s.solved ? q.answer : picked;
     const prompt = part ? part.prompt : q.prompt;
@@ -336,7 +334,8 @@
     if (last) finish(state, state.current);
     unlocks = before.filter(item => unlocked(state,item));
     save();
-    pop(true);
+    if(page==='flash' && flash?.timed && flash.count%5!==0){PipAudio.stop();pop(true);}
+    else PipCoach.praise(firstTry,last);
   }
 
   function choose(i) {
@@ -396,11 +395,12 @@
       mistaken = true;
       s.misses++;
       feedback = correction(q);
+      PipCoach.mistake();
     } else if (part) {
       s.move++;
       resetInput();
       feedback = part.prompt ? `Yes! ${part.correct} is right. Now try the next step.` : `Nice! You used ${part.correct} on both sides.`;
-      pop(true);
+      PipCoach.praise();
     } else {
       if (!s.misses) s.first++;
       s.solved = true;
@@ -497,6 +497,7 @@
   }
 
   function popup(title, html) {
+    PipAudio.stop();
     stopClock();
     modal.innerHTML = `<div class="dialog-top"><h2 id="dialog-title">${title}</h2>
         <button ${act('close')} class="close" aria-label="Close">${icon('close',21)}</button></div>
@@ -506,6 +507,7 @@
     modal.querySelector('.close').focus({preventScroll:true});
   }
   function closePopup() {
+    PipAudio.stop();
     modal.close();
     startClock();
   }
@@ -542,7 +544,7 @@
 
   function settings() {
     popup('Settings',`<div class="settings">
-      ${[['sound','Sound effects'],['reduced','Reduce motion']].map(([key,label])=>`<button ${act('setting',key)} role="switch" aria-checked="${state[key]}">${label}<span></span></button>`).join('')}
+      ${[['voice','Pip’s voice'],['sound','Sound effects'],['reduced','Reduce motion']].map(([key,label])=>`<button ${act('setting',key)} role="switch" aria-checked="${state[key]}">${label}<span></span></button>`).join('')}
       <button ${act('stats')}>My progress ${icon('right',19)}</button>
       <button ${act('library')}>Picture lessons ${icon('book',19)}</button>
       <button ${act('how')}>How to play ${icon('right',19)}</button>
@@ -646,12 +648,13 @@
     }
     save();
     paint(true);
-    if (flash.count) celebrate(true);
+    if (flash.count) { celebrate(true); PipCoach.praise(true,true); }
   }
 
   function flashView() {
     if (!flash) return flashSetup();
     const f=flash, q=f.q;
+    PipCoach.cue(f.done||f.correct?'nice':q.op==='⋅'?'times':q.op==='÷'?'equal':'slow');
     if (f.done) {
       board.innerHTML = `<div class="summary">
         ${icon('trophy',75)}
@@ -694,6 +697,7 @@
     if (f.done) return;
     if (f.timed && seconds()<=0) return endFlash();
     if (f.correct) {
+      PipAudio.stop();
       if (f.count===f.limit) return endFlash();
       nextFact();
     } else if (!f.input) f.empty=true;
@@ -708,6 +712,7 @@
       if (!f.miss) f.retry.push(f.q);
       f.miss=true;
       f.wrong=true;
+      PipCoach.mistake();
     }
     flashView();
     speak($('.fact-message').textContent);
@@ -756,6 +761,7 @@
       case 'check': check(); break;
       case 'next': next(); break;
       case 'hint': hint=0; guidance(); break;
+      case 'pip-example':
       case 'teach': teach(); break;
       case 'library': teach(true); break;
       case 'homework': teach('homework'); break;
@@ -765,6 +771,7 @@
         const q=puzzle();
         popup('Move time',`<p>${q.story} ${q.prompt}</p>${storyDemo(q)}
           <button ${act('close')} class="primary">Back to the puzzle ${icon('arrow',19)}</button>`);
+        PipAudio.say(q.model.type==='chase'?'speed':'gain');
         break;
       }
       case 'more': hint++; guidance(); break;
@@ -777,7 +784,9 @@
         state[val]=!state[val];
         button.setAttribute('aria-checked',String(state[val]));
         document.body.classList.toggle('still',state.reduced);
+        PipCoach.configure(state);
         if (val==='sound') pop();
+        if (val==='voice' && state.voice) PipAudio.say('hello');
         save(); break;
       case 'how':
         popup('How to play',`<h3>Picture algebra</h3>
@@ -886,7 +895,8 @@
     const problem=WordLessons.topics.find(t=>location.hash==='#'+t.number);
     if(problem)return openWords(problem.id);
     if (location.hash==='#homework') examples();
-    if (location.hash==='#equations') tryExample(12);
+    if (location.hash==='#equations' || location.hash==='#example') tryExample(12);
+    if (location.hash==='#example') teach();
   }
   window.addEventListener('hashchange',openLink);
   openLink();

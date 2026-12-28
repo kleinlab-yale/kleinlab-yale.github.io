@@ -10,6 +10,8 @@
     {id:11,number:'92',title:'The dog and the fox',idea:'How fast does the gap shrink?',story:[60,750,720,0]},
     {id:12,number:'135.e',title:'The mystery number',idea:'Can you move the whole group across the equals sign?',line:'72 ÷ ( x − 11 ) = 8'}
   ];
+  // Keep #135.e for the learner. Both worked routes use this parallel problem.
+  const demo={rows:['48 ÷ ( x − 5 ) = 6'.split(' ')],fruit:'x',answer:'13'};
   function match(id,q) {
     const topic=topics.find(t=>t.id===id);
     if(!topic) return null;
@@ -28,7 +30,7 @@
   const note=content=>`<div class="hw-note">${content}</div>`;
   const sixths=(n,key)=>`<span class="hw-bar" aria-label="${n} out of 6 pieces">${many(6,i=>`<i ${i<n?`data-piece="${key}${i}"`:''}></i>`)}</span>`;
 
-  function explain(id,tools) {
+  function explain(id,tools,route='divide') {
     const {fraction:f}=tools;
     const frames=[];
     function step(title,text,art,action) {
@@ -99,10 +101,9 @@
       step('They meet!','The dog gains 30 meters each minute. Two gains of 30 close the whole 60-meter gap.',
         race(2)+line('60 ÷ 30 = '+tile('2 min','time')));
     } else if(id===12) {
-      const tokens=topics.find(t=>t.id===id).line.split(' ');
-      return globalThis.teachChallenges({rows:[tokens]},id,tools,true);
+      return globalThis.teachChallenges(demo,id,tools,true,route);
     }
     return frames;
   }
-  globalThis.GroveHomework={topics,match,explain};
+  globalThis.GroveHomework={topics,match,explain,demo};
 })();

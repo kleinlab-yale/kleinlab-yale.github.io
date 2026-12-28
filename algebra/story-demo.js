@@ -8,6 +8,37 @@
   ]);
   const percent = n => `${100 * n}%`;
   const title = (label, note) => `<div class="sd-title"><strong>${label}</strong><span>${note}</span></div>`;
+  const person = (names,i) => names[i] ? names[i][0].toUpperCase() + names[i].slice(1) : ['Faster', 'Slower'][i];
+
+  // Keep the one-minute picture still while the child scrubs through time.
+  // A crossed-out piece left the pile. Each remaining piece is a real gain.
+  const objects = {
+    sticks: '<path d="M5 20L18 4M13 11L20 10" stroke="#874112" stroke-width="5"/><path d="M5 20L18 4M13 11L20 10" stroke="#f7b651" stroke-width="2"/>',
+    shells: '<path d="M9 21Q5 15 2 10C-1 2 24 0 22 10L15 21Z" fill="#ffbd86" stroke="#b5542e"/><path d="M10 19L6 8M12 19V6M14 19L18 8" stroke="#cc612d"/>',
+    blocks: '<path d="M3 7L12 3L21 7V18L12 22L3 18Z" fill="#ffbe42" stroke="#bd6103"/><path d="M3 7L12 11L21 7M12 11V22" fill="none" stroke="#bd6103"/>',
+    acorns: '<path d="M5 9Q4 18 12 22Q20 18 19 9Z" fill="#ffb44f" stroke="#954413"/><path d="M3 10C3 3 21 3 21 10Z" fill="#984921"/><path d="M12 6L14 2" stroke="#663514" stroke-width="2"/>',
+    beads: '<circle cx="12" cy="12" r="9" fill="#a688ef" stroke="#6442b5"/><circle cx="12" cy="12" r="3" fill="white" stroke="#6442b5"/>'
+  };
+  function oneMinute({type, plus, minus, names, unit}) {
+    const rate=plus-minus;
+    if(type==='chase') {
+      const shared=`<span class="sd-shared">${minus} m</span>`;
+      return `<div class="sd-minute">
+        <div class="sd-sum">How far does each go in one minute?</div>
+        <div class="sd-pairs"><b>${person(names,0)}</b>${shared}<span>+ ${rate} m extra</span>
+          <b>${person(names,1)}</b>${shared}</div>
+        <div class="sd-sum">${plus} − ${minus} = <strong>${rate} m closer</strong></div>
+      </div>`;
+    }
+    const pieces=Array.from({length:plus},(_,i)=>
+      `<svg viewBox="0 0 24 24" stroke-linecap="round" class="${i>=rate?'sd-away':''}">${objects[unit]}
+        ${i>=rate?'<path d="M3 3L21 21" stroke="#b4274e" stroke-width="3"/>':''}</svg>`);
+    return `<div class="sd-minute">
+      <div class="sd-sum">Each minute, ${plus} ${unit} come in.</div>
+      <div class="sd-objects" aria-hidden="true">${pieces.join('')}</div>
+      <div class="sd-sum">${plus} in − ${minus} out = <strong>${rate} more</strong></div>
+    </div>`;
+  }
 
   function pile({ start, target, plus, minus, unit }, minute, limit) {
     const rate = plus - minus;
@@ -30,7 +61,7 @@
             <path d="M2 17V2L18 7 2 12" fill="#ffc139" stroke="#a34b0d" stroke-linejoin="round" stroke-width="2"/>
           </svg>
         </div>
-        <div class="sd-sum">${plus} in − ${minus} out = ${rate} more each minute</div>
+        <div class="sd-sum">${start} + ${rate} ⋅ <em>${minute}</em> = ${total} ${unit}</div>
       </div>`;
   }
 
@@ -43,7 +74,7 @@
     // Distance labels are always measured from the follower's starting point.
     const pan = Math.max(0, minus - rate / 2);
     const position = m => percent(.12 + .76 * (m - pan * minute) / ((plus - pan) * limit));
-    const name = i => names[i] ? names[i][0].toUpperCase() + names[i].slice(1) : ['Faster', 'Slower'][i];
+    const name = i => person(names,i);
     const runner = (i, distance) => `<div class="sd-runner">
       <span>${name(i)}<b>${distance} m</b></span>
       <div class="sd-track" aria-hidden="true">
@@ -55,8 +86,12 @@
       </div>
     </div>`;
     const status = gap > 0 ? `Gap · ${gap} m` : gap === 0 ? 'Caught up!' : `${-gap} m past`;
-    return title(status, `${name(0)} gains ${rate} m/min`) +
-      `<div class="sd-race">${runner(0, first)}${runner(1, second)}</div>`;
+    const math=gap>=0 ? `${start} − ${rate} ⋅ <em>${minute}</em> = ${gap} m left` :
+      `${rate} ⋅ <em>${minute}</em> − ${start} = ${-gap} m ahead`;
+    return title(status, `Start · ${start} m apart`) +
+      `<div class="sd-race">${runner(0, first)}
+        <div class="sd-distance" aria-hidden="true"><i style="left:${position(Math.min(first,second))};right:calc(100% - ${position(Math.max(first,second))})"></i></div>
+        ${runner(1, second)}</div><div class="sd-sum">${math}</div>`;
   }
 
   function scene(model, minute, limit) {
@@ -71,6 +106,7 @@
     }
     const limit = q.answer + 2;
     return `<div class="story-demo" data-demo="${encodeURIComponent(JSON.stringify(model))}">
+      ${oneMinute(model)}
       <div class="sd-scene" aria-live="polite" aria-atomic="true">${scene(model, 0, limit)}</div>
       <div class="sd-controls">
         <b>0 min</b>

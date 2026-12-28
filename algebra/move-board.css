@@ -187,3 +187,19 @@
 .eq-half.eq-destination:has(.eq-pad){outline-offset:4px}
 .eq-live button.eq-pad.eq-destination{min-width:1.38em;background:#edf7ff;color:#3574a7}
 @media(max-width:550px){.eq-live button.eq-pad{min-width:28px}}
+
+.eq-checkpoint{display:grid;grid-template-columns:1fr min(41%,325px);gap:20px;padding:24px clamp(16px,5cqw,55px)}
+.eq-question,.eq-keys{display:grid;justify-items:center;gap:16px;min-width:0}
+.eq-checkpoint .eq-live,.eq-entry{display:flex;align-items:center;justify-content:center;font:560 min(6cqw,46px)/1.1 var(--display);gap:.26em}
+.eq-entry output{min-width:2.65em;padding:.08em .25em;background:white;border:3px solid #ae8de5;border-radius:16px;color:#6239ad;text-align:center}
+.eq-entry output.wrong{background:#fff2d8;border-color:#e6ad59;color:#814717}
+.eq-checkpoint .eq-message{font-size:clamp(16px,2.45cqw,19px);min-height:3.7em}
+.eq-keys .primary{width:min(100%,355px)}
+.eq-keys .primary:disabled{opacity:.52}
+@container(max-width:550px){
+  .eq-checkpoint{grid-template-columns:1fr;gap:8px;padding:14px 12px 18px}
+  .eq-checkpoint .eq-live,.eq-entry{font-size:clamp(26px,8cqw,35px)}
+  .eq-question{gap:8px}
+  .eq-checkpoint .keypad{gap:8px}
+  .eq-checkpoint .keypad button{height:45px}
+}

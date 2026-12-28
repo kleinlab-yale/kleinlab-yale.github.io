@@ -26,6 +26,25 @@
       '--wr-left':pct(Math.min(a,b)),'--wr-gap':pct(gap),'--wr-time':100*t/m.end+'%'}};
   }
 
+  // Compare distances travelled, rather than positions on the course.
+  // The common part lines up, even when Julian starts far ahead of the dog.
+  function compare(q,m) {
+    const row=i=>`<div class="wr-strip">
+      <strong><span aria-hidden="true">${m.faces[i]}</span> ${m.names[i]}</strong>
+      <div class="wr-bars">
+        <span>${q.slow}</span>${i?'':'<b>+'+m.gain+'</b>'}
+      </div>
+      <strong>${i?q.slow:q.fast} ${m.unit}</strong>
+    </div>`;
+    return `<div class="wr-compare" style="--wr-common:${100*q.slow/q.fast}%">
+      <div>Distance run in 1 ${m.period}</div>
+      ${row(0)}${row(1)}
+      <div class="wr-change"><span>${q.fast} − ${q.slow} = <b>${m.gain} ${m.unit}</b></span>
+        <span>Gap ${m.chase?'shrinks':'grows'} <b>${m.headStart} → ${m.chase?q.gap-m.gain:m.gain} ${m.unit}</b></span>
+      </div>
+    </div>`;
+  }
+
   function draw(q,time=0) {
     const m=model(q),t=Math.max(0,Math.min(m.end,Math.round(time))),r=reading(q,m,t);
     const lane=(i,v)=>`<div class="wr-lane">
@@ -33,6 +52,7 @@
       <div class="wr-road">
         <div class="wr-scale">
           <div class="wr-fill"></div>
+          ${i&&m.chase?`<div class="wr-offset" style="width:${100*m.headStart/m.scale}%"></div>`:''}
           <button type="button" class="wr-runner" data-wr-runner="${i}" aria-label="Move ${m.names[i]} one ${m.period} forward">
             <span aria-hidden="true">${m.faces[i]}</span>
           </button>
@@ -43,10 +63,17 @@
     </div>`;
     return `<div class="wr-race" data-wr-goal="${t===m.goal}" style="${Object.entries(r.css).map(([k,v])=>k+':'+v).join(';')}">
       <div class="wr-header">
-        <span>From ${m.chase?'the dog’s':'the'} start →</span>
+        <div class="wr-views" role="group" aria-label="Race picture">
+          <button type="button" data-wr-view="all" aria-pressed="true">Whole race</button>
+          <button type="button" data-wr-view="one" aria-pressed="false">Run 1 ${m.period}</button>
+        </div>
         <strong class="wr-result" role="status">${r.result}</strong>
       </div>
-      <div class="wr-track">${lane(0,r.a)}${lane(1,r.b)}</div>
+      ${compare(q,m)}
+      <div class="wr-track">
+        <div class="wr-start">${m.chase?'<i class="wr-offset"></i> Julian’s '+q.gap+' yd head start':'Same start · Goal is '+q.gap+' mi apart'} · Drag a runner →</div>
+        ${lane(0,r.a)}${lane(1,r.b)}
+      </div>
       <div class="wr-clock">
         <strong>${clock(m,t)}</strong>
         <button type="button" data-wr-step="-1" aria-label="Back one ${m.period}" ${t===0?'disabled':''}>−</button>
@@ -56,6 +83,7 @@
     </div>`;
   }
 
+  const views=new WeakMap();
   function bind(root,q) {
     const el=root.matches?.('.wr-race')?root:root.querySelector('.wr-race');
     if(!el||el.dataset.wrBound)return;
@@ -81,6 +109,24 @@
     slider.addEventListener('input',()=>set(slider.valueAsNumber));
     back.addEventListener('click',()=>set(slider.valueAsNumber-1));
     next.addEventListener('click',()=>set(slider.valueAsNumber+1));
+
+    const [all,one]=el.querySelectorAll('[data-wr-view]');
+    function show(compare) {
+      all.setAttribute('aria-pressed',String(!compare));
+      one.setAttribute('aria-pressed',String(compare));
+      el.classList.toggle('wr-one',compare);
+      if(compare) {
+        set(1);
+        if(!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+          for(const bars of el.querySelectorAll('.wr-bars')){
+            bars.animate?.([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:850,easing:'ease-out'});
+          }
+        }
+      }
+    }
+    one.addEventListener('click',()=>show(true));
+    all.addEventListener('click',()=>show(false));
+    views.set(el,show);
 
     // Preserve the initial offset of the finger within the runner badge.
     for(const btn of el.querySelectorAll('[data-wr-runner]')){
@@ -111,5 +157,13 @@
     }
   }
 
-  globalThis.WordRace={draw,bind};
+  // Change perspective with the question. Let the learner keep their chosen
+  // picture on a retry, when asking for a hint or when checking a tile.
+  function focus(root,q,i){
+    const el=root.querySelector('.wr-race');
+    if(!el || el.dataset.wrClue===String(i))return;
+    el.dataset.wrClue=String(i);
+    views.get(el)?.(i===1);
+  }
+  globalThis.WordRace={draw,bind,focus};
 })();

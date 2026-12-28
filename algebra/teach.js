@@ -13,6 +13,7 @@
   const labels = () => [...config.levels.map(l=>l.name), ...config.labels];
 
   function open(options) {
+    PipCoach.endLesson();
     config=options;
     player.showModal();
     document.body.classList.add('teaching');
@@ -21,6 +22,7 @@
     else select(options.topic, options.active);
   }
   function close(practice=false) {
+    PipCoach.endLesson();
     stop();
     cancelDrag();
     player.close();
@@ -34,6 +36,7 @@
     return `<button class="close" aria-label="Close lesson" data-tutor="close">${icon('close',20)}</button>`;
   }
   function homework() {
+    PipCoach.endLesson();
     stop();
     config.homework=true;
     player.innerHTML=`<div class="dialog-top"><h2 id="teach-name">Homework examples</h2>${closeButton()}</div>
@@ -56,6 +59,7 @@
     player.scrollTop=0;
   }
   function library() {
+    PipCoach.endLesson();
     stop();
     config.homework=false;
     const lessonNames = labels();
@@ -77,11 +81,16 @@
     player.scrollTop=0;
   }
   function select(id, active, detailed=false) {
+    PipCoach.endLesson();
     stop();
     topic=id;
     const tools = config.tools;
-    const question=active || (id<15 ? config.levels[id].generate(false)[id>=10||id===8?3:0] : examples[id-15]);
-    const sample=GroveHomework.match(id,question);
+    const source=active || (id<15 ? config.levels[id].generate(false)[id>=10||id===8?3:0] : examples[id-15]);
+    const sample=GroveHomework.match(id,source);
+    // The tutor only demonstrates the parallel problem. Closing it preserves
+    // every move, including a learner's partially typed final answer.
+    config.demo = id===12 && !!sample;
+    const question=config.demo ? GroveHomework.demo : source;
     const simple=sample && !detailed;
     frames = simple ? GroveHomework.explain(id,tools) : id<10 ? teachAlgebra(question,id,tools) :
       id<12 ? teachStories(question,tools) :
@@ -99,7 +108,7 @@
     }
     player.innerHTML = `<div class="dialog-top">
       <button class="teach-all" data-tutor="all">${icon('book',20)} ${config.homework?'Examples':'All lessons'}</button>
-      <h2 id="teach-name">${sample?'#'+sample.number+' · ':''}${labels()[id]}</h2>${closeButton()}</div>
+      <h2 id="teach-name">${config.demo?'Pip’s example':(sample?'#'+sample.number+' · ':'')+labels()[id]}</h2>${closeButton()}</div>
       <div class="teach-lesson">
         <div class="teach-track">${frames.map(()=>'<i></i>').join('')}</div>
         <div class="teach-coach">
@@ -109,12 +118,13 @@
             <h3></h3>
             <div class="teach-copy"></div>
           </div>
+          ${PipCoach.button(true)}
         </div>
         <div class="teach-stage"></div>
         <div class="teach-instruction"></div>
         ${sample?`<div class="hw-actions">
           <button class="hw-toggle" data-tutor="${simple?'detail':'simple'}">${icon('book',16)} ${simple?'Show every step':'Show the big idea'}</button>
-          ${config.isExample && config.example ? `<button class="hw-practice" data-tutor="example">${icon('tap',18)} Try this example</button>` : ''}
+          ${!config.demo && config.isExample && config.example ? `<button class="hw-practice" data-tutor="example">${icon('tap',18)} Try this example</button>` : ''}
         </div>`:''}
         <div class="teach-controls">
           <button class="teach-back" data-tutor="prev">${icon('back',18)} Back</button>
@@ -173,13 +183,13 @@
     const motion=!initial && !document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const before=motion?positions():null;
     find('.teach-stage').innerHTML=f.html;
-    find('.teach-count').textContent=`${config.isExample?'Example · ':''}Step ${index+1} of ${frames.length}`;
+    find('.teach-count').textContent=`${config.demo?'Different numbers · ':config.isExample?'Example · ':''}Step ${index+1} of ${frames.length}`;
     find('.teach-coach h3').textContent=f.title;
     find('.teach-copy').textContent=f.text;
     all('.teach-track i').forEach((dot,i)=>dot.classList.toggle('past',i<=index));
     find('.teach-back').disabled=index===0;
     const next=find('[data-tutor=next]');
-    const exitText=config.isExample?(topic>=15 && config.inRound?'Back to round':'Try a puzzle'):'My turn';
+    const exitText=config.demo?'Your turn · #135.e':config.isExample?(topic>=15 && config.inRound?'Back to round':'Try a puzzle'):'My turn';
     next.innerHTML=`${final?exitText:f.action} ${icon(final?'check':'arrow',19)}`;
     const item=find('[data-grab]');
     if (item && !item.getAttribute('aria-label')) item.setAttribute('aria-label',f.action);
@@ -193,6 +203,7 @@
     if (motion) animate(before);
     if (focusInside) (item||next).focus({preventScroll:true});
     if (!initial) config.onMove(final);
+    PipCoach.lesson(topic,f,index,config.demo,config.routes?.distribute===frames,final);
   }
   function playLabel() {
     const button = find('.teach-play');
@@ -205,11 +216,14 @@
   }
   function play() {
     const delay = Math.max(3300,frames[index].text.split(/\s+/).length*330);
-    autoplay=setTimeout(()=>{
+    function forward(){
+      // Allow the complete sentence to play even on a slow first download.
+      if (PipAudio.current()) {autoplay=setTimeout(forward,220);return;}
       index++;
       render();
       if (index<frames.length-1) play();
-    },delay);
+    }
+    autoplay=setTimeout(forward,delay);
     playLabel();
   }
   function choose(path) {
@@ -222,6 +236,10 @@
     if (index<frames.length-1) {
       index++;
       render();
+    } else if(config.demo && config.isExample && config.example) {
+      const practice=config.example;
+      close(false);
+      practice(12);
     } else close(config.isExample);
   }
   function back() {
@@ -231,6 +249,7 @@
   player.addEventListener('click',e=>{
     // Ignore a second finger and the click some browsers dispatch after a drag.
     if (drag || (suppressClick && e.detail)) return;
+    if (e.target.closest('[data-pip]')) {stop();return;}
     if (e.target.closest('[data-grab]')) {advance();return;}
     const button=e.target.closest('button');
     if (!button) return;
@@ -256,8 +275,9 @@
         render(true);
         break;
       case 'auto':
-        if (autoplay) return stop();
+        if (autoplay) {PipAudio.stop();return stop();}
         if (index===frames.length-1) { index=0; render(true); }
+        else if(!PipAudio.current()) PipCoach.replay();
         play();
         break;
       case 'all': config.homework?homework():library();break;

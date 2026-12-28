@@ -14,7 +14,7 @@
       wins: {}, current: 0, sessions: {}, equipped: {},
       facts: { ops: ops.slice(), difficulty: 'easy', timed: false },
       solved: 0, flashSolved: 0, best: 0, stats: {},
-      sound: true, reduced: false
+      voice: true, sound: true, reduced: false
     };
   }
 

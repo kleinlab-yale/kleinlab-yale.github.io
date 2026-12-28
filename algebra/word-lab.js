@@ -36,7 +36,7 @@
       extra=hint=miss=false;
     }
     function menu(){
-      reset();q=s=null;
+      reset();q=s=null;PipAudio.stop();PipCoach.cue('unknown');
       board.innerHTML=`<div class="wl-intro"><h1>Words to equations</h1>
         <p>Pick a story. Explore the picture, build the equation, then solve it.</p></div>
         <div class="wl-grid">${topics.map(t=>{
@@ -88,6 +88,7 @@
     }
     function renderClue(){
       const {i,accepted}=s, c=q.clues[i],last=i===q.clues.length-1;
+      PipCoach.cue(PipCoach.clue(q,i,accepted),!miss&&!accepted);
       const [before,after]=c.line.split('@');
       $('.wl-progress').innerHTML=(q.stage?'Perimeter':q.id==='garden'?'Length':'Clue')+' '+(i+1)+' of '+q.clues.length;
       $('.wl-story').innerHTML=`<div class="wl-kicker">${icon('book',19)} Read the clue</div>
@@ -99,6 +100,7 @@
           box.innerHTML=revealed?math('x − '+q.years):'?';
         });
       }
+      picture().focus?.($('.wl-picture'),q,i,!!accepted);
       const options=c.others.slice();
       if(s.slot==null)s.slot=Math.floor(Math.random()*3);
       options.splice(s.slot,0,c.answer);
@@ -124,17 +126,65 @@
       if(s.accepted)return;
       if(index!==s.slot){
         miss=s.missed=true;
+        PipCoach.mistake();
         renderClue();
         notify(q.clues[s.i].hint);
         return;
       }
       if(help)s.missed=true;
       s.accepted=true;
-      pop(true);renderClue();
+      if(help){pop();PipAudio.say(PipCoach.clue(q,s.i,true));}
+      else if(q.fast && s.i===1){pop(true);PipAudio.say('speed');}
+      else PipCoach.praise(!miss);
+      renderClue();
       notify(q.clues[s.i].why);
+    }
+    // Read each piece of the original equation in story units, even after
+    // it has moved. Its label brings back the matching words and picture.
+    function breakdown(alternate=''){
+      const cell=(expression,name,index,color)=>`<button data-clue="${index}" class="wl-color-${color}" aria-pressed="false">
+        <b>${math(expression)}</b><span>${name}</span></button>`;
+      let line;
+      if(q.fast){
+        const dog=q.id==='dog';
+        const gap=cell(q.gap,dog?'Head start in yards':'Goal in miles',3,3);
+        line=s.alt ?
+          cell(q.fast+'x',dog?'Dog’s yards':'Fast lion’s miles',1,1)+' = '+
+          cell(q.slow+'x',dog?'Julian’s yards':'Slow lion’s miles',2,2)+' + '+gap :
+          cell('('+q.fast+' − '+q.slow+')',dog?'Yards gained each second':'Miles gained each hour',1,1)+' ⋅ '+
+          cell('x',dog?'Seconds':'Hours',0,2)+' = '+gap;
+      } else if(q.id==='ages'){
+        line=cell(q.multiple-1,'Extra boxes',3,1)+' ⋅ '+
+          cell('(x − '+q.years+')','Steve’s age then',1,2)+' = '+cell(q.gap,'Years apart',4,3);
+      } else {
+        line=q.stage ? cell(2,'Two pairs',0,1)+' ⋅ '+cell('('+q.width+' + '+q.length+')','Width + length',1,2)+' = '+cell('P','Feet around',0,3):
+          cell(q.width,'Width in feet',2,1)+' ⋅ '+cell('x','Length in feet',0,2)+' = '+cell(q.area,'Square feet',3,3);
+      }
+      return `<div class="wl-part-head"><div class="wl-parts" role="group" aria-label="Tap part of the equation to see its clue">${line}</div>${alternate}</div>
+        <div class="wl-connect" hidden></div>`;
+    }
+    function connect(el){
+      const target=$('.wl-connect');
+      const open=el.getAttribute('aria-pressed')!=='true';
+      board.querySelectorAll('[data-clue]').forEach(b=>b.setAttribute('aria-pressed',String(open&&b===el)));
+      target.hidden=!open;
+      if(!open){target.replaceChildren();PipAudio.stop();return;}
+      const i=Number(el.dataset.clue),clue=q.clues[i],viz=picture();
+      const detail=q.fast&&s.alt?q.altMeaning:clue.why;
+      const phrase=q.fast && s.alt && i<3 ?
+        (i===1?q.fast:q.slow)+' '+(q.id==='dog'?'yards per second':'mph'):clue.phrase;
+      target.innerHTML=`<div class="wl-read"><div class="wl-story">
+        <p>${story(phrase)}</p><div class="wl-key">${math(detail)}</div></div>
+        <div class="wl-picture">${viz.draw(q,q.stage||0)}</div></div>`;
+      const box=target.querySelector('.wl-picture');
+      viz.bind(box,q);
+      viz.focus(box,q,i,true);
+      PipAudio.say(q.fast&&s.alt&&i<3?'time':PipCoach.clue(q,i,true));
+      pop();
     }
     function review(){
       reset();
+      PipCoach.cue(q.fast?'speed':q.id==='ages'?'gap':'perimeter',true);
       const clues=q.stage?[...lesson(q.id,q.variant).clues,...q.clues]:q.clues;
       const gap=q.id==='ages'?`<div class="wl-match">
         <strong>Anita then − Steve then = age gap</strong>
@@ -142,6 +192,7 @@
         <p>Take away one matching box. That leaves ${q.multiple-1} boxes.</p></div>`:'';
       board.innerHTML=`<div class="wl-head">${miniNav()}${place('solve','Back to equation '+arrow,'subtle')}</div>
         <h1>How the words became math</h1>
+        <div class="wl-equation-map">${breakdown()}</div>
         <div class="wl-notes">${clues.map((c,i)=>
           (i===clues.length-1?gap:'')+
           `<div class="wl-match"><strong>${math(c.phrase)}</strong>
@@ -155,17 +206,14 @@
       up();
     }
     function solve(){
-      reset();s.solve=true;
+      reset();s.solve=true;PipAudio.stop();
       save();
       if(q.id==='garden')return drawFraction();
       const session=s.alt?(s.other??={}):(s.main??={});
       const puzzle={...q,seed:s.alt?q.alternative:q.seed};
-      const meaning=s.alt?q.altMeaning:q.fast?
-        `The gap ${q.id==='lions'?'grows':'shrinks'} by ${q.fast-q.slow} ${q.id==='lions'?'miles per hour':'yards per second'}.`:
-        `The ${q.multiple-1} extra boxes add up to ${q.gap} years.`;
       const alternate=q.alternative?place('alternate',icon('restart',17)+(s.alt?'Use the gap':'Use both distances'),'wl-alternate'):'';
       MoveBoard.mount(board,{q:puzzle,id:'word',session,icon,token,nav:miniNav(),pop,save,notify,
-        context:`<div class="wl-context"><span>${token('x')} = ${q.meaning}. ${meaning}</span>${alternate}</div>`,
+        context:`<div class="wl-equation-map">${breakdown(alternate)}<div class="wl-reading">${token('x')} = ${q.meaning}. Tap a colored piece to see the picture.</div></div>`,
         lessonButton:place('review',icon('book',18)+' My clues'),
         nextButton:place('finish','Check the story '+arrow,'primary'),
         onWin(){session.solved=true;markWin();}
@@ -174,6 +222,7 @@
     function drawFraction(){
       const frames=WordRectangle.steps(q,s.stage),f=frames[s.frame];
       const end=f.from===undefined;
+      PipCoach.cue(PipCoach.rectangle(s.stage,s.frame,frames),!(end&&s.stage));
       if(end&&s.stage)markWin();
       const prior=frames[s.frame-1];
       board.innerHTML=`<div class="wl-head">${miniNav()}
@@ -208,6 +257,7 @@
       save();
     }
     function finish(){
+      PipCoach.cue('check',true);
       reset();
       const viz=picture();
       const result=q.id==='garden'?'P = '+q.perimeter:'x = '+q.answer;
@@ -297,6 +347,7 @@
       if(busy||drag||suppress&&e.detail)return;
       const el=e.target.closest('button');
       if(!el)return;
+      if(el.dataset.clue!==undefined)return connect(el);
       if(el.dataset.open)return open(el.dataset.open,Number(el.dataset.variant));
       if(el.hasAttribute('data-drag'))return move(el);
       if(el.hasAttribute('data-target') && s.solve)return move($('[data-drag]'));
@@ -304,7 +355,7 @@
       const act=el.dataset.word;
       switch(act){
         case 'menu':return menu();
-        case 'hint':hint=true;return renderClue();
+        case 'hint':hint=true;miss=false;return renderClue();
         case 'detail':extra=!extra;return drawFraction();
         case 'show':return move(s.solve?$('[data-drag]'):$('[data-drag="'+s.slot+'"]'),true);
         case 'advance':
