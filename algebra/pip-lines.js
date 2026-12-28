@@ -94,5 +94,18 @@
     clips.compare = [file, 44.120, 4.000, "Divide the whole gap by the amount it changes each minute."];
     clips.combine = [file, 48.300, 3.300, "Slide the numbers together to work that part out."];
   }
+  {
+    const file = "./audio/picture.mp3";
+    clips.width = [file, 0.160, 4.500, "Look at the short side. Which number tells us how wide the garden is?"];
+    clips.inside = [file, 4.840, 4.850, "Now look inside. How many square feet does the garden cover?"];
+    clips.trace = [file, 9.870, 4.590, "Pick a corner. Trace the edge until you get back to where you started."];
+    clips.twin = [file, 14.640, 3.970, "Each side has a twin, right across the garden!"];
+    clips.short = [file, 18.790, 3.770, "Double the width to count both short sides."];
+    clips.long = [file, 22.740, 4.140, "Now double the length to count both long sides."];
+    clips.same = [file, 27.060, 4.580, "We crossed out the same amount from each row. What’s left is the age gap."];
+    clips.strips = [file, 31.820, 4.540, "Cover the part they both ran. See that extra bit? That’s the change in the gap."];
+    clips.units = [file, 36.540, 4.350, "Follow the little squares. Each full square is one square foot."];
+    clips.storyWords = [file, 41.070, 4.890, "Tap a colored piece of the equation. I’ll show you where it came from in the story."];
+  }
   window.PipClips = clips;
 })();

@@ -124,8 +124,8 @@
         }
       }
     }
-    one.addEventListener('click',()=>show(true));
-    all.addEventListener('click',()=>show(false));
+    one.addEventListener('click',()=>{show(true);PipAudio.say('strips');});
+    all.addEventListener('click',()=>{show(false);PipAudio.stop();});
     views.set(el,show);
 
     // Preserve the initial offset of the finger within the runner badge.

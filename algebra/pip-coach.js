@@ -54,13 +54,13 @@
 
   function clue(q,i,accepted) {
     if(q.id==='ages')return ['unknown','younger','copies','extra','gap'][i];
-    if(q.id==='garden')return q.stage?['perimeter','half'][i]:['length','area','area'][i];
+    if(q.id==='garden')return q.stage?['trace','half'][i]:['length','area','width','inside'][i];
     if(i===1&&accepted)return 'speed';
     return ['unknown',q.id==='dog'?'dog':'lion','time',q.id==='dog'?'catch':'apart'][i];
   }
   function rectangle(stage,i,frames) {
     if(i===frames.length-1)return stage?'check':'perimeter';
-    if(stage)return ['perimeter','half','perimeter',frames.length>5?'match':'pieces','pieces','mixed'][i];
+    if(stage)return ['perimeter','short','long',frames.length>5?'match':'pieces','pieces','mixed'][i];
     const line=frames[i].line;
     if(i<3)return ['divide','mixed','reciprocal'][i];
     if(line[3]==='÷')return 'fit';

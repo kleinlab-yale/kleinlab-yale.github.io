@@ -91,15 +91,21 @@
     const around=()=>model.dataset.wpView==='1';
     const nodes=selector=>Array.from(model.querySelectorAll(selector));
     const buttons=model.querySelectorAll('[data-wp-tab]');
-    for(const button of buttons)button.onclick=()=>{
+    for(const button of buttons)button.onclick=e=>{
       model.dataset.wpView=button.dataset.wpTab;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       model.refreshPicture();
+      if(e.isTrusted){
+        if(q.id==='ages')PipAudio.say(around()?'gap':'younger');
+        else PipAudio.say(around()?'trace':['inside','area'].includes(model.dataset.focus)?'units':'area');
+      }
     };
     if(model.classList.contains('wp-ages')){
       const pairs=nodes('.wp-pair');
       pairs.forEach(b=>b.onclick=()=>{
-        model.classList.toggle('wp-crossed');
+        const crossed=model.classList.toggle('wp-crossed');
+        if(crossed)PipAudio.say('same');
+        else PipAudio.stop();
         model.refreshPicture();
       });
       model.refreshPicture=()=>{
@@ -135,6 +141,8 @@
         if(restart && traced.size===4)traced.clear();
         if(traced.has(side))return;
         traced.add(side);
+        PipAudio.effect(traced.size===4?'sparkle':'snap');
+        if(traced.size===4)PipAudio.say('twin');
         model.refreshPicture();
       }
       let finger;

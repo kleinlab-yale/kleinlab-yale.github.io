@@ -134,6 +134,7 @@
       if(help)s.missed=true;
       s.accepted=true;
       if(help){pop();PipAudio.say(PipCoach.clue(q,s.i,true));}
+      else if(q.id==='garden'&&!s.stage&&s.i===1){pop(true);PipAudio.say('units');}
       else if(q.fast && s.i===1){pop(true);PipAudio.say('speed');}
       else PipCoach.praise(!miss);
       renderClue();
@@ -218,6 +219,7 @@
         nextButton:place('finish','Check the story '+arrow,'primary'),
         onWin(){session.solved=true;markWin();}
       });
+      if(!session.solved && session.work?.length===1)PipAudio.say('storyWords');
     }
     function drawFraction(){
       const frames=WordRectangle.steps(q,s.stage),f=frames[s.frame];
