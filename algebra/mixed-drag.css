@@ -1,0 +1,98 @@
+/* Two moves turn whole groups and leftover pieces into a single fraction. */
+.md-widget{
+  container:md / inline-size;position:relative;isolation:isolate;width:100%;color:var(--ink);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.md-pane{
+  display:grid;justify-items:center;gap:10px;text-align:center;
+  background:#fffaf0 radial-gradient(#f4dfb488 1px,transparent 1.25px) center/16px 16px;
+  border:2px solid #f4e4bf;border-radius:21px;padding:14px 10px;line-height:1.25;
+}
+.md-cue{font:560 clamp(18px,4.8cqw,24px)/1.16 var(--display);text-wrap:balance}
+.md-row,.md-result,.md-motion,.md-actions,.md-strips,.md-strips>span,.md-fields,.md-fields label{display:flex;align-items:center;justify-content:center}
+.md-row{gap:clamp(14px,4cqw,40px);width:100%}
+.md-motion,.md-result{font:560 40px/1 var(--display);width:195px;min-height:142px;flex:none}
+.md-motion{position:relative;justify-content:space-between}
+.md-stack{display:grid;justify-items:center;align-items:center;gap:8px;grid-template-rows:58px 4px 58px;width:92px}
+.md-stack i,.md-fields i{width:100%;height:4px;border-radius:3px;background:var(--ink)}
+.md-piece{
+  display:inline-grid;place-items:center;position:relative;font:560 38px/1 var(--display);
+  line-height:1;min-height:56px;min-width:72px;padding:4px 8px;border-radius:15px;
+}
+.md-grab{touch-action:none;cursor:grab;background:#ece3ff;color:#693cb2;border:2px solid #bda1f2;box-shadow:0 4px #ac8cde,inset 0 3px #ffffff80}
+.md-grab.md-ghost{position:absolute;top:0;left:0;pointer-events:none;z-index:1;box-shadow:0 5px #ac8cde,0 12px 16px #6141a444}
+.md-goal{background:#eaf6ff;color:#2164a9;border:2.5px dashed #6aadea}
+.md-goal[data-md="whole"]{font-size:48px;min-height:72px}
+.md-goal.md-over{background:#defaea;color:#07764d;border-color:#3ac484;box-shadow:0 0 0 6px #46c98633}
+.md-motion svg{position:absolute;pointer-events:none;width:80px;color:#9662d4;left:34px;bottom:-1px}
+.md-count{align-self:flex-end;display:grid;gap:7px;justify-items:center}
+.md-count small{font:900 15px/1 Nunito,sans-serif;color:#674298}
+.md-count+svg{top:20px;left:30px}
+.md-result{gap:5px}
+.md-result .frac{font-size:.8em}
+.md-result>span:nth-child(2){padding:0 6px}
+.md-answer{padding:9px 12px;background:#dbf7ea;border:2px solid #7ed8ad;border-radius:13px;color:#0a8057}
+.md-note{display:grid;gap:11px;max-width:245px;flex:1;font-size:clamp(16px,3.7cqw,18px);text-wrap:balance}
+.md-note b{color:#673eb5;font-weight:950}
+.md-note strong{color:#087452}
+.md-formula{font:550 clamp(21px,5cqw,25px)/1.4 var(--display)}
+.md-strips{gap:6px}
+.md-strips>span{flex:1;max-width:44px;flex-direction:column;gap:2px}
+.md-strips i{background:#a288e6;width:100%;height:5px;border-radius:2px}
+.md-strips .md-extra i{background:#f0a636}
+.md-strips i.md-space{background:#e1e6ed}
+.md-actions{gap:25px}
+.md-actions .primary{min-height:44px;padding:8px 15px;font-size:18px}
+.md-actions .link{min-height:44px}
+@container md (max-width:430px){
+  .md-pane{gap:7px;padding:10px 5px}
+  .md-row{flex-direction:column;gap:6px}
+  .md-note{max-width:100%;gap:0}
+  .md-strips{display:none}
+  .md-result{min-height:100px}
+  .md-actions{gap:11px}
+  .md-actions .primary{font-size:16px;padding-inline:10px}
+  .md-actions .link{font-size:15px}
+}
+.md-dialog{width:min(580px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 25px);overscroll-behavior:contain}
+.md-dialog .dialog-top{gap:6px;border:none;padding:14px 21px}
+.md-dialog h2{font-size:clamp(20px,5vw,24px)}
+.md-dialog .close{min-width:44px;min-height:44px}
+.md-body{padding:0 18px 21px}
+.md-entry{text-align:center;font-size:17px;font-weight:800}
+.md-fields{margin:14px 0;gap:12px;padding:10px 0;background:#f5f9fd;border-radius:18px}
+.md-fields label{gap:9px;justify-content:flex-start;color:#5d718a;font-weight:850;font-size:15px}
+.md-fields>label{flex-direction:row-reverse}
+.md-fields input{
+  font:550 29px var(--display);border:2px solid #bfcee3;background:#fff;border-radius:12px;
+  width:105px;height:54px;text-align:center;padding:0;color:var(--ink);
+}
+.md-fields i{display:block;width:119px;margin:8px 0 8px -7px;height:3px}
+.md-error{color:#9f530d;font-size:16px}
+.md-error:not(:empty){margin:0 0 12px}
+@media(max-width:460px){
+  .md-dialog .dialog-top{padding:10px 12px}
+  .md-body{padding:0 11px 16px}
+  .md-fields{gap:6px}
+  .md-fields label{gap:5px;font-size:14px}
+  .md-fields input{width:clamp(72px,22vw,96px);font-size:22px}
+  .md-fields i{margin-left:-2px;width:clamp(76px,23vw,100px)}
+}
+
+/* Keep the current calculation, choices and answer controls together on a landscape tablet. */
+@media(min-width:931px) and (max-height:950px){
+  .board:has(.ex-convert-options){padding-block:14px 19px}
+  .advanced:has(.ex-convert-options){padding:11px 0 14px}
+  .advanced:has(.ex-convert-options) h1{margin-bottom:12px;font-size:27px}
+  .advanced .paper:has(.ex-convert-options){padding-block:7px;gap:7px}
+  .advanced .paper:has(.ex-convert-options) .before{display:none}
+  .advanced .paper:has(.ex-convert-options) .mat-line{font-size:36px}
+  .advanced .paper:has(.ex-convert-options) .mat-result{font-size:31px}
+}
+@media(min-width:931px) and (max-height:820px){
+  .board:has(.challenges) :is(.eq-direct,.hw-open){margin-top:7px;min-height:44px}
+  .board .challenges{gap:7px;margin-top:12px}
+  .challenges .entry{padding-block:6px}
+  .challenges .entry-copy{gap:2px}
+  .challenges .level-no{width:40px;height:40px}
+}

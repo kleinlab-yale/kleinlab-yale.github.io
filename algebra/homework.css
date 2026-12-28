@@ -14,6 +14,8 @@
 .hw-art{display:grid;justify-items:center;align-items:center;grid-template-columns:minmax(0,1fr);gap:16px;font:540 min(7.5cqw,31px)/1.22 var(--display);text-align:center}
 .hw-line{display:flex;align-items:center;justify-content:center;gap:min(2cqw,10px);white-space:nowrap;max-width:100%}
 .hw-note{font:800 min(5.6cqw,17px)/1.27 Nunito}
+.hw-convert{display:flex;align-items:center;gap:.25em;font-size:min(6cqw,23px);line-height:1.2}
+.hw-convert+.hw-convert{border-left:2px solid #e4d5b5;padding-left:min(3cqw,15px)}
 .hw-tile,.hw-to,.hw-take{display:inline-flex;align-items:center;justify-content:center;gap:min(1.2cqw,7px);background:#e6f4ff;border-radius:11px;color:#1c64a8;padding:5px min(2cqw,10px)}
 .hw-to{border:2px dashed #63afee;min-width:40px}
 .hw-take{background:#ede3ff;box-shadow:0 3px 0 #a786e3;color:#5d34b0;border:2px solid #b694f7;min-height:43px}
@@ -73,7 +75,7 @@
   .hw-actions{margin-bottom:6px}
   .teach-lesson:has(.hw-toggle) .teach-controls{padding-top:8px}
 }
-@media(max-height:665px){
+@media(max-height:705px){
   .hw-bars{gap:6px;padding-block:4px}
   .hw-art{gap:8px}
   .hw-bars .hw-strips{font-size:.78em}

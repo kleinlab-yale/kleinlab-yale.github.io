@@ -33,8 +33,8 @@
   function explain(id,tools,route='divide') {
     const {fraction:f}=tools;
     const frames=[];
-    function step(title,text,art,action) {
-      frames.push({title,text,html:`<div class="hw-art">${art}</div>`,action});
+    function step(title,text,art,action,mixed) {
+      frames.push({title,text,html:`<div class="hw-art">${art}</div>`,action,mixed});
     }
     if(id===10){
       const sticks=(n,start=0)=>many(n,i=>`<i class="hw-stick" data-piece="stick${i+start}"></i>`);
@@ -58,16 +58,17 @@
         many(5,i=>`<i data-piece="middle${i}"></i>`)+
         take('<i data-piece="middle5"></i><i data-piece="last0"></i>','Take away two sixths')+
         '<i></i>'.repeat(5)+'</div>';
-      step('Divide before you subtract','Cut both bars into ninths. Each whole gives 9 pieces. Each third gives 3 pieces.',
+      step('Divide before you subtract','Cut both bars into ninths. One third is 3 ninths.',
         line(`${f('2 1/6')} − ${take(f('1 2/9')+' ÷ '+f('3 2/3'),'Match the division to the picture')}`)+
         '<div class="hw-bars" data-goal>'+row(f('1 2/9'),pieces(11))+row(f('3 2/3'),pieces(33,11))+'</div>'+
-        note('9 + 2 = 11 pieces in the small bar.<br>27 + 6 = 33 pieces in the big bar.'),'Group the ninths');
+        line(`<span class="hw-convert">${f('1 2/9')} = ${f('11/9')}</span><span class="hw-convert">${f('3 2/3')} = ${f('11/3')} = ${f('33/9')}</span>`),
+        'Group the ninths',['1 2/9','3 2/3']);
       step('One out of three','Three small bars fit in the big bar. So the small bar is one third of the big bar.',
         line(`${f('11/9')} ÷ ${f('33/9')} = ${f('1/3')}`)+
         row('11',take(pieces(11),'Match 11 pieces'))+row('33',to(pieces(11,11))+pieces(11,22)+pieces(11,33)),
         'Match a third');
       step('Take away two sixths','A third is two sixths. Two whole bars and one extra sixth make 13 sixths. Take away 2 of those pieces.',
-        line(`${f('2 1/6')} − ${f('1/3')} = ${f('13/6')} − ${f('2/6')}`)+bars+line(to('− '+f('2/6'))),'Take away 2');
+        line(`${f('2 1/6')} − ${f('1/3')} = ${f('13/6')} − ${f('2/6')}`)+bars+line(to('− '+f('2/6'))),'Take away 2',['2 1/6']);
       step('Count the pieces left','Eleven sixths make one whole bar with five sixths left over.',
         line(sixths(6,'first')+sixths(5,'middle'))+line(`${f('11/6')} = ${tile(f('1 5/6'),'answer')}`));
     } else if(id===13) {

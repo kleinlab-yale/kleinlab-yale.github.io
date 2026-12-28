@@ -94,7 +94,7 @@
     'Count the pieces left':'mixed','Flip the second fraction':'reciprocal',
     'Cancel a matching pair':'cancel','Group equal pieces':'cancel','Make the pieces match':'match','Join the pieces':'pieces',
     'Count the wholes':'mixed','Move the whole group':'group','Both ways work!':'fork',
-    'You distributed!':'distribute','Combine the numbers':'combine','Divide':'fit',
+    'One more multiplication':'distribute','You distributed!':'distribute','Combine the numbers':'combine','Divide':'fit',
     'Find one x':'divide','Swap sides':'swap','Share the oranges':'equal','Look at one basket':'one',
     'Check with multiplication':'times','Picture the story':'unknown'
   };
@@ -102,7 +102,7 @@
     let id;
     if(demo) {
       const common=['demoGroup','demoFork'];
-      const route=expanded?['demoSpread','demoThirty','demoOne','fit']:['demoDivide','demoAdd','demoSum'];
+      const route=expanded?['distribute','demoSpread','demoThirty','demoOne','fit']:['demoDivide','demoAdd','demoSum'];
       id=[...common,...route,'demoCheck','demoTurn'][index];
     } else if(f.title==='Make equal groups')id=topic===17?'times':'share';
     else if(f.title==='Leave x alone')id=f.action.startsWith('Add')?'add':f.action.startsWith('Subtract')?'subtract':'divide';

@@ -49,6 +49,11 @@ body.teaching{overflow:hidden}
 .teach-stage [data-grab].teach-dragging{cursor:grabbing;z-index:8;filter:drop-shadow(0 7px 5px #6e52a338)}
 .teach-stage .teach-ready{outline:3px solid #41c88a;outline-offset:2px;background:#c9fbdf!important}
 .teach-instruction{min-height:57px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);font-size:15px;line-height:1.25;font-weight:800;padding:10px 0}
+.teach-instruction:has(.teach-convert){flex-wrap:wrap;gap:6px 14px;padding-block:7px}
+.teach-tip,.teach-convert{display:inline-flex;align-items:center;gap:7px}
+.teach-convert button{min-height:46px;border:1.5px solid #cfbdf4;border-radius:12px;background:#f2ecff;color:#6237ad;font:550 16px/1.12 var(--display);padding:4px 11px;gap:6px}
+.teach-convert .mixed{font-size:20px}
+.teach-convert .converted{background:#e1fbed;color:#106443;border-color:#8fdbbc}
 .teach-controls{display:flex;align-items:center;gap:9px;border-top:2px solid #edf1f5;padding-top:17px}
 .teach-controls button{border-radius:14px;padding:11px 15px;min-height:46px}
 .teach-back,.teach-play{display:flex;align-items:center;gap:6px;font-size:17px;background:#eff4fb;color:#45607d;box-shadow:0 3px 0 #d8e3f1}

@@ -9,7 +9,7 @@
     {a:8,b:5,op:'+',answer:13}, {a:13,b:6,op:'−',answer:7},
     {a:3,b:4,op:'⋅',answer:12}, {a:12,b:3,op:'÷',answer:4}
   ];
-  let config, frames, topic, index, autoplay, drag, suppressClick;
+  let config, frames, topic, index, autoplay, flight, drag, suppressClick;
   const labels = () => [...config.levels.map(l=>l.name), ...config.labels];
 
   function open(options) {
@@ -97,6 +97,8 @@
       id<15 ? teachChallenges(question,id,tools) : teachFacts(question,tools);
     config.routes = id === 12 && ['+','−'].includes(question.rows[0][4]) ?
       {divide:frames, distribute:teachChallenges(question,id,tools,simple,'distribute')} : null;
+    config.numberFirst=false;
+    config.converted=new Map();
     config.isExample = !active;
     if (question.story && !simple) {
       frames.unshift({
@@ -176,8 +178,20 @@
       gone.animate([{opacity:.7},{opacity:0,scale:'.3'}],{duration:260}).onfinish=()=>gone.remove();
     }
   }
-  function render(initial=false) {
+  function currentFrame() {
     const f=frames[index];
+    return config.numberFirst && f.numberFirst ? {...f, ...f.numberFirst} : f;
+  }
+  function conversionButtons(values) {
+    const f=config.tools.fraction;
+    return '<span class="teach-convert">'+values.map(value=>{
+      const result=config.converted.get(value);
+      return `<button type="button" data-tutor="convert" data-mixed="${value}" aria-haspopup="dialog"
+        class="${result?'converted':''}">${result?f(value)+' = '+f(result):'Convert '+f(value)}</button>`;
+    }).join('')+'</span>';
+  }
+  function render(initial=false) {
+    const f=currentFrame();
     const final=index===frames.length-1;
     const focusInside=find('.teach-stage').contains(document.activeElement);
     const motion=!initial && !document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -196,7 +210,8 @@
     find('.teach-instruction').innerHTML=final && config.routes ?
       `<button class="tc-another" data-tutor="another">Try the other way ${icon('restart',18)}</button>` :
       final ? `${icon('star',19)} Now try it yourself!` :
-      find('[data-tutor=route]') ? `${icon('tap',18)} Drag to either outline or tap it to choose.` :
+      f.mixed ? `<span class="teach-tip">${icon('tap',18)} Drag to the outline or tap</span>${conversionButtons(f.mixed)}` :
+      find('[data-tutor=route]') ? `${icon('tap',18)} Drag to an outline or tap it to choose.` :
       item ? `${icon('tap',18)} Drag to the outline or tap the piece` : 'Take a moment to look, then try the next move.';
     if (final) stop();
     playLabel();
@@ -211,23 +226,40 @@
   }
   function stop() {
     clearTimeout(autoplay);
+    flight?.cancel();
+    flight=null;
     autoplay=null;
     playLabel();
   }
   function play() {
-    const delay = Math.max(3300,frames[index].text.split(/\s+/).length*330);
-    function forward(){
-      // Allow the complete sentence to play even on a slow first download.
-      if (PipAudio.current()) {autoplay=setTimeout(forward,220);return;}
+    const delay = Math.max(3300,currentFrame().text.split(/\s+/).length*330);
+    function next(){
+      flight=null;
       index++;
       render();
       if (index<frames.length-1) play();
+    }
+    function forward(){
+      // Allow the complete sentence to play even on a slow first download.
+      if (PipAudio.current()) {autoplay=setTimeout(forward,220);return;}
+      // Replay both multiplication gestures separately, in the chosen order.
+      if (frames===config.routes?.distribute && find('.tc-terms') &&
+          !document.body.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const factor=find('[data-grab]');
+        const goal=find('.tc-terms [data-goal="finish"]') || find(config.numberFirst?'[data-goal=distribute-number]':'[data-goal=distribute]');
+        const a=factor.getBoundingClientRect(), b=goal.getBoundingClientRect();
+        const dx=b.left+b.width/2-a.left-a.width/2;
+        flight=factor.animate([{transform:'none'},{transform:`translate(${dx/2}px,-35px)`},
+          {transform:`translateX(${dx}px)`}],{duration:620,easing:'ease-in-out',fill:'forwards'});
+        autoplay=setTimeout(next,670);
+      } else next();
     }
     autoplay=setTimeout(forward,delay);
     playLabel();
   }
   function choose(path) {
-    frames = config.routes[path];
+    config.numberFirst=path==='distribute-number';
+    frames = config.routes[config.numberFirst?'distribute':path];
     find('.teach-track').innerHTML=frames.map(()=>'<i></i>').join('');
   }
   function advance(path) {
@@ -267,6 +299,19 @@
       return select(+button.dataset.topic);
     }
     switch (button.dataset.tutor) {
+      case 'convert': {
+        stop();
+        PipAudio.stop();
+        const value=button.dataset.mixed;
+        MixedDrag.open(value,result=>{
+          if (!button.isConnected) return;
+          config.converted.set(value,result);
+          const f=config.tools.fraction;
+          button.innerHTML=f(value)+' = '+f(result);
+          button.classList.add('converted');
+        });
+        break;
+      }
       case 'route': advance(button.dataset.goal);break;
       case 'another':
         stop();
@@ -293,7 +338,7 @@
         select(topic,config.isExample?null:config.active,button.dataset.tutor==='detail');break;
       case 'current': select(config.topic,config.active);break;
       case 'close': close();break;
-      case 'next': advance();break;
+      case 'product': case 'next': advance();break;
       case 'prev': back();break;
     }
   });
@@ -330,7 +375,7 @@
       const inside=(x,y,margin)=>x>=b.left-margin && x<=b.right+margin && y>=b.top-margin && y<=b.bottom+margin;
       // The factor starts directly beside the parentheses, so generous
       // padding there could count a small wiggle as a deliberate choice.
-      if (el.dataset.goal==='distribute') return inside(e.clientX,e.clientY,3) || inside(r.left+r.width/2,r.top+r.height/2,0);
+      if (el.closest('.tc-terms')) return inside(e.clientX,e.clientY,3) || inside(r.left+r.width/2,r.top+r.height/2,0);
       return inside(e.clientX,e.clientY,pad) || inside(r.left+r.width/2,r.top+r.height/2,6);
     });
   }
@@ -366,7 +411,7 @@
       return advance(target.dataset.tutor==='route'?target.dataset.goal:null);
     }
     cancelDrag();
-    find('.teach-instruction').textContent='Try the outline, or tap the piece to move it.';
+    (find('.teach-tip') || find('.teach-instruction')).textContent='Try the outline, or tap the piece.';
   }
   for (const event of ['pointerup','pointercancel','lostpointercapture']) player.addEventListener(event,release);
   globalThis.GroveTutor={open,isOpen:()=>player.open};

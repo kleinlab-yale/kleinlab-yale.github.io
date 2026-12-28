@@ -13,17 +13,45 @@
 
   function mount(board,config){
     dispose();
-    const {q,id,icon,token,nav,session,onWin,save,notify,pop}=config;
+    const {q,id,icon,token,nav,session,onWin,notify,pop}=config;
     const first=initial(q,id);
     const independent=id===12 && !!GroveHomework.match(id,q);
     const seeExample=`<button class="teach-btn" data-act="pip-example">${icon('book',19)} See example</button>`;
     let checkpoint;
+    // Photo practice is normally temporary, unlike regular lessons and stories.
+    // Keep unfinished moves in this tab when Safari reloads the page.
+    const practice=config.example && independent && location.hash==='#equations'?'mathGrove135e':null;
+    if(practice && !session.work)try{
+      const saved=JSON.parse(sessionStorage.getItem(practice));
+      if(saved?.work?.length && JSON.stringify(saved.work[0].sides)===JSON.stringify(first)){
+        session.work=saved.work;
+        session.notation=saved.notation;
+        session.misses=saved.misses;
+      }
+    }catch{}
     const history=session.work ??= [{sides:first}];
+    function save(){
+      config.save();
+      if(practice)try{
+        if(session.solved || history.length===1)sessionStorage.removeItem(practice);
+        else sessionStorage.setItem(practice,JSON.stringify({work:history,notation:session.notation,misses:session.misses}));
+      }catch{}
+    }
     const current=()=>history.at(-1).sides;
     const $=s=>board.querySelector(s);
     const all=s=>Array.from(board.querySelectorAll(s));
     const piece=pair=>$('[data-atom="'+key(pair)+'"]');
-    const canMove=()=>moves(current());
+    const spread=()=>history.at(-1).spread;
+    // A distribution is one algebraic rewrite but two separate gestures.
+    // Keep the original equality until the last term has received a copy.
+    function canMove(){
+      return moves(current()).flatMap(m=>{
+        if(m.kind!=='distribute')return spread()?[]:[m];
+        return [0,1].filter(term=>term!==spread()?.hit).map(term=>({...m,term}));
+      });
+    }
+    const targetFor=move=>move.kind==='distribute'?$('[data-spread="'+move.term+'"]'):
+      move.sign?$('[data-side="'+move.to[0]+'"]'):piece(move.to);
     let drag, demo, showingWhy=false, timer, focusMove, busy=false;
     const symbol=()=>session.notation || 'bar';
     const hasDivision=sides=>sides.some(parts=>parts.some(t=>t.op==='÷'));
@@ -44,6 +72,15 @@
         const op=implicit?'':t.op==='÷'?(bar?'':mode):t.op;
         const inside=signed(t,op)+content(t);
         if(!available) return '<span class="eq-literal'+glued+'">'+inside+'</span>';
+        if(available.some(m=>m.kind==='distribute'&&same(m.to,[idx,i]))){
+          const pads=t.items.map((term,j)=>{
+            const used=spread()?.hit===j;
+            const name=(term.op?term.op+' ':'')+label(term);
+            return `<button data-spread="${j}" ${used?'disabled':''}
+              aria-label="${used?'Already multiplied':'Multiply '+parts[0].n+' by'} ${name}">${signed(term,term.op)+content(term)}</button>`;
+          });
+          return `<span class="eq-piece eq-terms${glued}" data-atom="${idx}-${i}">(${pads.join('')})</span>`;
+        }
         const actions=available.filter(move=>same(move.from,[idx,i]));
         // Tapping either landing pad also performs the corresponding drag.
         // An alternate movable term keeps its own tap unless it is a choice.
@@ -54,8 +91,9 @@
         const tap=landing?' data-landing="'+available.indexOf(landing)+'"':'';
         const button=actions.length||landing;
         const tag=button?'button':'span';
-        const name=landing?landing.cue.replace('Drag','Move'):'Move '+label(t);
-        return `<${tag} class="eq-piece${role}${glued}${!actions.length&&landing?' eq-pad':''}" data-atom="${idx}-${i}"${tap} ${button?'aria-label="'+name+'"':''}>${inside}</${tag}>`;
+        const select=actions.some(m=>m.kind==='distribute');
+        const name=select?'Select '+label(t):landing?landing.cue.replace('Drag','Move'):'Move '+label(t);
+        return `<${tag} class="eq-piece${role}${glued}${!actions.length&&landing?' eq-pad':''}" data-atom="${idx}-${i}"${tap} ${button?'aria-label="'+name+'"':''}${select?' aria-pressed="false"':''}>${inside}</${tag}>`;
       };
       const items=parts.map(atom);
       if(bar)items.splice(0,2,'<span class="eq-stack"><span>'+items[0]+'</span><span>'+items[1]+'</span></span>');
@@ -87,6 +125,7 @@
         <span>${n}${x} ${t.op} ${n*t.n}</span></div></div>`;
     }
     function routes(available){
+      if(spread())return '';
       const distribute=available.find(m=>m.kind==='distribute');
       if(!distribute)return '';
       const divide=available.find(m=>m.sign==='÷' && same(m.from,distribute.from));
@@ -96,8 +135,17 @@
         const path=m===distribute?'distribute':'divide';
         const name=m===distribute?'Distribute '+n:'Divide by '+n;
         return `<button data-route="${path}"><strong>${name}${session.paths?.[path]?' ✓':''}</strong>
-          <span class="eq-before">${mini(m.after,'÷')}</span></button>`;
+          ${m===distribute?'<span class="eq-each">Multiply each part</span>':
+            '<span class="eq-before">'+mini(m.after,'÷')+'</span>'}</button>`;
       }).join('')}</div>`;
+    }
+    function spreadNote(pair){
+      const n=pair[0].n, hit=spread().hit;
+      if(hit===null)return '<div class="eq-message">Start with either part. Tap it or drag '+n+' onto it.</div>';
+      const part=pair[1].items[hit];
+      const input=hit?'('+signed(part,part.op)+content(part)+')':token('x');
+      const result=hit?signed(part,part.op)+String(n*part.n):n+token('x');
+      return `<div class="eq-products" role="status">${n} ⋅ ${input} = <strong>${result}</strong></div>`;
     }
     // Build the two short examples from the same legal moves as the board.
     function recap(){
@@ -138,6 +186,9 @@
       const before=history.at(-2)?.sides;
       const after=current();
       if(!m && !before)return '';
+      if(spread() || (canMove().some(m=>m.kind==='distribute') && !record.law)){
+        return '<div class="eq-proof">The number outside multiplies each part inside the parentheses. Keep the sign with its number.</div>';
+      }
       if(independent && !record.law && m && solved(m.after))return '';
       const selected=record.law?record:{law:m?.why,after:m?.after,sign:m?.sign,from:m?.from};
       if(!selected.law)return '';
@@ -153,7 +204,7 @@
       return `<div class="eq-proof"><div>${selected.law}</div>
         <div class="eq-proof-line">${mini(old,'÷')}</div>${proof}
         <div class="eq-proof-line">${mini(next,'÷')}</div>
-        ${expansion(product(next) || product(old))}</div>`;
+        ${record.route==='distribute'?expansion(product(old)):''}</div>`;
     }
     // Keep the final calculation on the mat until the learner supplies x.
     // This catches either route, swapped sides, and drags in either direction.
@@ -233,10 +284,16 @@
       const sides=current(),last=history.at(-1),prev=history.at(-2);
       const available=canMove(),guideMove=available[0],done=solved(sides);
       const division=hasDivision(sides);
-      const line=PipCoach.equation(sides,guideMove,q);
+      const line=spread()?'distribute':PipCoach.equation(sides,guideMove,q);
       PipCoach.cue(line);
       const pair=product(sides),choices=routes(available);
+      const fork=!!choices||!!spread();
+      const remaining=spread()&&pair[1].items[guideMove.term];
+      const prompt=choices?'Drag '+pair[0].n+' across, or onto each part inside.':
+        spread()?.hit===null?'Drag '+pair[0].n+' onto each part.':
+        remaining?'Now drag '+pair[0].n+' onto '+remaining.op+label(remaining)+'.':guide(guideMove);
       const again=done && history.some(h=>h.route);
+      const compare=again && session.paths?.distribute;
       const both=session.paths?.divide && session.paths?.distribute;
       const varName=q.fruit==='x'?'x':q.model?'minutes':label({name:q.fruit,kind:'variable'});
       const top=pair?`<div class="eq-form-label">${pair[0].n} multiplies the whole group</div>
@@ -261,8 +318,8 @@
         ${q.model?`<div class="eq-story">${q.story} ${q.prompt}</div>`:''}
         ${config.context||''}
         <div class="eq-top">${top}</div>
-        <section class="eq-mat${choices?' eq-fork':''}" aria-label="Equation playground">
-          ${done?end:`<h1>${choices?'Drag '+pair[0].n+' to either outline. Both work!':guide(guideMove)}</h1>`}
+        <section class="eq-mat${fork?' eq-fork':''}" aria-label="Equation playground">
+          ${done?end:`<h1>${prompt}</h1>`}
           <div class="eq-stage">
             <div class="eq-live" aria-label="${equation(sides)}">
               <div class="eq-half" data-side="0">${side(sides[0],0,symbol(),available)}</div>
@@ -270,14 +327,14 @@
               <div class="eq-half" data-side="1">${side(sides[1],1,symbol(),available)}</div>
             </div>
             <svg class="eq-trail" aria-hidden="true"><path/><path/></svg>
-            ${choices?'<svg class="eq-trail eq-branch" aria-hidden="true"><path/><path/></svg>':''}
+            ${fork?'<svg class="eq-trail eq-branch" aria-hidden="true"><path/><path/></svg>'.repeat(2):''}
           </div>
-          ${choices || `<div class="eq-message" role="status">${done?icon('check',22):last.sign?`<span class="eq-turn">${last.intro} → ${last.sign}</span>`:dot}<span>${explain}</span></div>`}
+          ${spread()?spreadNote(pair):choices || `<div class="eq-message" role="status">${done?icon('check',22):last.sign?`<span class="eq-turn">${last.intro} → ${last.sign}</span>`:dot}<span>${explain}</span></div>`}
           ${again?`<button class="eq-retry" data-action="other">${icon('restart',18)} ${both?'Explore again':'Try the other way'}</button>`:''}
         </section>
-        ${showingWhy?again?recap():why():''}
+        ${showingWhy?compare?recap():why():''}
         <div class="eq-foot">
-          <button class="subtle" data-action="why" aria-expanded="${showingWhy}">${icon('hint',21)} ${showingWhy?'Hide steps':again?'Compare ways':'Why?'}</button>
+          <button class="subtle" data-action="why" aria-expanded="${showingWhy}">${icon('hint',21)} ${showingWhy?'Hide steps':compare?'Compare ways':'Why?'}</button>
           <button class="link" data-action="flip">${icon('restart',18)} Swap sides</button>
           ${independent?seeExample:config.lessonButton||`<button class="link" data-act="teach">${icon('book',19)} Teach me</button>`}
           ${q.model?`<button class="link" data-act="model">Move time</button>`:''}
@@ -303,15 +360,18 @@
       if(!live)return;
       all('.eq-destination,.eq-near,.eq-option').forEach(el=>el.classList.remove('eq-destination','eq-near','eq-option'));
       const from=piece(move.from);
-      const target=move.sign?$('[data-side="'+move.to[0]+'"]'):piece(move.to);
+      const target=targetFor(move);
       target.classList.add('eq-destination');
-      const branch=$('.eq-branch');
-      const second=branch && !drag && !busy && canMove().find(m=>m.kind==='distribute' && same(m.from,move.from) && move.sign==='÷');
-      if(branch)branch.style.display=second?'':'none';
-      if(second)piece(second.to).classList.add('eq-option');
+      const branches=all('.eq-branch');
+      const others=branches.length && !drag && !busy?
+        canMove().filter(m=>m.kind==='distribute' && same(m.from,move.from) && m.term!==move.term):[];
+      branches.forEach((branch,i)=>{
+        branch.style.display=others[i]?'':'none';
+        if(others[i])targetFor(others[i]).classList.add('eq-option');
+      });
       fit();
       trail(from,target,stage,$('.eq-trail'));
-      if(second)trail(from,piece(second.to),stage,branch);
+      others.forEach((m,i)=>trail(from,targetFor(m),stage,branches[i]));
     }
     function fit(){
       const line=$('.eq-live');
@@ -343,8 +403,16 @@
       line.setAttribute('d',`M${x},${y} C${x},${bottom} ${x2},${bottom} ${x2},${y2+1}`);
       tip.setAttribute('d',`M${x2-6},${y2+9} L${x2},${y2} L${x2+6},${y2+9}`);
     }
+    function beginSpread(hit=null){
+      history.push({sides:current(),spread:{hit}});
+      showingWhy=false;
+      PipAudio.stop();pop();save();render();
+      if(hit===null)PipAudio.say('distribute');
+      notify($('.eq-mat h1').textContent);
+    }
     function commit(move,pt,checked=false){
       if(!move)return;
+      if(move.kind==='distribute' && spread()?.hit==null)return beginSpread(move.term);
       if(independent && !checked && solved(move.after))return askForX(move);
       const [s,i]=move.from;
       const original=current()[s][i];
@@ -428,11 +496,11 @@
       const pair=el.dataset.atom.split('-').map(Number);
       const allMoves=canMove();
       const options=allMoves.filter(m=>same(m.from,pair));
-      const reverse=allMoves.find(m=>!m.sign && same(m.to,pair));
+      const reverse=allMoves.find(m=>!m.sign && m.kind!=='distribute' && same(m.to,pair));
       if(reverse) options.push({...reverse,from:pair,to:reverse.from});
       if(!options.length)return;
       drag={el,options,id:e.pointerId,x:e.clientX,y:e.clientY};
-      el.setPointerCapture(e.pointerId);
+      (e.target.closest('[data-spread]')||el).setPointerCapture(e.pointerId);
     }
     function update(e) {
       if(!drag||e.pointerId!==drag.id)return;
@@ -446,6 +514,13 @@
       const split=center($('.eq-equals')).x;
       const across=options[0].from[0]===0?e.clientX>split:e.clientX<split;
       let move=options.find(m=>!!m.sign===across)||options[0];
+      const card=options.some(m=>m.kind==='distribute') &&
+        document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-route]')?.dataset.route;
+      if(card==='divide')move=options.find(m=>m.sign==='÷');
+      if(card==='distribute'||move.kind==='distribute'){
+        const distance=m=>Math.abs(e.clientX-center(targetFor(m)).x);
+        move=options.filter(m=>m.kind==='distribute').sort((a,b)=>distance(a)-distance(b))[0];
+      }
       if(move!==drag.preview) {
         mark(move);
         drag.preview=move;
@@ -457,11 +532,10 @@
       const padding=move.kind==='distribute'||move.kind==='factor'?4:28;
       const near=e.clientX>=bounds.left-padding&&e.clientX<=bounds.right+padding &&
         e.clientY>=bounds.top-26&&e.clientY<=bounds.bottom+35;
-      const card=options.some(m=>m.kind==='distribute') &&
-        document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-route]')?.dataset.route;
       const ok=card ? (move.sign==='÷' && card==='divide' || move.kind==='distribute' && card==='distribute') :
         above && e.clientX>=stage.left-16 && e.clientX<=stage.right+16 && (move.sign?across:near);
       drag.landing=ok?move:null;
+      drag.routeOnly=card==='distribute';
       pad.classList.toggle('eq-near',ok);
       demo.innerHTML=ghostText(move,!!move.sign && ok);
       demo.classList.toggle('eq-flipped',!!move.sign && ok);
@@ -474,7 +548,9 @@
       justDragged=true;
       if(e.type==='pointerup')update(e);
       const move=e.type==='pointerup'&&drag.landing;
+      const choose=move&&drag.routeOnly;
       cancel();
+      if(choose)return beginSpread();
       if(move)commit(move,{x:e.clientX,y:e.clientY});
       else render();
     }
@@ -489,13 +565,21 @@
         checkpoint=null;
         if(el.dataset.action==='undo')return render();
       }
+      if(el.hasAttribute('data-spread')){
+        return fly(canMove().find(m=>m.kind==='distribute' && m.term===Number(el.dataset.spread)));
+      }
       if(el.dataset.atom) {
         if(el.hasAttribute('data-landing'))return fly(canMove()[Number(el.dataset.landing)]);
         const pair=el.dataset.atom.split('-').map(Number);
+        if(canMove().some(m=>m.kind==='distribute'&&same(m.from,pair))){
+          el.setAttribute('aria-pressed',String(el.classList.toggle('eq-picked')));
+          return;
+        }
         return fly(canMove().find(m=>same(m.from,pair)));
       }
       if(el.dataset.route){
-        return fly(canMove().find(m=>el.dataset.route==='distribute'?m.kind==='distribute':m.sign==='÷'));
+        if(el.dataset.route==='distribute')return beginSpread();
+        return fly(canMove().find(m=>m.sign==='÷'));
       }
       if(el.dataset.format){
         session.notation=el.dataset.format;
@@ -510,9 +594,10 @@
         case 'other':{
           const fork=history.findLastIndex(h=>h.route);
           if(fork>0)history.splice(fork);
+          while(history.at(-1).spread && history.length>1)history.pop();
           break;
         }
-        case 'flip':history.push({sides:current().slice().reverse(),law:'Both sides are equal, so you can read them in either order.'});break;
+        case 'flip':history.push({sides:current().slice().reverse(),spread:spread(),law:'Both sides are equal, so you can read them in either order.'});break;
         case 'show':{
           const options=canMove();
           const alternative=session.paths?.divide && !session.paths.distribute && options.find(m=>m.kind==='distribute');
@@ -527,7 +612,7 @@
           const explanation=last.route==='distribute'?'distribute':
             last.sign==='⋅' && group(term)?'multiply':
             ({'+':'add','−':'subtract','÷':'divide'})[last.sign];
-          PipAudio.say(explanation || (again?'fork':PipCoach.equation(current(),canMove()[0],q)));
+          PipAudio.say(spread()?'distribute':explanation || (solved(current()) && session.paths?.distribute?'fork':PipCoach.equation(current(),canMove()[0],q)));
           return;
         }
         default:return;

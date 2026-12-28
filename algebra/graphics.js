@@ -1,6 +1,7 @@
 // Local artwork and icons keep the game independent of emoji and icon fonts.
 (() => {
   const icons = {
+    exam: '<rect x="5" y="3.5" width="14" height="18" rx="2.5" fill="currentColor" fill-opacity=".1"/><rect x="9" y="2" width="6" height="3.5" rx="1" fill="white"/><path d="M9 11h6m-6 5h4"/>',
     book: '<path fill="currentColor" opacity=".18" d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2Z"/><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2ZM12 6v15"/>',
     bolt: '<path fill="#ffcf38" stroke="#e88a11" stroke-width="1.65" d="M14.2 2Q14 1 13 2L3.6 13q-.9 1.2.8 1.2H10l-.9 7q.1 1.5 1.2.4L20.5 10q.6-1.2-.8-1.2h-6.5Z"/>',
     gift: '<g stroke="#cc4a5d" stroke-width="1.6"><path fill="#ffb235" d="M12 7C4 8 4 1 8 2q3 .4 4 5 1-5 4-5c4-1 4 6-4 5Z"/><rect x="4" y="10" width="16" height="12" rx="2" fill="#ff8192"/><rect x="2" y="7" width="20" height="5" rx="1.5" fill="#ff9caa"/><path fill="#ffe086" d="M10 7h4v15h-4Z"/></g>',

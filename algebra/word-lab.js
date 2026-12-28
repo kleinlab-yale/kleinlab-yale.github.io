@@ -13,6 +13,7 @@
     const $=selector=>board.querySelector(selector);
     const arrow=icon('arrow',18);
     let q,s,drag,busy=false,ghost,miss=false,hint=false,extra=false,suppress=false;
+    let stopConversion,stopEntry;
     const math=value=>String(value)
       .replace(/(?:\d+ )?\d+\/\d+/g,fraction)
       .replace(/(^|[^a-z])x(?![a-z])/gi,(_,pre)=>pre+token('x'));
@@ -31,8 +32,12 @@
       ghost?.remove();ghost=null;
       $('.wl-near')?.classList.remove('wl-near');
     }
+    function closeFractionTools(){
+      stopConversion?.();stopEntry?.();
+      stopConversion=stopEntry=null;
+    }
     function reset(){
-      clear();MoveBoard.leave();
+      clear();closeFractionTools();MoveBoard.leave();
       extra=hint=miss=false;
     }
     function menu(){
@@ -221,19 +226,51 @@
       });
       if(!session.solved && session.work?.length===1)PipAudio.say('storyWords');
     }
+    function enterMeasurement(){
+      const feedback=$('.wl-help');
+      stopEntry=MixedDrag.entry(value=>{
+        stopEntry=null;
+        if(!feedback.isConnected)return;
+        if(MixedDrag.equal(value,s.stage?q.perimeter:q.length))return step();
+        s.missed=true;
+        const msg='Check the whole feet and the extra pieces. Try again.';
+        feedback.innerHTML=icon('hint',22)+'<span>'+msg+'</span>';
+        PipCoach.mistake();notify(msg);save();
+      });
+    }
     function drawFraction(){
-      const frames=WordRectangle.steps(q,s.stage),f=frames[s.frame];
-      const end=f.from===undefined;
-      PipCoach.cue(PipCoach.rectangle(s.stage,s.frame,frames),!(end&&s.stage));
+      closeFractionTools();
+      const frames=WordRectangle.steps(q,s.stage),current=frames[s.frame];
+      const f=s.distributed?{...current,...current.second}:current;
+      const end=!f.convert&&f.from===undefined;
+      const canEnter=s.frame===frames.length-2;
+      PipCoach.cue(f.partial?'distribute':PipCoach.rectangle(s.stage,s.frame,frames),!(end&&s.stage));
       if(end&&s.stage)markWin();
       const prior=frames[s.frame-1];
-      board.innerHTML=`<div class="wl-head">${miniNav()}
+      const left=place('undo',icon('back',18)+(s.frame||s.distributed?' Undo':' My clues'))+
+        (s.frame||s.distributed?place('review',icon('book',17)+' My clues'):'');
+      const intro=f.convert?
+        `<div class="wl-kicker">${f.cue}</div><p class="wl-conversion-line">${math(f.line.join(' '))}</p><p>${f.why}</p>`:
+        `<div class="wl-kicker">${s.stage?'Perimeter':'Area'}</div>
+          <p>${math(q.story)}</p><div class="wl-x">${s.stage?'P':token('x')} = ${q.meaning} in feet</div>`;
+      const head=`<div class="wl-head">${miniNav()}
         <span class="wl-progress">${s.stage?'Perimeter':'Length'} · ${s.frame+1} of ${frames.length}</span></div>
         <div class="wl-read wl-fraction-model">
-          <div class="wl-story"><div class="wl-kicker">${s.stage?'Perimeter':'Area'}</div>
-          <p>${math(q.story)}</p><div class="wl-x">${s.stage?'P':token('x')} = ${q.meaning} in feet</div></div>
+          <div class="wl-story">${intro}</div>
           <div class="wl-picture">${WordPictures.draw(q,s.stage||Number(end))}</div>
-        </div>
+        </div>`;
+      if(f.convert){
+        board.innerHTML=head+`<section class="wl-conversion"></section><div class="wl-controls">${left}</div>`;
+        WordPictures.bind($('.wl-picture'),q);
+        const root=$('.wl-conversion');
+        stopConversion=MixedDrag.mount(root,f.convert,()=>{
+          stopConversion=null;
+          if(root.isConnected)step();
+        });
+        save();
+        return;
+      }
+      board.innerHTML=head+`
         <section class="wl-clue wl-calc ${end?'wl-fit':''}">
           ${prior?`<div class="wl-prior">Before &nbsp; ${math(prior.line.join(' '))}</div>`:''}
           <h1>${math(f.cue)}</h1>
@@ -242,12 +279,14 @@
             if(j===f.to)return `<button data-target aria-label="Move onto ${v}">${math(v)}</button>`;
             return `<span>${math(v)}</span>`;
           }).join('')}</div>
-          <div class="wl-help" role="status">${icon(end?'check':'tap',22)}<span>${math(f.why)}</span></div>
+          ${f.partial?`<div class="wl-partial" role="status">${f.partial.map(value=>
+            value==='?'?'<span class="wl-empty">?</span>':math(value)).join(' ')}</div>`:
+            `<div class="wl-help" role="status">${icon(end?'check':'tap',22)}<span>${math(f.why)}</span></div>`}
           ${extra&&f.detail?`<div class="wl-detail">${math(f.detail)}</div>`:''}
         </section>
         <div class="wl-controls">
-          ${place('undo',icon('back',18)+(s.frame?' Undo':' My clues'))}
-          ${s.frame?place('review',icon('book',17)+' My clues'):''}
+          ${left}
+          ${canEnter?place('enter','Enter '+(s.stage?'perimeter':'length'),'primary'):''}
           ${end?place(s.stage?'finish':'perimeter',(s.stage?'Check the story':'Find perimeter')+' '+arrow,'primary'):
             place('detail',icon('hint',18)+(extra?' Hide steps':' Why?'),'subtle')+place('show',icon('play',17)+' Show me','teach-btn')}
         </div>`;
@@ -286,8 +325,13 @@
       up();
     }
     function step(){
-      if(s.solve){extra=false;s.frame++;pop();drawFraction();}
-      else check(s.slot,true);
+      if(!s.solve)return check(s.slot,true);
+      const frame=WordRectangle.steps(q,s.stage)[s.frame];
+      // Keep the original equation intact until the factor has reached both
+      // terms. Only the second drop completes the expansion.
+      if(frame.second&&!s.distributed)s.distributed=true;
+      else {s.distributed=false;s.frame++;}
+      extra=false;pop();drawFraction();
     }
     function move(el,help=false){
       if(!el||busy)return;
@@ -359,6 +403,7 @@
         case 'menu':return menu();
         case 'hint':hint=true;miss=false;return renderClue();
         case 'detail':extra=!extra;return drawFraction();
+        case 'enter':return enterMeasurement();
         case 'show':return move(s.solve?$('[data-drag]'):$('[data-drag="'+s.slot+'"]'),true);
         case 'advance':
           if(s.i===q.clues.length-1){solve();up();return;}
@@ -366,18 +411,23 @@
         case 'back':
           if(s.accepted)s.accepted=false;
           else if(s.i){s.i--;s.slot=null;}
-          else if(s.stage){s.stage=0;s.i=lesson(q.id,s.variant).clues.length-1;s.accepted=true;
+          else if(s.stage){s.stage=0;s.distributed=false;s.i=lesson(q.id,s.variant).clues.length-1;s.accepted=true;
             q=lesson(q.id,s.variant);s.frame=WordRectangle.steps(q,0).length-1;return solve();}
           break;
         case 'undo':
-          if(s.frame){s.frame--;extra=false;return drawFraction();}
+          if(s.distributed){s.distributed=false;extra=false;return drawFraction();}
+          if(s.frame){
+            s.frame--;
+            s.distributed=!!WordRectangle.steps(q,s.stage)[s.frame].second;
+            extra=false;return drawFraction();
+          }
           return review();
         case 'review':return review();
         case 'build':s.i=0;s.slot=null;s.accepted=false;return build();
         case 'solve':solve();up();return;
         case 'alternate':s.alt=!s.alt;return solve();
         case 'perimeter':
-          s.stage=1;s.frame=s.i=0;s.slot=null;s.accepted=false;
+          s.stage=1;s.frame=s.i=0;s.distributed=false;s.slot=null;s.accepted=false;
           q=lesson(q.id,s.variant,1);return build();
         case 'finish':return finish();
         case 'another':return open(q.id,s.variant?0:2);
@@ -390,7 +440,7 @@
     window.addEventListener('blur',clear);
     window.addEventListener('resize',clear);
     leave=()=>{
-      clear();listeners.forEach(([name,f])=>board.removeEventListener(name,f));
+      clear();closeFractionTools();listeners.forEach(([name,f])=>board.removeEventListener(name,f));
       window.removeEventListener('blur',clear);
       window.removeEventListener('resize',clear);
     };

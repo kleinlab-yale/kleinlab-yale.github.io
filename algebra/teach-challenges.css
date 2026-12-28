@@ -72,6 +72,10 @@
 .tc-eq > * { display: inline-flex; align-items: center; font: inherit; }
 .tc-product { display:inline-flex; align-items:center; gap:0; }
 .tc-product > * { font:inherit; }
+.tc-terms { display:inline-flex; align-items:center; gap:min(1cqw,5px); margin-left:.12em; }
+.tc-terms .tc-chip { background:#d9f7e8; border-color:#8cd6b3; }
+.tc-eq:has(.tc-terms) { font-size:min(7.5cqw,39px); gap:min(1.9cqw,12px); }
+.tc-eq .tc-terms :is(.tc-target,.tc-chip) { min-width:max(44px,1.4em); min-height:max(46px,1.5em); padding-inline:.18em; margin:0; }
 .tc-product .tc-target { margin-left: .12em; }
 .tc-expand { font-size:min(6.2cqw,29px); white-space:nowrap; }
 .tc-expand b { color:#633ca7; background:#efe4ff; border-radius:8px; padding:2px 4px; }
@@ -90,7 +94,7 @@
   color: #087748;
   margin-right: .22em;
 }
-.tc-eq:has([data-goal="distribute"].teach-ready) .tc-sign { display:none; }
+.tc-eq:has(.tc-terms .teach-ready) .tc-sign { display:none; }
 .tc-coins {
   display: grid;
   gap: 1px;

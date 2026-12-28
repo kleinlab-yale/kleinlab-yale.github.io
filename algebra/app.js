@@ -21,6 +21,7 @@
   let flash = null, timer = null;
   let opened = false, example = null;
   let showChallengeMap = false, wordId;
+  let removeMixed, converted = new Map();
   const levelId = () => example?.id ?? state.current;
   const session = () => example || state.sessions[state.current];
   const puzzle = () => session().questions[session().index];
@@ -80,6 +81,7 @@
     save();
   }
   function resetInput() {
+    converted.clear();
     opened = false;
     picked = null;
     hint = 0;
@@ -139,6 +141,7 @@
         <button ${act('words')} ${tab('words')}>${icon('flag')}<span class="word-wide">Word problems</span><span class="word-short">Stories</span></button>
         <button ${act('flash')} ${tab('flash')}>${icon('bolt')}Flash Facts</button>
         <button ${act('challenge')} ${tab('challenge')}>${icon('trophy')}Challenges</button>
+        <button ${act('exam')}>${icon('exam')}Exam</button>
         <button ${act('rewards')} ${tab('rewards')}>${icon('gift')}Rewards</button>
       </nav>
       <div class="tools">
@@ -189,6 +192,8 @@
   }
 
   function paint(start=false) {
+    removeMixed?.();
+    removeMixed=null;
     PipAudio.stop();
     PipCoach.cue('hello');
     clearDrag();
@@ -266,6 +271,8 @@
     return GroveEquations.plan(puzzle(),levelId(),s.move);
   }
   function lessonView() {
+    removeMixed?.();
+    removeMixed=null;
     clearDrag();
     const s = session(), q = puzzle(), part = step();
     if (s.done) return summary();
@@ -287,25 +294,50 @@
     PipCoach.cue(s.solved?'nice':levelId()===13?(s.move?'cancel':'chain'):
       q.rows[0][1]==='−' && q.rows[0][3]==='÷' && !s.move?'order':'mixed');
     const plan=movePlan();
+    if(plan?.kind==='convert') {
+      const value=plan.work[0];
+      board.innerHTML=`${lessonNav(s)}
+        <div class="exercise advanced ex-convert">
+          <h1>Make an improper fraction</h1>
+          ${row(q.rows[0],'before')}
+          <div class="ex-mixed-area"></div>
+        </div>
+        <div class="actions"><button ${act('hint')} class="hint">${icon('hint')} Hint</button>
+          ${teachButton()}<button class="link" ${act('convert-again')}>${icon('restart',18)} Start over</button></div>`;
+      removeMixed=MixedDrag.mount(board.querySelector('.ex-mixed-area'),value,result=>{
+        picked=result;
+        check();
+      });
+      return;
+    }
     const val = s.solved ? q.answer : picked;
     const prompt = part ? part.prompt : q.prompt;
-    const rows = s.move ? q.steps[s.move-1].rows : q.rows;
+    const rewrite=t=>converted.get(t) ?? t;
+    const originalRows=s.move ? q.steps[s.move-1].rows : q.rows;
+    const rows=originalRows.map(values=>values.map(rewrite));
+    if(plan) {
+      plan.tokens=plan.tokens.map(rewrite);
+      plan.work=plan.work.map(rewrite);
+    }
     const choices = part ? part.choices : q.choices;
     const slot = `<span data-place class="slot ${val!==null ? 'filled' : ''} ${s.solved?'good':mistaken?'wrong':''}">${fraction(val ?? '?')}</span>`;
     const answerRow = part ? '' : `<div class="equation answer-row">${slot}</div>`;
     const history = s.move ? q.rows.map(tokens=>row(tokens,'before')).join('') : '';
     const content = plan ? GroveMat.draw({plan,picked,opened,token,slot}) :
       rows.map(tokens=>row(tokens)).join('')+answerRow;
-    const formatted = prompt.replace(/(?:\d+ )?\d+\/\d+/g, fraction);
+    const formatted = prompt.replace(/(?:\d+ )?\d+\/\d+/g, v=>fraction(rewrite(v)));
     const promptLine = `<h1 class="${prompt.length>34 ? 'long-title':''}">${formatted}</h1>`;
     const undo=!s.solved && (opened || picked!==null || s.move>0);
-    const instruction = 'Tap the matching value';
+    const instruction = !part ? 'Choose or enter your answer' : 'Tap the matching value';
+    const convertible = levelId()===14 && !s.solved ?
+      [...new Set(originalRows.flat().filter(t=>MixedDrag.convert(t)))] : [];
     board.innerHTML = `
       ${lessonNav(s)}
       <div class="exercise advanced">
         ${promptLine}
         <div class="paper complex ${plan?'mat':''}">
           ${history}${content}
+          ${convertible.length?'<div class="ex-convert-options">'+convertible.map(v=>`<button class="link" ${act('convert',v)}>${converted.has(v)?'Restore':'Convert'} ${fraction(v)}</button>`).join('')+'</div>':''}
         </div>
         ${s.solved ? `<div class="win"><strong>${icon('check')} Nice work! &nbsp;+10 XP</strong>
               <div>${q.explanation}</div>${unlockBadge()}</div>` :
@@ -321,6 +353,7 @@
           <button ${act('next')} class="primary">${example?'Examples':s.index===4?'Finish lesson':'Next puzzle'} ${icon('arrow',22)}</button>` :
           `<button ${act('hint')} class="hint">${icon('hint')} Hint</button>
           ${teachButton()}
+          ${!part?'<button class="link" '+act('manual')+'>Enter answer</button>':''}
           <button ${act('check')} class="primary">${icon('check',23)} ${part ? 'Try this step' : 'Check answer'}</button>`}
       </div>`;
   }
@@ -391,7 +424,7 @@
     const s = session(), q = puzzle(), part = step();
     if (s.solved) return;
     if (picked === null) feedback = 'Pick a tile first, then check it here.';
-    else if (picked !== (part ? part.correct : q.answer)) {
+    else if (part ? picked !== part.correct : !MixedDrag.equal(picked,q.answer)) {
       mistaken = true;
       s.misses++;
       feedback = correction(q);
@@ -412,7 +445,7 @@
     side();
     header();
     speak(s.solved ? `Correct. ${q.explanation} Plus 10 XP.` : feedback);
-    board.querySelector(s.solved?'[data-act=next]':'.tile').focus({preventScroll:true});
+    board.querySelector(s.solved?'[data-act=next]':'.tile')?.focus({preventScroll:true});
   }
 
   function next() {
@@ -620,6 +653,7 @@
   }
 
   function startClock() {
+    if (GroveExam.isOpen()) return;
     if (!flash?.timed || page!=='flash' || flash.done || modal.open || GroveTutor.isOpen() || document.hidden || timer!==null) return;
     flash.since=performance.now();
     timer=setInterval(tick,100);
@@ -730,6 +764,18 @@
     wordId=id;
     navigate('words');
   }
+  function openExam(){
+    if(GroveExam.isOpen())return;
+    stopClock();
+    PipAudio.configure({voice:false,sound:false});
+    const prior=location.hash==='#exam' ? '' : location.hash;
+    if(location.hash!=='#exam')history.replaceState(null,'','#exam');
+    GroveExam.open(()=>{
+      if(location.hash==='#exam')history.replaceState(null,'',location.pathname+location.search+prior);
+      PipCoach.configure(state);
+      startClock();
+    });
+  }
   function navigate(name) {
     stopClock();
     example=null;
@@ -744,6 +790,16 @@
 
   function actOn(name,val,button) {
     switch(name) {
+      case 'exam':openExam();break;
+      case 'convert-again':lessonView();break;
+      case 'convert':
+        PipAudio.stop();
+        if(converted.delete(val)) lessonView();
+        else MixedDrag.open(val,result=>{converted.set(val,result);lessonView();});
+        break;
+      case 'manual':
+        PipAudio.stop();
+        MixedDrag.entry(value=>{picked=value;check();});break;
       case 'words':openWords(val);break;
       case 'learn': case 'flash': case 'challenge': case 'rewards':
         navigate(name); break;
@@ -849,7 +905,7 @@
     }
   });
   document.addEventListener('keydown',e=>{
-    if (modal.open || GroveTutor.isOpen() || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
+    if (document.querySelector('dialog[open]') || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return;
     if(document.body.classList.contains('on-equation'))return;
     if (page==='flash' && flash && !flash.done) {
       if (e.key==='Escape') {
@@ -890,7 +946,10 @@
     teach('homework');
   }
   function openLink() {
+    if (location.hash==='#exam') return openExam();
+    if (GroveExam.isOpen()) GroveExam.close();
     if (GroveTutor.isOpen()) return;
+    if (location.hash==='#fractions') return tryExample(14);
     if (location.hash==='#words') return openWords();
     const problem=WordLessons.topics.find(t=>location.hash==='#'+t.number);
     if(problem)return openWords(problem.id);

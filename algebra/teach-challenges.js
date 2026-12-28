@@ -55,21 +55,41 @@
         goal(count,'factor')), 'Move the group');
     const canExpand = op === '+' || op === '−';
     const expanding = canExpand && route === 'distribute';
-    const choice = (value,id,path,title) => `<button type="button" data-goal="${path}" data-tutor="route"
+    const choice = (value,id,path,title) => `<button type="button" data-goal="${path}" data-tutor="${path==='finish'?'product':'route'}"
       aria-label="${title}" class="tc-target"${key(id)}>${value}</button>`;
     const divide = `Divide by ${count}`, distribute = `Distribute ${count}`;
     const left = canExpand ? choice(total,'total','divide',divide) : goal(total,'total');
-    const right = canExpand ? choice(`(${inner})`,'group','distribute',distribute) : part(`(${inner})`,'group');
+    // While a product is unfinished, keep the original equation true. Only
+    // mark the touched term and show its calculation on a separate line.
+    function targets(first) {
+      const term = (value,id,path,name) => first === id ? chip(value,id,'green') :
+        choice(value,id,first?'finish':path,`Multiply ${name} by ${count}`);
+      return `<span class="tc-terms">(${term(x,'x','distribute','x')}${op}${term(amount,'amount','distribute-number',amount)})</span>`;
+    }
+    const right = canExpand ? targets() : part(`(${inner})`,'group');
     const factor = move('',count,'÷',expanding ? distribute : divide,'factor');
     const product = group => '<span class="tc-product">'+factor+group+'</span>';
     frame(canExpand ? 'Both ways work!' : `Move ${count} left`, canExpand ?
-      `Drag ${count} onto ${total} to divide both sides. Drag it onto the group to multiply both parts inside.` :
+      `Drag ${count} onto ${total} to divide. Or drag ${count} onto x and onto ${amount}, one at a time.` :
       `${count}(x ${op} ${amount}) means ${count} times the whole group. Drag ${count} onto ${total} to divide.`,
       (canExpand ? `<div class="tc-expand">${count}(${inner}) = ${count} ⋅ (${inner})</div>` : '') + equation(left,product(right)),
       expanding ? distribute : divide);
     if (expanding) {
       const times = Number(amount) * Number(count);
       const combined = answer * Number(count);
+      function halfway(first) {
+        const xFirst = first === 'x';
+        const remaining = xFirst ? amount : 'x';
+        const proof = `<div class="tc-expand"><b>${count}</b> ⋅ ${xFirst ? x : amount} = ${xFirst ? count+x : times}</div>`;
+        return {
+          text:`Now drag ${count} onto ${remaining}. Keep the ${op} sign between the two products.`,
+          action:`Multiply ${remaining} by ${count}`,
+          body:proof + equation(part(total,'total'),product(targets(first)))
+        };
+      }
+      const middle = halfway('x'), other = halfway('amount');
+      frame('One more multiplication',middle.text,middle.body,middle.action,
+        {numberFirst:{text:other.text,html:scene(other.body),action:other.action}});
       const term = () => '<span class="tc-product">'+part(count,'factor')+part(x,'x')+'</span>';
       const multiplier = `<b>${count}</b>`;
       const proof = `<div class="tc-expand">${multiplier} ⋅ ${x} ${op} ${multiplier} ⋅ ${amount} = ${count}${x} ${op} ${times}</div>`;
@@ -195,7 +215,7 @@
           `Each whole has ${denom} pieces. Join ${wholes * denom} pieces with the extra ${remainder}.`,
           heading + line(grab(strip(denom, wholes * denom, id), 'Count the whole pieces', '', 'tc-multi tc-count-' + wholes) +
             ' + ' + goal(strip(denom, remainder, id, { offset: wholes * denom }), '', 'tc-single')) +
-          line(f(mixed) + ' = ' + f(n + '/' + denom)), 'Count the pieces');
+          line(f(mixed) + ' = ' + f(n + '/' + denom)), 'Count the pieces', {mixed:[mixed]});
       }
       unfold(mid, a, 'middle', original);
       if (b > 1) unfold(last, b, 'last', line(chip(f(n + '/' + a), 'middle0') + ' ÷ ' + f(last)));
@@ -230,17 +250,17 @@
     frame(adding ? 'Join the pieces' : 'Take away the pieces',
       adding ? `Add ${change} more pieces to the ${leftCount} you already have. Every ${d} makes a whole.` :
       `There are ${leftCount} pieces, including the whole strips. Take away ${change} orange pieces.`,
-      sum(change + '/' + d) + top + bottom, adding ? 'Add the pieces' : 'Take them away');
+      sum(change + '/' + d) + top + bottom, adding ? 'Add the pieces' : 'Take them away', {mixed:[left]});
     frame('Count the wholes', `Each set of ${d} pieces is a whole. You have ${result} pieces in all.`,
       sum(ratio) + '<div class="tc-strip-holder">' + strip(d, result, 'sum', { split: leftCount, wholes: units }) +
       '</div>' + done(f(result + '/' + d) + ' = ' + f(q.answer)));
   }
 
+  const scene = body => '<div class="tc-stage">' + body + '</div>';
   globalThis.teachChallenges = (q, level, tools, brief=false, route='divide') => {
     const frames = [];
-    const frame = (title, text, body, action) => {
-      const html = '<div class="tc-stage">' + body + '</div>';
-      frames.push(action ? { title, text, html, action } : { title, text, html });
+    const frame = (title, text, body, action, options) => {
+      frames.push({title, text, html:scene(body), action, ...options});
     };
     [divisors, chains, mixedNumbers][level - 12](q, tools, frame, brief, route);
     return frames;
