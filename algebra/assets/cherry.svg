@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Cherries</title>
+  <defs>
+    <radialGradient id="red" cx=".33" cy=".25" r=".76">
+      <stop stop-color="#ff7264"/>
+      <stop offset=".38" stop-color="#ff3442"/>
+      <stop offset=".68" stop-color="#e8143d"/>
+      <stop offset="1" stop-color="#ac0537"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2=".25" y2="1">
+      <stop stop-color="#c0ef3f"/>
+      <stop offset=".5" stop-color="#70d921"/>
+      <stop offset="1" stop-color="#329c29"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#d21426"/>
+      <stop offset="1" stop-color="#8a0730"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#red)" stroke="url(#rim)" stroke-width="2.6" d="M88 50C102 50 120 47 124 72C127 92 111 111 93 112C77 113 59 96 59 78C59 58 71 47 88 50Z"/>
+    <path fill="#8e002c" opacity=".46" d="M120 64Q126 100 70 97Q93 124 116 97Q128 81 120 64Z"/>
+    <path fill="#ff7f88" d="M103 101Q114 91 117 80Q118 95 103 101Z"/>
+    <path fill="url(#red)" stroke="url(#rim)" stroke-width="2.6" d="M39 61C54 60 69 61 72 83C74 103 60 119 41 120C22 121 3 104 4 83C5 68 17 56 39 61Z"/>
+    <path fill="#a50039" opacity=".5" d="M63 69C73 89 57 112 18 108C45 136 87 103 63 69Z"/>
+    <path fill="#ff7e8b" d="M46 113Q60 104 65 90Q64 107 46 113Z"/>
+    <g fill="#9f0b30">
+      <path d="M30 65Q38 68 48 65Q40 75 30 65Z"/>
+      <path d="M81 55Q92 57 100 52Q95 62 81 55Z"/>
+    </g>
+    <path fill="#78b623" stroke="#498318" stroke-width="2.2" d="M36 67Q44 35 74 13L79 17Q54 36 42 67Q40 70 36 67ZM74 15Q85 34 87 55Q90 57 93 54Q91 33 80 13Z"/>
+    <path fill="#a2642e" stroke="#77411c" stroke-width="2.4" d="M71 16L78 6Q82 2 88 9L81 20Z"/>
+    <path fill="url(#leaf)" stroke="#358320" stroke-width="2.5" d="M76 17C60 1 35 4 13 29C38 39 58 34 76 17Z"/>
+    <path fill="#469c0e" d="M74 17Q54 11 30 26Q52 18 69 21Z"/>
+    <path fill="#f4ff9d" d="M27 22Q46 4 63 12Q44 11 27 22Z"/>
+    <g fill="#fff9f1">
+      <ellipse cx="21" cy="78" rx="5" ry="8" transform="rotate(33 21 78)"/>
+      <circle cx="17" cy="91" r="2.7"/>
+      <ellipse cx="76" cy="67" rx="4.9" ry="7.6" transform="rotate(30 76 67)"/>
+    </g>
+  </g>
+</svg>

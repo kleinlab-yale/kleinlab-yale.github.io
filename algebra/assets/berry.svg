@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Strawberry</title>
+  <defs>
+    <radialGradient id="berry" cx=".35" cy=".26" r=".75">
+      <stop stop-color="#ff8c83"/>
+      <stop offset=".4" stop-color="#ff585b"/>
+      <stop offset=".7" stop-color="#ff354d"/>
+      <stop offset="1" stop-color="#e1173f"/>
+    </radialGradient>
+    <linearGradient id="green" x2=".2" y2="1">
+      <stop stop-color="#c6f755"/>
+      <stop offset=".45" stop-color="#7fdd21"/>
+      <stop offset="1" stop-color="#36a821"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#ed3d2a"/>
+      <stop offset="1" stop-color="#b5133c"/>
+    </linearGradient>
+    <path id="seed" d="M0 5C-3 5-4 0-1-4Q0-6 2-4C5 0 3 5 0 5Z" fill="#ffed8c" stroke="#dc4827" stroke-width="1"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#berry)" stroke="url(#rim)" stroke-width="2.8" d="M65 21C98 21 118 33 115 61C112 87 82 124 65 124C45 124 13 86 12 59C10 33 34 21 65 21Z"/>
+    <path fill="#cc083b" opacity=".45" d="M108 37C132 73 82 124 65 122C56 122 47 115 39 107C79 113 111 77 108 37Z"/>
+    <path fill="#c8143c" opacity=".6" d="M24 35L57 24L104 37L106 40Q90 42 82 39Q81 46 67 55Q55 48 51 39Q38 44 24 35Z"/>
+    <path fill="#85bd1b" stroke="#518b1e" stroke-width="2.6" d="M61 25Q59 14 67 5Q72 1 77 8Q68 14 69 26Z"/>
+    <path fill="url(#green)" stroke="#399217" stroke-width="2.6" d="M64 23Q78 10 96 15L85 25Q100 23 109 37Q93 40 78 34Q77 43 65 51Q54 43 51 34Q36 41 20 35Q29 23 44 24L34 14Q49 10 64 23Z"/>
+    <path fill="#4baa12" d="M30 33Q42 24 56 27Q43 28 30 33ZM64 30Q67 40 65 47Q61 40 64 30ZM74 28Q87 26 99 35Q83 29 74 28Z"/>
+    <path fill="#eeff98" d="M68 24Q81 13 91 17Q82 17 68 24ZM48 26Q34 26 27 33Q33 23 48 26Z"/>
+    <ellipse fill="#fffefa" cx="31" cy="55" rx="6.7" ry="11.8" transform="rotate(28 31 55)"/>
+    <circle fill="#fff2ea" cx="30" cy="73" r="3.6"/>
+    <use href="#seed" transform="translate(49 53) rotate(10)"/>
+    <use href="#seed" transform="translate(81 54) rotate(-10)"/>
+    <use href="#seed" transform="translate(100 51) rotate(-13)"/>
+    <use href="#seed" transform="translate(43 72) rotate(-8)"/>
+    <use href="#seed" transform="translate(65 66)"/>
+    <use href="#seed" transform="translate(88 72) rotate(9)"/>
+    <use href="#seed" transform="translate(54 89) rotate(-11)"/>
+    <use href="#seed" transform="translate(76 89) rotate(12)"/>
+    <use href="#seed" transform="translate(65 106) scale(.85)"/>
+  </g>
+</svg>

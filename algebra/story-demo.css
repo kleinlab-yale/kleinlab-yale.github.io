@@ -1,0 +1,112 @@
+.story-demo {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1px solid #cce5f3;
+  background: #f3faff;
+  color: #243a5b;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.sd-title, .sd-controls, .sd-key, .sd-runner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sd-title {
+  justify-content: space-between;
+  min-height: 28px;
+}
+.sd-title strong {
+  color: #126451;
+  font-size: 17px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sd-title span { text-align: right; }
+.sd-pile, .sd-race {
+  display: grid;
+  height: 97px;
+  align-content: space-evenly;
+}
+.sd-key { gap: 16px; }
+.sd-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  background: #6ab9f9;
+}
+.sd-key span + span::before { background: #38c493; }
+.sd-sum { text-align: center; }
+.sd-bar, .sd-track {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  line-height: 0;
+}
+.sd-bar .sd-flag {
+  position: absolute;
+  top: -13px;
+  width: 19px;
+  height: 18px;
+  transform: translateX(-2px);
+}
+.sd-runner > span {
+  flex: 0 0 66px;
+  font-size: 13px;
+  color: #126451;
+}
+.sd-runner + .sd-runner > span { color: #245b9e; }
+.sd-runner b { display: block; font-size: 14px; }
+.sd-track .sd-runner-icon {
+  display: grid;
+  place-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scaleX(-1);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  font-size: 22px;
+  background: #fff;
+  border: 2px solid #38c493;
+}
+.sd-runner + .sd-runner .sd-runner-icon { border-color: #6ab9f9; }
+.sd-controls {
+  padding-top: 7px;
+  border-top: 1px solid #d6e9f2;
+}
+.sd-controls b { min-width: 48px; }
+.sd-controls button {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  flex: 0 0 38px;
+  padding: 0;
+  min-height: 38px;
+  border-radius: 12px;
+  border: 2px solid #b4d8ef;
+  background: #fff;
+  color: #275c96;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.sd-controls button:disabled { opacity: .45; cursor: default; }
+.sd-controls button:enabled:hover { background: #e0f4ff; }
+.sd-controls input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 38px;
+  accent-color: #137b6b;
+  cursor: pointer;
+}

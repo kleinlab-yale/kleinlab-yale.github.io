@@ -1,0 +1,61 @@
+.ta-stage{display:grid;justify-items:center;align-items:center;gap:14px;width:100%;grid-template-columns:minmax(0,1fr)}
+.ta-stage .equation{font-size:min(8cqw,34px);gap:.31em}
+.ta-stage .equation.wide,.ta-stage .equation.long{font-size:min(7.2cqw,31px);gap:.18em}
+.ta-stage .fruit{height:1.25em;width:1.25em}
+.ta-pool{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:5px}
+.ta-pool>span{font:560 min(5.4cqw,19px)/1.1 var(--display);white-space:nowrap;color:#965118}
+.ta-coins{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;max-width:100%;min-height:44px}
+.ta-coins>.ta-star{width:clamp(9px,min(5.6cqw,var(--size)),29px)}
+.ta-star,.ta-pic{display:inline-grid;place-items:center;aspect-ratio:1}
+.ta-star svg{display:block;width:100%;height:100%}
+.ta-move,.ta-op,.ta-basket[data-grab]{font:580 min(7.2cqw,28px)/1.1 var(--display);background:#eee4ff;border:2px solid #b399f2;box-shadow:0 3px 0 #a280e0;color:#6638b9;border-radius:13px}
+.ta-move{width:42px;height:40px;margin-right:4px;background:white}
+.ta-move .ta-star{width:30px}
+.ta-baskets{display:grid;grid-template-columns:repeat(var(--baskets), minmax(0,1fr));width:min(100%,calc(var(--baskets)*164px));gap:min(2.1cqw,10px);justify-content:center}
+.ta-basket{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:#fff;border:2px solid #ded6bc;padding:8px 3px;min-height:70px;box-shadow:0 3px 0 #efdfba}
+.ta-basket[data-goal],.ta-target{background:#eaf6ff;border:2px dashed #5cafe8;color:#2365ae;box-shadow:none}
+.ta-owner{display:flex;align-items:center;justify-content:center;gap:7px;font:550 min(7.3cqw,28px)/1 var(--display)}
+.ta-box,.ta-stars{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));width:min(97%,calc(var(--cols)*24px))}
+.ta-box>*{width:100%;aspect-ratio:1}
+.ta-stars{grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(98%,calc(var(--n)*26px))}
+.ta-empty{background:radial-gradient(circle,#dccfad 21%,transparent 24%)}
+.ta-many .ta-basket{padding-block:5px;gap:1px}
+.ta-many .ta-owner{font-size:min(5.8cqw,21px)}
+.ta-many .ta-box{width:min(100%,calc(var(--cols)*16px))}
+.ta-scales,.ta-check,.ta-letter,.ta-choice,.ta-substitute,.ta-weight{display:flex;gap:min(2.6cqw,14px);align-items:center;justify-content:center}
+.ta-scales{font:570 min(6cqw,25px) var(--display);width:100%;gap:min(2.5cqw,14px);justify-content:center}
+.ta-pan{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:81px;align-self:stretch;max-width:220px;min-width:0;padding:8px 4px;background:#fff;border:2px solid #e1e4e8;box-shadow:0 4px 0 #abc0d4;border-radius:15px}
+.ta-eq{font:950 min(9cqw,33px) Nunito}
+.ta-mark,.ta-weight{padding:7px 5px;white-space:nowrap;border-radius:9px;font-size:1em}
+.ta-weight{gap:2px}
+.ta-weight svg{width:1.1em}
+.ta-mark{color:#a74b33;background:#ffe3eb;display:inline-grid;justify-items:center;border:1.5px solid #f6a4b4;padding:5px;flex:none}
+.ta-mark .ta-stars{width:calc(var(--n)*min(4.35cqw,19px))}
+.ta-mark .ta-star svg{filter:hue-rotate(-62deg) saturate(.78)}
+.ta-tally{display:flex;justify-content:center;flex:1;max-width:105px}
+.ta-removed{display:flex;align-items:center;gap:12px;color:#8a4b56;font-size:15px;text-align:center}
+.ta-removed .ta-mark{opacity:.76}
+.ta-removed .ta-stars{width:calc(var(--n)*14px)}
+.ta-copies{display:flex;flex-wrap:wrap;max-width:124px;justify-content:center;align-items:center;line-height:1}
+.ta-copies .ta-pic{width:1.25em}
+.ta-pic .variable{font-size:1.08em;background:#ece2ff;display:inline-block;width:1.1em;line-height:1.15;border-radius:6px;font-style:normal;margin:0}
+.ta-letter,.ta-substitute,.ta-choice{font:550 min(7.8cqw,31px)/1.1 var(--display)}
+.ta-letter{font-size:min(13cqw,55px)}
+.ta-target,.ta-op{min-width:56px;min-height:44px;display:inline-grid;place-items:center;padding:7px 12px}
+.ta-target{border-radius:12px;font-size:min(5.4cqw,19px)}
+.ta-target .fruit{height:29px;width:29px}
+.ta-check{color:#217550;background:#e1f9ea;border-radius:15px;max-width:100%;padding:14px min(4cqw,20px)}
+.ta-check .equation{font-size:min(7.5cqw,30px)}
+.ta-check .equation.long{font-size:min(6cqw,26px)}
+@container(max-width:350px){
+  .ta-stage{gap:11px}
+  .ta-basket{padding-block:6px}
+  .ta-many .ta-box,.ta-box{width:min(100%,calc(var(--cols)*17px))}
+  .ta-pan{gap:2px}
+  .ta-weight{padding-inline:2px}
+  .ta-pool{gap:4px}
+  .ta-move{width:36px;height:36px}
+  .ta-move .ta-star{width:26px}
+  .ta-copies{max-width:84px}
+}
+

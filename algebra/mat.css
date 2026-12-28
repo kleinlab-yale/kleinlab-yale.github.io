@@ -1,0 +1,127 @@
+/* Touch workspace. Scrolling is disabled only on pieces that can be moved. */
+body{isolation:isolate}
+button, .mat, [data-place] {-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.mat-grab, [data-tile]{touch-action:none;cursor:grab}
+.mat-grab>*, [data-tile]>*{pointer-events:none}
+.mat-grab.lifting,.tile.lifting{opacity:.35}
+.mat-ghost{position:fixed;inset:0 auto auto 0;z-index:15;pointer-events:none;transition:none;box-shadow:0 5px 0 var(--floor,#a88cd9),0 11px 18px #45337944;gap:.13em}
+.paper.mat{gap:14px;padding-inline:8px}
+.mat-line,.mat-balance,.mat-result,.mat-grab>span,.mat-goal,.mat-groups{display:flex;align-items:center;justify-content:center}
+.mat-line,.mat-balance,.mat-result{gap:.28em;font:550 min(8cqw,48px)/1.1 var(--display);white-space:nowrap}
+.mat-line,.mat-balance{max-width:100%}
+.mat-line .fruit,.mat-ghost .fruit{width:1.3em;height:1.3em}
+.mat-grab,.mat-goal{position:relative;border-radius:.35em;min-width:max(1.65em,50px);min-height:max(1.57em,54px);padding:.09em .22em;gap:.14em}
+.mat-grab{border:2px solid #b799f5;color:#6943b4;background:#eee5ff;box-shadow:0 4px 0 #a98ade,inset 0 3px #ffffff6b}
+.mat-grab>span:not(.mat-grip){gap:.12em}
+.mat-grab .math-sign,.mat-grab .variable{color:inherit}
+.mat-grab .mat-grip{width:.24em;height:.59em;background:radial-gradient(circle,#ae90da 1.6px,transparent 1.9px) center/50% 33.333%;margin-left:-.07em}
+.mat-goal{color:#246aaf;background:#e7f5ff;border:2.5px dashed #6bb3ee;gap:.16em}
+.mat-goal .variable{color:inherit}
+.mat-line.mat-share{font-size:min(8.5cqw,54px)}
+.mat-share .mat-goal{background:#eef8ffad;gap:.27em;padding:.1em .24em}
+.mat-share .mat-goal .math-sign{color:var(--ink)}
+.mat-share .fruit{width:1.35em;height:1.35em}
+.mat-line.mat-wide,.mat-balance.mat-wide{font-size:min(6.8cqw,42px);gap:.2em}
+.mat-line.mat-long{font-size:min(5.7cqw,36px);gap:.15em}
+.mat-line.mat-long .mat-grab{padding-inline:.17em}
+.mat-cue{text-align:center;font-weight:850;font-size:clamp(15px,3.1cqw,18px);line-height:1.25;color:#654397}
+.mat-balance{align-items:stretch;gap:.45em}
+.mat-side{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:13px}
+.mat-side .mat-line{font-size:inherit;gap:.2em}
+.mat-equal{display:flex;align-items:center;margin-bottom:calc(max(48px,1.08em) + 13px);font-family:Nunito;font-weight:950}
+.mat-side .preview-move{border-radius:13px;border:2.5px dashed #80bfed;min-width:max(78px,2.6em);height:max(48px,1.74em);padding-inline:.23em;font-size:.62em;background:#f2f9ff;color:#407dbd;display:grid;place-items:center;position:relative}
+.mat-side .preview-move.chosen{background:#eee4ff;border-style:solid;border-color:#b299e0;color:#6943b4}
+.mat-cancel::after{content:"";position:absolute;inset:calc(50% - 1.5px) 1px auto;height:3px;transform:rotate(-24deg);border-radius:8px;box-shadow:0 0 0 1.2px white;background:#119466}
+.mat-ready,.slot.mat-ready,.mat-side .preview-move.mat-ready{outline:4px solid #44cc89;border-color:transparent;background:#d8fce9;box-shadow:0 0 0 8px #45ca8730}
+.mat-result{font-size:min(7cqw,38px)}
+.mat-work{font-size:min(7.8cqw,44px)}
+.mat-result .slot,.mat-line .slot{min-width:max(60px,1.65em);min-height:53px}
+.mat-turn{font-size:.8em;color:var(--muted)}
+.mat-groups{gap:min(2cqw,13px)}
+.mat-groups>span{display:flex;gap:min(1.4cqw,9px);align-items:center;background:#fff;border:2px solid #f0d995;padding:8px min(2cqw,12px);border-radius:16px}
+.mat-groups .fruit{width:min(9cqw,50px);height:auto}
+.mat-groups>span>span{display:grid;grid-template-columns:repeat(3,1fr);gap:min(.7cqw,4px)}
+.mat-groups i{width:min(2.8cqw,14px);aspect-ratio:1;border:1px solid #e49626;border-radius:50%;background:#ffc54c;animation:share .3s ease-out both;animation-delay:calc(var(--order)*.044s)}
+@keyframes share{from{transform:translate(10px,-30px) scale(.7);opacity:0}}
+.exercise .instruction{margin:9px 0;min-height:44px;width:100%;justify-content:center;line-height:1.25;text-wrap:pretty}
+.instruction span{flex:0 1 auto}
+.mat-undo{min-height:44px;flex:none;background:#f0f5fa;padding:9px 13px;gap:5px;border-radius:14px;color:#475e83;font-weight:900}
+@media(any-pointer:coarse) and (min-width:600px){
+  .tools button,.close,.tools .gear-btn,.actions .link,.level,.level>span,.level-row .teach-btn,.level-row button,.link,nav button,.dress,.sd-controls button,.sd-controls input{min-height:44px}
+  .tools button,.close,.tools .gear-btn,.sd-controls button{min-width:44px}
+  .sd-controls input{touch-action:pan-y}
+  .actions .link{line-height:1.1}
+  .slot{min-height:54px;min-width:58px}
+}
+@media(orientation:portrait) and (min-width:821px) and (max-width:1050px){
+  .grove{background-size:cover;background-position:left bottom}
+  main{grid-template-columns:1fr;max-width:748px;margin-top:28px;gap:23px}
+  .board{min-height:min(62svh,695px);padding:24px 29px 28px}
+  aside{min-height:auto;grid-template-columns:1fr 1fr;grid-template-rows:1fr;height:282px;gap:20px}
+  .pal-line{padding:11px 8px 13px}
+  .scene .bubble{font-size:16px;padding:7px 14px;top:5%}
+  .quest{padding:20px}
+  .pip{height:59%}
+  .pip.hat-on{height:49%}
+  .paper{min-height:227px}
+  .mobile-preview{display:block;height:125px;margin-top:26px}
+}
+@container(min-width:445px) and (max-width:645px){
+  .actions{gap:8px;flex-wrap:nowrap}
+  .actions button:not(.link){font-size:17px;padding:10px 13px;gap:5px}
+  .actions .link{width:auto;max-width:105px;padding:3px;font-size:15px;order:0}
+  .actions .icon{width:19px}
+}
+@container(max-width:465px){
+  .paper.mat{padding:13px 4px;gap:12px}
+  .mat-grab,.mat-goal{min-width:max(1.6em,43px);min-height:max(1.55em,46px);border-radius:12px;padding:.07em .17em}
+  .mat-grab .mat-grip{display:none}
+  .mat-side .preview-move{font-size:.76em;min-width:60px;height:44px}
+  .mat-equal{margin-bottom:57px}
+  .mat-balance{gap:.28em}
+  .mat-line,.mat-balance{font-size:8.5cqw}
+  .mat-line.mat-long{font-size:6.2cqw}
+  .mat-line.mat-wide,.mat-balance.mat-wide{font-size:7.2cqw}
+  .mat-undo{padding-inline:8px}
+  .mat-undo .icon{display:none}
+  .mat-result{font-size:8cqw}
+}
+@media(min-width:931px) and (max-height:755px){
+  :root{--height:min(78svh,558px)}
+  main{margin:13px auto 19px}
+  .top{min-height:60px}
+  .board{padding-block:14px 19px}
+  .exercise{padding:11px 0 14px}
+  .exercise h1,.with-story h1{font-size:27px;margin-bottom:12px}
+  .exercise h1.long-title{font-size:min(4.4cqw,26px)}
+  .exercise .paper{min-height:175px;gap:9px;padding-block:10px}
+  .exercise .paper:has(.before){padding-block:7px;gap:7px}
+  .advanced .paper.mat .before{display:none}
+  .advanced .mat-line:not(.mat-long,.mat-wide){font-size:36px}
+  .advanced .mat-result{font-size:31px}
+  .exercise .instruction{margin-block:6px 7px}
+  .exercise .tile,.exercise .tile:has(.mixed){height:58px}
+  .exercise .tile:has(.mixed){font-size:27px}
+  .actions{padding-top:12px}
+  .story{font-size:16px;line-height:1.27}
+  .diagram{gap:8px;margin:7px 0 10px}
+  .diagram>div{font-size:15px;padding-block:5px}
+  .with-story .paper{min-height:96px}
+  .with-story .paper.mat{gap:5px;padding-block:6px}
+  .with-story .mat-line{font-size:30px}
+  .with-story .mat-grab,.with-story .mat-goal{min-height:46px}
+  .with-story .mat-result{font-size:27px}
+  .with-story .slot{min-height:45px}
+  .with-story .win{margin-top:8px;padding:9px}
+  .flash-game .paper{min-height:106px;margin-top:9px}
+  .flash-game .primary{margin-top:14px}
+  .flash-game .fact-message{margin:8px 0}
+  .keypad button{height:47px}
+  .setup h3{margin:15px 0 10px}
+  .setup .primary{margin-top:22px}
+  .setup{margin-top:0}
+  .prize-icon{width:30%}
+  .quest{padding-block:13px}
+  .pal-line{padding-block:9px}
+  aside{gap:16px}
+}

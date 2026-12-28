@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Orange</title>
+  <defs>
+    <radialGradient id="peel" cx=".34" cy=".29" r=".76">
+      <stop stop-color="#ffd957"/>
+      <stop offset=".42" stop-color="#ffb51e"/>
+      <stop offset=".72" stop-color="#ff9410"/>
+      <stop offset="1" stop-color="#f86b04"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2=".25" y2="1">
+      <stop stop-color="#c2f951"/>
+      <stop offset=".5" stop-color="#7cda1e"/>
+      <stop offset="1" stop-color="#33a125"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#ee8c07"/>
+      <stop offset="1" stop-color="#d25400"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#peel)" stroke="url(#rim)" stroke-width="2.8" d="M69 22C101 24 121 45 119 76C118 106 95 126 61 124C27 123 8 101 9 70C10 39 36 20 69 22Z"/>
+    <path fill="#ee6305" opacity=".45" d="M109 44C125 68 118 100 97 113C74 128 42 124 24 106C71 123 117 89 109 44Z"/>
+    <path fill="#ffe779" d="M14 62C20 35 44 24 62 26C47 29 27 35 14 62Z"/>
+    <path fill="#ffd960" opacity=".72" d="M88 110Q105 98 112 77Q112 99 88 110Z"/>
+    <path fill="#ee8006" d="M54 32Q68 37 84 34Q69 43 54 32Z"/>
+    <path fill="#77ab10" stroke="#5e8e18" stroke-width="2.3" d="M68 27Q67 15 74 9Q79 7 82 13Q75 18 74 28Q80 29 84 35L71 33L65 37L64 32L54 32Q59 27 68 27Z"/>
+    <path fill="url(#leaf)" stroke="#3d8d20" stroke-width="2.4" d="M70 25C63 4 44 0 23 7C35 26 49 32 70 25Z"/>
+    <path fill="#439413" d="M69 25Q52 14 38 13Q52 19 63 27Z"/>
+    <path fill="#f8ffb1" d="M31 9Q49 2 60 16Q48 9 31 9Z"/>
+    <ellipse fill="#fffbee" cx="35" cy="53" rx="7.8" ry="14.3" transform="rotate(40 35 53)"/>
+    <ellipse fill="#fff4d6" cx="23" cy="73" rx="3.7" ry="4.5"/>
+    <g fill="#eb7402">
+      <circle cx="74" cy="95" r="3.1"/>
+      <circle cx="87" cy="87" r="3.4"/>
+      <circle cx="95" cy="74" r="2.6"/>
+      <circle cx="75" cy="80" r="2.2"/>
+      <circle cx="60" cy="98" r="2.2"/>
+    </g>
+  </g>
+</svg>
